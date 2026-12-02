@@ -1788,6 +1788,12 @@ function toggleContact(){
             promoFee: row.HocPhiUuDai, fullFee: row.HocPhiGoc
         });
 
+        if (code?.program === "write" && code.month === "2026-12" &&
+            ["bach", "nhi", "khang"].includes(teacher)) {
+            fees.promoFee = teacher === "khang" ? "4.850.000" : "5.850.000";
+            fees.fullFee = teacher === "khang" ? "6.000.000" : "7.000.000";
+        }
+
         const hasNovemberOffer = start && teacher === "khang" && code?.program === "write" &&
             code.month === "2026-11" && !code.plus && [6, 7].includes(code.number);
         const offerCutover = "2026-11-20";
