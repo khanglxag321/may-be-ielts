@@ -365,16 +365,26 @@
  const teacherStreams = [...document.querySelectorAll('video.teacher-preview-stream')];
  const phoneLayout = matchMedia('(max-width: 600px), (max-width: 960px) and (pointer: coarse) and (max-height: 500px)');
  const visibleStreams = new Set();
+ const dataConnection = navigator.connection;
+ function automaticPreviewAllowed() {
+  return !phoneLayout.matches && !reduced.matches && !dataConnection?.saveData;
+ }
+ function hydrateTeacherPoster(video) {
+  if (!phoneLayout.matches && video.dataset.poster && !video.hasAttribute('poster')) {
+   video.poster = video.dataset.poster;
+  }
+ }
 
  function hydrateTeacherPreview(video) {
-  if (phoneLayout.matches || !video.dataset.src || video.getAttribute('src')) return;
+  hydrateTeacherPoster(video);
+  if (!automaticPreviewAllowed() || !video.dataset.src || video.getAttribute('src')) return;
   video.src = video.dataset.src;
   video.preload = 'metadata';
   video.load();
  }
 
  function playTeacherPreview(video) {
-  if (phoneLayout.matches || document.hidden || !visibleStreams.has(video)) return;
+  if (!automaticPreviewAllowed() || document.hidden || !visibleStreams.has(video)) return;
   hydrateTeacherPreview(video);
   video.muted = true;
   video.play().catch(() => {});
@@ -390,7 +400,7 @@
 
  const videos = new IntersectionObserver(entries => {
   for (const entry of entries) {
-   if (entry.isIntersecting && !phoneLayout.matches) {
+   if (entry.isIntersecting && automaticPreviewAllowed()) {
     visibleStreams.add(entry.target);
     playTeacherPreview(entry.target);
    } else {
@@ -406,7 +416,9 @@
   visibleStreams.clear();
   for (const video of teacherStreams) {
    video.pause();
-   if (phoneLayout.matches) {
+   if (phoneLayout.matches) video.removeAttribute('poster');
+   else hydrateTeacherPoster(video);
+   if (!automaticPreviewAllowed()) {
     if (video.hasAttribute('src')) {
      video.removeAttribute('src');
      video.load();
@@ -427,6 +439,8 @@
   video.addEventListener('loadeddata', () => playTeacherPreview(video));
  }
  phoneLayout.addEventListener('change', syncTeacherPreviews);
+ reduced.addEventListener('change', syncTeacherPreviews);
+ dataConnection?.addEventListener?.('change', syncTeacherPreviews);
  syncTeacherPreviews();
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden){document.querySelectorAll('video').forEach(v=>v.pause());if(touring)stopTour();}

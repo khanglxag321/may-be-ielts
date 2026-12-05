@@ -1,0 +1,74 @@
+/* Sparse depth layers animate transform/opacity only and never intercept input. */
+.season-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+.season-snow[hidden] { display:none !important; }
+.season-snow * { pointer-events:none; }
+.season-snow-flake {
+  position: absolute;
+  top: -14px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fffdf6;
+  box-shadow: 0 0 0 .5px #8babc233;
+  --snow-opacity: .38;
+  animation: seasonSnowFall var(--snow-duration) var(--snow-delay) linear infinite;
+}
+.season-snow-depth-1 { width:3.5px; height:3.5px; --snow-opacity:.5; }
+.season-snow-depth-2 { width:5.5px; height:5.5px; --snow-opacity:.62; }
+.season-snow[data-paused="true"] .season-snow-flake { animation-play-state:paused; }
+@keyframes seasonSnowFall {
+  0% { transform:translate3d(0,-10px,0); opacity:0; }
+  8% { opacity:var(--snow-opacity); }
+  88% { opacity:var(--snow-opacity); }
+  100% { transform:translate3d(var(--snow-drift),calc(100vh + 32px),0); opacity:0; }
+}
+@supports(height:100dvh) {
+  @keyframes seasonSnowFall {
+    0% { transform:translate3d(0,-10px,0); opacity:0; }
+    8% { opacity:var(--snow-opacity); }
+    88% { opacity:var(--snow-opacity); }
+    100% { transform:translate3d(var(--snow-drift),calc(100dvh + 32px),0); opacity:0; }
+  }
+}
+.season-snow-toggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:44px;
+  padding:9px 14px;
+  border:1px solid #d8c59780;
+  border-radius:999px;
+  background:#fff7df0a;
+  color:inherit;
+  font:600 12px/1.4 'Plus Jakarta Sans',sans-serif;
+  cursor:pointer;
+  touch-action:manipulation;
+  user-select:none;
+  transition:background 150ms ease-out,transform 150ms ease-out;
+}
+.season-snow-icon { font-size:17px; line-height:1; color:#d6e9f5; }
+.season-snow-status { border-left:1px solid #d8c59755; padding-left:9px; font-size:10px; opacity:.75; }
+.season-snow-toggle[aria-disabled="true"] { opacity:.7; }
+.season-snow-toggle:active { transform:scale(.98); }
+.season-snow-toggle:focus-visible { outline:3px solid #9ec8ff; outline-offset:4px; }
+.season-snow-announcement { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(hover:hover) and (pointer:fine) {
+  .season-snow-toggle:hover { background:#f6d69c1c; }
+}
+@media(max-width:600px) {
+  .season-snow-depth-2 { width:4px; height:4px; --snow-opacity:.5; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .season-snow { display:none!important; }
+  .season-snow-flake { animation:none!important; }
+  .season-snow-toggle { transition:none; }
+}

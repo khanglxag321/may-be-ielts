@@ -45,8 +45,28 @@
 <link rel="stylesheet" href="assets/bee-card-colors.css?v=20261114-schedule-refine">
 <link rel="stylesheet" href="assets/hof-unified.css?v=20261115-dismiss">
 <link rel="stylesheet" href="assets/faq-registration.css?v=20261124">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="assets/seasonal/mobile-ux.css?v=20261205">
+<script defer src="assets/seasonal/mobile-ux.js?v=20261205"></script>
+<link rel="stylesheet" href="assets/seasonal/christmas-costumes.css?v=20261205-costumes">
+<link rel="stylesheet" href="assets/seasonal/snow.css?v=20261205-scene2">
+<script defer src="assets/seasonal/snow.js?v=20261205-eve5"></script>
+<link rel="stylesheet" href="assets/seasonal/christmas-original-brand.css?v=20261205-theme4">
+<link rel="stylesheet" href="assets/seasonal/christmas-music.css?v=20261205-music1">
+<link rel="stylesheet" href="assets/seasonal/music-controls-layout.css?v=20261205-eve5">
+<script defer src="assets/seasonal/christmas-music.js?v=20261205-eve5"></script>
+<script defer src="assets/seasonal/music-controls-layout.js?v=20261205-eve5"></script>
+<link rel="stylesheet" href="assets/seasonal/christmas-footer.css?v=20261205-footer1">
+<link rel="stylesheet" href="assets/seasonal/christmas-components.css?v=20261205-theme4">
+<script defer src="assets/seasonal/christmas-components.js?v=20261205-theme4"></script>
+<link rel="stylesheet" href="assets/seasonal/touch-guide-controls.css?v=20261205-eve5">
+<script defer src="assets/seasonal/touch-guide-controls.js?v=20261205-eve5"></script>
+<link rel="stylesheet" href="assets/seasonal/christmas-eve-hero.css?v=20261205-eve5">
+<link rel="stylesheet" href="assets/seasonal/christmas-eve-layers.css?v=20261205-eve6">
+<script defer src="assets/seasonal/christmas-eve-layers.js?v=20261205-eve6"></script>
+<link rel="stylesheet" href="assets/seasonal/christmas-eve-refinements.css?v=20261205-eve6">
 </head>
-<body class="modern-site">
+<body class="modern-site" data-season="christmas">
 
     <!-- Reusable MAYBE Bee brand mark -->
     <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
@@ -81,7 +101,7 @@
     <!-- Header Navbar -->
     <header>
         <div class="container nav-container">
-            <a class="logo" href="#hero" aria-label="may(be)ielts. Trang chủ"><img src="assets/brand/bee-handdrawn.png" alt="" width="36" height="36"><span><b>may</b>(be)ielts.</span></a>
+            <a class="logo" href="#hero" aria-label="may(be)ielts. Trang chủ"><img src="assets/seasonal/optimized/bee-handdrawn-96.webp" alt="" width="36" height="36"><span><b>may</b>(be)ielts.</span></a>
             <nav class="nav-links" aria-label="Điều hướng chính">
                 <a href="#features">Đặc quyền</a>
                 <a href="#recordings">Học thử</a>
@@ -92,7 +112,7 @@
                 <a href="maybe1on1.html" class="nav-one-on-one">may(be)<span>1on1.</span></a>
             </nav>
             <a class="cta-btn nav-cta" href="#enrollment-guide">Ghi danh <span aria-hidden="true">↗</span></a>
-            <button type="button" class="hamburger" id="mobileMenuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu()"><span></span><span></span></button>
+            <div class="season-controls"></div><div class="season-music-controls"></div><button type="button" class="hamburger" id="mobileMenuToggle" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileMenu" onclick="toggleMenu()"><span></span><span></span></button>
         </div>
         <nav class="mobile-menu" id="mobileMenu" aria-label="Menu điện thoại">
             <a href="#features">Đặc quyền</a>
@@ -107,25 +127,51 @@
     </header>
 
     <!-- Hero Section -->
-    <section id="hero"><div class="hero-grain" aria-hidden="true"></div><div class="container hero-heading"><p class="eyebrow hero-eyebrow"><span></span> IELTS WRITING &amp; SPEAKING</p><h1 class="hero-title"><span>may</span>(be)ielts.</h1><p class="hero-slogan">giới hạn duy nhất của bạn chỉ là thời gian mà thôi.</p><div class="hero-buttons"><a class="btn btn-primary" href="#schedule">Xem lịch khai giảng <span>↗</span></a><a class="btn btn-secondary" href="#recordings"><span class="play-circle">▶</span> Xem lớp học thử</a></div></div><div class="container universe-shell universe-family">
-<h2 class="family-kicker">Đại gia đình Bee</h2>
-<div class="family-stage">
-<div id="beeWorld" class="family-photo-world">
-  <figure class="family-photo-frame"><img class="family-portrait" src="assets/modern/family/portrait-seven.webp?v=pose3" srcset="assets/modern/family/portrait-seven-768.webp?v=pose3 768w, assets/modern/family/portrait-seven.webp?v=pose3 1536w" sizes="(max-width: 670px) calc(100vw - 40px), 632px" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Bảy thành viên đại gia đình Bee gồm Gia Khang, Cici, Tuệ Nhi, Pu, Hồ Bách, Kem và Bình An. Cô Bình An đội mũ tốt nghiệp màu tím, cười và giơ bút ở góc trên bên phải."></figure>
-  <svg class="family-leaders" viewBox="0 0 768 512" aria-hidden="true"><path class="family-key-khang" d="M -30 190 H 13 L 60 143" vector-effect="non-scaling-stroke"/><path class="family-key-cici" d="M -30 67 H 17 L 54 23 H 228 L 260 58" vector-effect="non-scaling-stroke"/><path class="family-key-nhi" d="M 798 218 H 754 L 731 253 H 564 L 542 221" vector-effect="non-scaling-stroke"/><path class="family-key-pu" d="M -30 404 H 70 L 122 350" vector-effect="non-scaling-stroke"/><path class="family-key-bach" d="M 798 450 H 735 L 707 483 H 472 L 432 452" vector-effect="non-scaling-stroke"/><path class="family-key-quynh" d="M 798 334 H 705 L 632 350" vector-effect="non-scaling-stroke"/><path class="family-key-binh-an" d="M 798 91 H 750 L 711 80" vector-effect="non-scaling-stroke"/></svg>
-  <div class="family-pins" aria-hidden="true"><span class="family-pin family-key-khang" style="--pin-x:7.81%;--pin-y:27.93%">1</span><span class="family-pin family-key-cici" style="--pin-x:33.85%;--pin-y:11.33%">2</span><span class="family-pin family-key-nhi" style="--pin-x:70.57%;--pin-y:43.16%">3</span><span class="family-pin family-key-pu" style="--pin-x:15.89%;--pin-y:68.36%">4</span><span class="family-pin family-key-bach" style="--pin-x:56.25%;--pin-y:88.28%">5</span><span class="family-pin family-key-quynh" style="--pin-x:82.29%;--pin-y:68.36%">6</span><span class="family-pin family-key-binh-an" style="--pin-x:92.58%;--pin-y:15.63%">7</span></div>
-</div>
-<div class="family-roster" aria-label="Chú thích thành viên đại gia đình Bee">
-<a class="family-member family-key-khang" href="#teacher-khang"><span class="family-number" aria-hidden="true">1</span><span><strong>Gia Khang</strong><small><span>Overall 8.5</span><span>Writing 8.0</span></small></span></a>
-<a class="family-member family-key-cici" href="#teacher-cici"><span class="family-number" aria-hidden="true">2</span><span><strong>Cici</strong><small><span>Overall 8.0</span><span>Speaking 8.0</span></small></span></a>
-<a class="family-member family-key-nhi" href="#teacher-nhi"><span class="family-number" aria-hidden="true">3</span><span><strong>Tuệ Nhi</strong><small><span>Overall 8.0</span><span>Writing 8.0</span></small></span></a>
-<div class="family-member family-key-pu"><span class="family-number" aria-hidden="true">4</span><span><strong>Pu</strong><small><span>Phương Uyên</span><span>Quản lý team</span></small></span></div>
-<a class="family-member family-key-bach" href="#teacher-bach"><span class="family-number" aria-hidden="true">5</span><span><strong>Hồ Bách</strong><small><span>Overall 8.5</span><span>Writing 8.5</span></small></span></a>
-<a class="family-member family-key-quynh" href="#teacher-quynh"><span class="family-number" aria-hidden="true">6</span><span><strong>Kem</strong><small><span>Overall 8.5</span><span>Speaking 8.0</span></small></span></a>
-<a class="family-member family-key-binh-an" href="#teacher-binh-an"><span class="family-number" aria-hidden="true">7</span><span><strong>Bình An</strong><small><span>Overall 8.0</span><span>Writing 8.0</span></small></span></a>
-</div>
-</div>
-<div class="world-controls"><button type="button" id="heroPuIntro" aria-pressed="false"><span>♫</span> Nghe Bee Pu <i></i><i></i><i></i></button><button type="button" id="beeTourStart">Dẫn mình đi <span>↗</span></button></div></div><div class="container hero-foot"><span class="hero-foot-brand">a little <b>maybe.</b><br>a lot of possibilities.</span><div><strong>15</strong><span>buổi học<br>có hệ thống</span></div><div><strong>25</strong><span>task Writing<br>được chấm chữa</span></div><a href="#features" class="scroll-cue">Khám phá <span>↓</span></a></div></section>
+    <section id="hero" class="christmas-eve-hero" aria-label="Giáng sinh ở nhà Bee" data-eve-scene="layered">
+        <div id="beeWorld" class="eve-scene-visual eve-layered-scene" data-world-mode="christmas-eve-layers" data-member-count="7" data-lights="on">
+            <div class="eve-diorama-stage">
+                <div class="eve-room-layer eve-parallax-plane" data-eve-depth="2" aria-hidden="true">
+                    <picture class="eve-scene-picture">
+                        <source media="(max-width: 899px) and (orientation: portrait)" width="1024" height="1536" srcset="assets/seasonal/room-back-phone-640.webp 640w, assets/seasonal/room-back-phone-1024.webp 1024w" sizes="100vw">
+                        <img class="eve-scene-image" src="assets/seasonal/room-back-wide-2048.webp" srcset="assets/seasonal/room-back-wide-1280.webp 1280w, assets/seasonal/room-back-wide-2048.webp 2048w" sizes="100vw" width="2048" height="1024" fetchpriority="high" decoding="async" alt="">
+                    </picture>
+                </div>
+                <div class="eve-floor-layer eve-parallax-plane" data-eve-depth="5" aria-hidden="true"><span class="eve-floor-shadow"></span><span class="eve-floor-reflection"></span></div>
+                <div class="eve-tree-layer eve-parallax-plane" data-eve-depth="6">
+                    <button type="button" id="eveTreeTouch" class="eve-tree-touch" aria-label="Chạm để cây thông đung đưa nhẹ" title="Chạm để cây thông đung đưa nhẹ">
+                        <span class="eve-tree-art" aria-hidden="true">
+                            <img class="eve-tree-image" src="assets/seasonal/christmas-tree-cutout-1024.webp" srcset="assets/seasonal/christmas-tree-cutout-512.webp 512w, assets/seasonal/christmas-tree-cutout-1024.webp 1024w" sizes="(max-width: 899px) 44vw, 26vw" width="1024" height="1536" decoding="async" alt="">
+                            <span class="eve-tree-lights"></span>
+                        </span>
+                    </button>
+                </div>
+                <div class="eve-family-layer eve-parallax-plane" data-eve-depth="10">
+                    <span class="eve-family-shadow" aria-hidden="true"></span>
+                    <img class="eve-family-image" src="assets/seasonal/bee-family-cutout-1280.webp" srcset="assets/seasonal/bee-family-cutout-768.webp 768w, assets/seasonal/bee-family-cutout-1280.webp 1280w" sizes="(max-width: 899px) 94vw, 52vw" width="1280" height="853" fetchpriority="high" decoding="async" alt="Gia đình Bee gồm Gia Khang, Cici, Tuệ Nhi, Bình An, Phương Uyên, Hồ Bách và Kem trong trang phục Giáng sinh, đứng thành hai lớp gần và xa.">
+                </div>
+                <div class="eve-foreground-layer eve-parallax-plane" data-eve-depth="14" aria-hidden="true">
+                    <img class="eve-foreground-image" src="assets/seasonal/christmas-foreground-cutout-768.webp" srcset="assets/seasonal/christmas-foreground-cutout-512.webp 512w, assets/seasonal/christmas-foreground-cutout-768.webp 768w" sizes="(max-width: 899px) 31vw, 17vw" width="768" height="512" decoding="async" alt="">
+                </div>
+            </div>
+        </div>
+        <div class="eve-hero-layout">
+            <div class="hero-heading eve-hero-copy">
+                <p class="hero-eyebrow">Giáng sinh ở nhà Bee.</p>
+                <h1 class="hero-title"><span>may</span>(be)ielts.</h1>
+                <p class="hero-course-label">IELTS Writing &amp; Speaking</p>
+                <p class="hero-slogan">giới hạn duy nhất của bạn chỉ là thời gian mà thôi.</p>
+                <div class="hero-buttons">
+                    <a class="btn btn-primary" href="#schedule">Xem lịch khai giảng <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn-secondary" href="#recordings"><span class="play-circle" aria-hidden="true">▶</span> Xem lớp học thử</a>
+                </div>
+                <div class="world-controls eve-tour-controls">
+                    <button type="button" id="heroPuIntro" aria-pressed="false"><span aria-hidden="true">♫</span> Nghe Bee Pu</button>
+                    <button type="button" id="beeTourStart">Dẫn mình đi <span aria-hidden="true">↗</span></button>
+                    <button type="button" class="eve-light-button" id="eveLightButton" aria-pressed="true" aria-label="Tắt đèn cây thông" title="Tắt đèn cây thông"><span aria-hidden="true">✦</span><span class="eve-light-state-label">Tắt đèn</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Features Section -->
     <section id="features" class="section-padding">
@@ -336,7 +382,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
 <div class="teacher-grid">
 
      <div class="teacher-recording-card" data-recording-skill="writing" data-bee-recording="bach" data-bee-guide-side="right">
-        <div class="recording-mascot-v4"><img src="assets/modern/bee-bach.webp" alt="Bee Bách · Hồ Bách" loading="lazy"></div>
+        <div class="recording-mascot-v4"><span class="season-mascot-crop" style="--mascot-col:2;--mascot-row:1"><img src="assets/seasonal/bee-atlas-christmas-768.webp" srcset="assets/seasonal/bee-atlas-christmas-768.webp 768w, assets/seasonal/bee-atlas-christmas-1254.webp 1254w" sizes="(max-width: 380px) 252px, (max-width: 600px) 336px, (max-width: 820px) 465px, 570px" alt="Bee Hồ Bách trong trang phục Giáng sinh" width="1254" height="1254" loading="lazy" decoding="async"></span></div>
         <h3>Hồ Bách</h3>
         <p class="aim">Master 7.5 - 8.0+</p>
 
@@ -346,7 +392,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
     </div>
 
     <div class="teacher-recording-card" data-recording-skill="writing" data-bee-recording="nhi" data-bee-guide-side="left">
-        <div class="recording-mascot-v4"><img src="assets/modern/bee-nhi.webp" alt="Bee Nhi · Tuệ Nhi" loading="lazy"></div>
+        <div class="recording-mascot-v4"><span class="season-mascot-crop" style="--mascot-col:2;--mascot-row:0"><img src="assets/seasonal/bee-atlas-christmas-768.webp" srcset="assets/seasonal/bee-atlas-christmas-768.webp 768w, assets/seasonal/bee-atlas-christmas-1254.webp 1254w" sizes="(max-width: 380px) 252px, (max-width: 600px) 336px, (max-width: 820px) 465px, 570px" alt="Bee Tuệ Nhi trong trang phục Giáng sinh" width="1254" height="1254" loading="lazy" decoding="async"></span></div>
         <h3>Tuệ Nhi</h3>
         <p class="aim">Writing 5.0 → 7.0+</p>
 
@@ -356,7 +402,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
     </div>
 
     <div class="teacher-recording-card" data-recording-skill="writing" data-bee-recording="kane" data-bee-guide-side="left">
-        <div class="recording-mascot-v4"><img src="assets/modern/bee-khang.webp" alt="Bee Khang · Gia Khang" loading="lazy"></div>
+        <div class="recording-mascot-v4"><span class="season-mascot-crop" style="--mascot-col:0;--mascot-row:0"><img src="assets/seasonal/bee-atlas-christmas-768.webp" srcset="assets/seasonal/bee-atlas-christmas-768.webp 768w, assets/seasonal/bee-atlas-christmas-1254.webp 1254w" sizes="(max-width: 380px) 252px, (max-width: 600px) 336px, (max-width: 820px) 465px, 570px" alt="Bee Gia Khang trong trang phục Giáng sinh" width="1254" height="1254" loading="lazy" decoding="async"></span></div>
         <h3>Gia Khang</h3>
         <p class="aim">Writing 5.0 → 7.0+</p>
 
@@ -368,21 +414,21 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
 
 
     <div class="teacher-recording-card recording-pending recording-binh-an" data-recording-skill="writing">
-        <div class="recording-mascot-v4"><img src="assets/modern/family/binh-an.webp" alt="" loading="lazy" decoding="async" width="512" height="512"></div>
+        <div class="recording-mascot-v4"><span class="season-mascot-crop" style="--mascot-col:0;--mascot-row:1"><img src="assets/seasonal/bee-atlas-christmas-768.webp" srcset="assets/seasonal/bee-atlas-christmas-768.webp 768w, assets/seasonal/bee-atlas-christmas-1254.webp 1254w" sizes="(max-width: 380px) 252px, (max-width: 600px) 336px, (max-width: 820px) 465px, 570px" alt="Bee Bình An trong trang phục Giáng sinh" width="1254" height="1254" loading="lazy" decoding="async"></span></div>
         <h3>Bình An</h3>
         <p class="aim">Writing 5.0–5.5 → 7.0+</p>
         <button type="button" aria-haspopup="dialog" onclick="document.getElementById('recordingPendingTitle').textContent = 'Lớp học của cô Bình An'; document.getElementById('recordingPending').showModal()">Xem lớp học thực tế</button>
     </div>
 
     <div class="teacher-recording-card recording-pending recording-cici" data-recording-skill="speaking">
-        <div class="recording-mascot-v4"><img src="assets/modern/family/cici.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="recording-mascot-v4"><span class="season-mascot-crop" style="--mascot-col:1;--mascot-row:0"><img src="assets/seasonal/bee-atlas-christmas-768.webp" srcset="assets/seasonal/bee-atlas-christmas-768.webp 768w, assets/seasonal/bee-atlas-christmas-1254.webp 1254w" sizes="(max-width: 380px) 252px, (max-width: 600px) 336px, (max-width: 820px) 465px, 570px" alt="Bee Cici trong trang phục Giáng sinh" width="1254" height="1254" loading="lazy" decoding="async"></span></div>
         <h3>Cici</h3>
         <p class="aim">Speaking 5.0 → 6.5–7.0+</p>
         <button type="button" aria-haspopup="dialog" onclick="document.getElementById('recordingPendingTitle').textContent = 'Lớp học của Cici'; document.getElementById('recordingPending').showModal()">Xem lớp học thực tế</button>
     </div>
 
     <div class="teacher-recording-card recording-pending recording-kem" data-recording-skill="speaking">
-        <div class="recording-mascot-v4"><img src="assets/modern/family/quynh-kem.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="recording-mascot-v4"><span class="season-mascot-crop" style="--mascot-col:0;--mascot-row:2"><img src="assets/seasonal/bee-atlas-christmas-768.webp" srcset="assets/seasonal/bee-atlas-christmas-768.webp 768w, assets/seasonal/bee-atlas-christmas-1254.webp 1254w" sizes="(max-width: 380px) 252px, (max-width: 600px) 336px, (max-width: 820px) 465px, 570px" alt="Bee Kem trong trang phục Giáng sinh" width="1254" height="1254" loading="lazy" decoding="async"></span></div>
         <h3>Kem</h3>
         <p class="aim">Speaking 5.0 → 6.5–7.0+</p>
         <button type="button" aria-haspopup="dialog" onclick="document.getElementById('recordingPendingTitle').textContent = 'Lớp học của Kem'; document.getElementById('recordingPending').showModal()">Xem lớp học thực tế</button>
@@ -415,7 +461,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
             <div class="lecturer-grid">
 
 <!-- Hồ Bách -->
-                <div class="lecturer-row" id="teacher-bach" data-bee-teacher="bach" data-bee-guide-side="right"><div class="teacher-media"><figure class="portrait-frame"><img src="assets/media/eada5dc61385f42a.webp" data-full="assets/media/eada5dc61385f42a.webp" alt="Thầy Bách" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"></figure><figure class="certificate-frame"><img src="assets/media/8320226f1cf21209.webp" data-full="assets/media/8320226f1cf21209.webp" alt="Bằng IELTS Thầy Bách" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"><figcaption>Bảng điểm IELTS · Bấm để xem lớn</figcaption></figure></div><div class="lecturer-info">
+                <div class="lecturer-row" id="teacher-bach" data-bee-teacher="bach" data-bee-guide-side="right"><div class="teacher-media"><figure class="portrait-frame"><img src="assets/media/eada5dc61385f42a.webp" data-full="assets/media/eada5dc61385f42a.webp" alt="Thầy Bách" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"></figure><figure class="certificate-frame"><img src="assets/seasonal/optimized/8320226f1cf21209-480.webp" srcset="assets/seasonal/optimized/8320226f1cf21209-480.webp 480w, assets/seasonal/optimized/8320226f1cf21209-960.webp 960w" sizes="(max-width: 600px) calc((100vw - 82px) / 2), (max-width: 820px) calc((100vw - 112px) / 2), 300px" data-full="assets/media/8320226f1cf21209.webp" alt="Bằng IELTS Thầy Bách" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"><figcaption>Bảng điểm IELTS · Bấm để xem lớn</figcaption></figure></div><div class="lecturer-info">
                         <span class="lecturer-badge">may(be)bach</span>
                         <h3 class="lecturer-name">Hồ Bách</h3>
                         <p class="lecturer-score">Overall 8.5 | Writing 8.5 </p>
@@ -437,7 +483,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
 
     </div><div class="lecturer-video"><div class="teacher-preview">
 
-          <a class="teacher-preview-link" href="https://www.tiktok.com/@ndh.bach/video/7583938587838647570" target="_blank" rel="noopener" aria-label="Xem clip Hồ Bách trên TikTok"><video class="teacher-preview-stream" data-src="bachvideo.mp4" muted="" playsinline="" preload="none" poster="assets/modern/video-bach.jpg" aria-label="Video giới thiệu Hồ Bách" autoplay="" loop="" tabindex="-1"></video></a>
+          <a class="teacher-preview-link" href="https://www.tiktok.com/@ndh.bach/video/7583938587838647570" target="_blank" rel="noopener" aria-label="Xem clip Hồ Bách trên TikTok"><video class="teacher-preview-stream" data-src="bachvideo.mp4" muted="" playsinline="" preload="none" data-poster="assets/modern/video-bach.jpg" aria-label="Video giới thiệu Hồ Bách" autoplay="" loop="" tabindex="-1"></video></a>
 
             </div><div class="teacher-stats" data-tiktok-stats="bach">
   <span class="teacher-stat teacher-stat-views" aria-label="Khoảng 486.8K lượt xem"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span data-stat="views">486.8K</span></span>
@@ -448,7 +494,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
 
 
 <!-- Tuệ Nhi -->
-                <div class="lecturer-row" id="teacher-nhi" data-bee-teacher="nhi" data-bee-guide-side="left"><div class="teacher-media"><figure class="portrait-frame"><img src="assets/media/4fb2de8b8e6ff0c6.webp" data-full="assets/media/4fb2de8b8e6ff0c6.webp" alt="Cô Nhi" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"></figure><figure class="certificate-frame"><img src="assets/media/31ea3e3379649dbb.webp" data-full="assets/media/31ea3e3379649dbb.webp" alt="Bằng IELTS Cô Nhi" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"><figcaption>Bảng điểm IELTS · Bấm để xem lớn</figcaption></figure></div><div class="lecturer-info">
+                <div class="lecturer-row" id="teacher-nhi" data-bee-teacher="nhi" data-bee-guide-side="left"><div class="teacher-media"><figure class="portrait-frame"><img src="assets/media/4fb2de8b8e6ff0c6.webp" data-full="assets/media/4fb2de8b8e6ff0c6.webp" alt="Cô Nhi" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"></figure><figure class="certificate-frame"><img src="assets/seasonal/optimized/31ea3e3379649dbb-480.webp" srcset="assets/seasonal/optimized/31ea3e3379649dbb-480.webp 480w, assets/seasonal/optimized/31ea3e3379649dbb-960.webp 960w" sizes="(max-width: 600px) calc((100vw - 82px) / 2), (max-width: 820px) calc((100vw - 112px) / 2), 300px" data-full="assets/media/31ea3e3379649dbb.webp" alt="Bằng IELTS Cô Nhi" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"><figcaption>Bảng điểm IELTS · Bấm để xem lớn</figcaption></figure></div><div class="lecturer-info">
                         <span class="lecturer-badge">may(be)nhi</span>
                         <h3 class="lecturer-name">Tuệ Nhi</h3>
                         <p class="lecturer-score">Overall 8.0 | Writing 8.0</p>
@@ -471,7 +517,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
                         </div>
                     </div><div class="lecturer-video"><div class="teacher-preview">
 
-          <a class="teacher-preview-link" href="https://www.tiktok.com/@nt.tuenhi/video/7592510586341084437" target="_blank" rel="noopener" aria-label="Xem clip Tuệ Nhi trên TikTok"><video class="teacher-preview-stream" data-src="nhivideo.mp4" muted="" playsinline="" preload="none" poster="assets/modern/video-nhi.jpg" aria-label="Video giới thiệu Tuệ Nhi" autoplay="" loop="" tabindex="-1"></video></a>
+          <a class="teacher-preview-link" href="https://www.tiktok.com/@nt.tuenhi/video/7592510586341084437" target="_blank" rel="noopener" aria-label="Xem clip Tuệ Nhi trên TikTok"><video class="teacher-preview-stream" data-src="nhivideo.mp4" muted="" playsinline="" preload="none" data-poster="assets/modern/video-nhi.jpg" aria-label="Video giới thiệu Tuệ Nhi" autoplay="" loop="" tabindex="-1"></video></a>
 
             </div><div class="teacher-stats" data-tiktok-stats="nhi">
   <span class="teacher-stat teacher-stat-views" aria-label="Khoảng 130.6K lượt xem"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span data-stat="views">130.6K</span></span>
@@ -479,7 +525,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
  </div></div></div>
 
  <!-- Gia Khang -->
-                <div class="lecturer-row" id="teacher-khang" data-bee-teacher="khang" data-bee-guide-side="right"><div class="teacher-media"><figure class="portrait-frame"><img src="assets/media/96f3c608f5d2df6c.webp" data-full="assets/media/96f3c608f5d2df6c.webp" alt="Thầy Khang" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"></figure><figure class="certificate-frame"><img src="assets/media/d658413731ad2bcd.webp" data-full="assets/media/d658413731ad2bcd.webp" alt="Bằng IELTS Thầy Khang" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"><figcaption>Bảng điểm IELTS · Bấm để xem lớn</figcaption></figure></div><div class="lecturer-info">
+                <div class="lecturer-row" id="teacher-khang" data-bee-teacher="khang" data-bee-guide-side="right"><div class="teacher-media"><figure class="portrait-frame"><img src="assets/media/96f3c608f5d2df6c.webp" data-full="assets/media/96f3c608f5d2df6c.webp" alt="Thầy Khang" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"></figure><figure class="certificate-frame"><img src="assets/seasonal/optimized/d658413731ad2bcd-480.webp" srcset="assets/seasonal/optimized/d658413731ad2bcd-480.webp 480w, assets/seasonal/optimized/d658413731ad2bcd-960.webp 960w" sizes="(max-width: 600px) calc((100vw - 82px) / 2), (max-width: 820px) calc((100vw - 112px) / 2), 300px" data-full="assets/media/d658413731ad2bcd.webp" alt="Bằng IELTS Thầy Khang" class="zoomable-image" onclick="openSingleImage(this.dataset.full || this.src)" loading="lazy" decoding="async" width="440" height="280"><figcaption>Bảng điểm IELTS · Bấm để xem lớn</figcaption></figure></div><div class="lecturer-info">
                         <span class="lecturer-badge">may(be)kane</span>
                         <h3 class="lecturer-name">Gia Khang</h3>
                         <p class="lecturer-score">Overall 8.5 | Writing 8.0 | Speaking 8.0 </p>
@@ -502,7 +548,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
                         </div>
                     </div><div class="lecturer-video"><div class="teacher-preview">
 
-          <a class="teacher-preview-link" href="https://www.tiktok.com/@ieltswithkane/video/7633037434267176213" target="_blank" rel="noopener" aria-label="Xem clip Gia Khang trên TikTok"><video class="teacher-preview-stream" data-src="kanevideo.mp4" muted="" playsinline="" preload="none" poster="assets/modern/video-kane.jpg" aria-label="Video giới thiệu Gia Khang" autoplay="" loop="" tabindex="-1"></video></a>
+          <a class="teacher-preview-link" href="https://www.tiktok.com/@ieltswithkane/video/7633037434267176213" target="_blank" rel="noopener" aria-label="Xem clip Gia Khang trên TikTok"><video class="teacher-preview-stream" data-src="kanevideo.mp4" muted="" playsinline="" preload="none" data-poster="assets/modern/video-kane.jpg" aria-label="Video giới thiệu Gia Khang" autoplay="" loop="" tabindex="-1"></video></a>
 
             </div><div class="teacher-stats" data-tiktok-stats="khang">
   <span class="teacher-stat teacher-stat-views" aria-label="Khoảng 120.1K lượt xem"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span data-stat="views">120.1K</span></span>
@@ -520,7 +566,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
                         </figure>
                         <figure class="certificate-frame">
                             <a class="lecturer-image-link" href="assets/writing/binh-an-ielts-public.webp" aria-label="Xem bảng điểm IELTS của cô Bình An">
-                                <img src="assets/writing/binh-an-ielts-public.webp" alt="Bảng điểm IELTS của cô Bình An. Overall 8.0, Writing 8.0." loading="lazy" decoding="async">
+                                <img src="assets/seasonal/optimized/binh-an-ielts-public-480.webp" srcset="assets/seasonal/optimized/binh-an-ielts-public-480.webp 480w, assets/seasonal/optimized/binh-an-ielts-public-960.webp 960w" sizes="(max-width: 600px) calc((100vw - 82px) / 2), (max-width: 820px) calc((100vw - 112px) / 2), 300px" alt="Bảng điểm IELTS của cô Bình An. Overall 8.0, Writing 8.0." loading="lazy" decoding="async" width="1200" height="1697">
                             </a>
                             <figcaption>Bảng điểm IELTS · Bấm để xem lớn</figcaption>
                         </figure>
@@ -555,7 +601,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
                         </figure>
                         <figure class="certificate-frame">
                             <a class="lecturer-image-link" href="assets/speaking/cici-ielts-public.jpg" aria-label="Xem điểm IELTS của Cici">
-                                <img src="assets/speaking/cici-ielts-public.jpg" alt="Bảng điểm IELTS của Cici. Overall 8.0, Speaking 8.0." loading="lazy" decoding="async">
+                                <img src="assets/seasonal/optimized/cici-ielts-public-480.webp" srcset="assets/seasonal/optimized/cici-ielts-public-480.webp 480w, assets/seasonal/optimized/cici-ielts-public-960.webp 960w" sizes="(max-width: 600px) calc((100vw - 82px) / 2), (max-width: 820px) calc((100vw - 112px) / 2), 300px" alt="Bảng điểm IELTS của Cici. Overall 8.0, Speaking 8.0." loading="lazy" decoding="async" width="1164" height="1600">
                             </a>
                             <figcaption>Bảng điểm IELTS · Bấm để xem lớn</figcaption>
                         </figure>
@@ -587,7 +633,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
                         </figure>
                         <figure class="certificate-frame">
                             <a class="lecturer-image-link" href="assets/speaking/quynh-ielts-public.jpg" aria-label="Xem điểm IELTS của Kem">
-                                <img src="assets/speaking/quynh-ielts-public.jpg" alt="Bảng điểm IELTS của Kem. Overall 8.5, Speaking 8.0." loading="lazy" decoding="async">
+                                <img src="assets/seasonal/optimized/quynh-ielts-public-480.webp" srcset="assets/seasonal/optimized/quynh-ielts-public-480.webp 480w, assets/seasonal/optimized/quynh-ielts-public-960.webp 960w" sizes="(max-width: 600px) calc((100vw - 82px) / 2), (max-width: 820px) calc((100vw - 112px) / 2), 300px" alt="Bảng điểm IELTS của Kem. Overall 8.5, Speaking 8.0." loading="lazy" decoding="async" width="1164" height="1637">
                             </a>
                             <figcaption>Bảng điểm IELTS · Bấm để xem lớn</figcaption>
                         </figure>
@@ -1086,43 +1132,38 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
     </dialog>
 
     <!-- Footer -->
-    <footer id="footer" class="brand-footer">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <div class="footer-brand-lockup"><a class="footer-wordmark" href="#hero" aria-label="may(be)ielts. — Về đầu trang"><span>may</span>(be)ielts.</a></div>
-                <p>may(be)ielts. đồng hành cùng người học biến một điều “có thể” thành một kết quả thật sự.</p>
+    <footer id="footer" class="brand-footer christmas-footer" aria-labelledby="christmas-footer-greeting">
+        <div class="christmas-footer-grid">
+            <div class="christmas-footer-message">
+                <h2 id="christmas-footer-greeting" class="christmas-footer-greeting"><span class="eve6-greeting-green">Chúc em một mùa</span><span class="eve6-greeting-red">Giáng sinh ấm áp.</span></h2>
+                <a class="christmas-footer-wordmark" href="#hero" aria-label="may(be)ielts. — Về đầu trang"><span><span class="christmas-footer-may">may</span>(be)ielts.</span><span data-season-icon="star" aria-hidden="true">✦</span></a>
+                <p class="christmas-footer-description">may(be)ielts. đồng hành cùng người học biến một điều “có thể” thành một kết quả thật sự.</p>
             </div>
-            <div class="footer-col">
-                <h5>Khám phá</h5>
-                <ul>
+            <nav class="christmas-footer-nav" aria-labelledby="christmas-footer-explore">
+                <h3 id="christmas-footer-explore" class="christmas-footer-heading">Khám phá</h3>
+                <ul class="christmas-footer-links">
                     <li><a href="#features">Đặc quyền</a></li>
                     <li><a href="#recordings">Học thử</a></li>
                     <li><a href="#lecturers">Giáo viên</a></li>
                     <li><a href="#schedule">Lịch khai giảng</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="maybe1on1.html">may(be)1on1.</a></li>
                 </ul>
-            </div>
-            <div class="footer-col">
-                <h5>Contact</h5>
-                <ul>
-                    <li><a href="mailto:mbi.maybebach@gmail.com">mbi.maybebach@gmail.com</a></li>
-
-                    <li>Ha Noi · Vietnam</li>
+            </nav>
+            <div class="christmas-footer-contact">
+                <h3 class="christmas-footer-heading">Kết nối với MAYBE</h3>
+                <ul class="christmas-footer-links">
+                    <li><a href="https://www.facebook.com/profile.php?id=61590639400547" target="_blank" rel="noopener noreferrer"><span data-season-icon="facebook" aria-hidden="true"></span><span>Fanpage may(be)ielts.</span></a></li>
+                    <li><a href="mailto:mbi.maybebach@gmail.com"><span data-season-icon="mail" aria-hidden="true"></span><span>mbi.maybebach@gmail.com</span></a></li>
+                    <li><a href="#lecturers"><span data-season-icon="chat" aria-hidden="true"></span><span>Liên hệ giáo viên</span></a></li>
+                    <li><a href="#enrollment-guide"><span data-season-icon="star" aria-hidden="true"></span><span>Ghi danh cùng MAYBE</span></a></li>
                 </ul>
-            </div>
-            <div class="footer-col">
-                <h5>Kết nối</h5>
-                <ul>
-                    <li><a href="https://www.facebook.com/profile.php?id=61590639400547" target="_blank" rel="noopener noreferrer">Fanpage may(be)ielts.</a></li>
-                    <li><a href="https://m.me/maybebach1510" target="_blank">Hồ Bách</a></li>
-                    <li><a href="https://m.me/tnhi.911" target="_blank">Tuệ Nhi</a></li>
-                    <li><a href="https://m.me/laogiakhanglxag" target="_blank">Gia Khang</a></li>
-                    <li><a href="#register">Đăng ký tư vấn</a></li>
-                </ul>
+                <p class="christmas-footer-location">Hà Nội, Việt Nam</p>
             </div>
         </div>
-        <div class="footer-bottom">
-            <span>© 2026 may(be)ielts. Designed by Kane Lao.</span>
-
+        <div class="christmas-footer-bottom">
+            <p class="christmas-footer-credit"><span>© 2026 may(be)ielts.</span> <span>Designed by Kane Lao.</span></p>
+            <a class="christmas-footer-top-link" href="#hero">Về đầu trang</a>
         </div>
     </footer>
 
@@ -1434,7 +1475,7 @@ function toggleContact(){
     </button>
     <audio id="beeGuideAudio" preload="metadata" aria-hidden="true"></audio>
 
-    <button type="button" class="bee-guide-avatar" id="beeGuideToggle" aria-expanded="false" aria-controls="beeGuidePanel" aria-label="Mở hướng dẫn của Bee Pu" onclick="toggleBeeGuide(undefined, true)"><span class="pu-guide-art" aria-hidden="true"><img src="assets/modern/family/pu.webp" alt="" width="1254" height="1254" draggable="false"><svg class="pu-guide-mouth" viewBox="0 0 1254 1254" aria-hidden="true"><path class="pu-mouth-opening"/><path class="pu-mouth-tongue"/></svg></span></button>
+    <button type="button" class="bee-guide-avatar" id="beeGuideToggle" aria-expanded="false" aria-controls="beeGuidePanel" aria-label="Mở hướng dẫn của Bee Pu" onclick="toggleBeeGuide(undefined, true)"><span class="pu-guide-art" aria-hidden="true"><img src="assets/seasonal/bee-pu-christmas-512.webp" srcset="assets/seasonal/bee-pu-christmas-256.webp 256w, assets/seasonal/bee-pu-christmas-512.webp 512w" sizes="(max-width: 820px) 64px, 152px" alt="" width="1254" height="1254" draggable="false"><svg class="pu-guide-mouth" viewBox="0 0 1254 1254" aria-hidden="true"><path class="pu-mouth-opening"/><path class="pu-mouth-tongue"/></svg></span></button>
 <button type="button" id="beeTourStop" class="bee-tour-stop" hidden="">Dừng dẫn đường</button><button type="button" class="bee-prompt-dismiss" aria-label="Thu gọn lời giới thiệu">×</button></aside>
 
 <script>
@@ -2289,14 +2330,14 @@ const BEE_GUIDE_STATES = {
 };
 
 const BEE_VOICE_TRACKS = {
-    hello: "assets/audio/pu/01-hero.mp3",
-    features: "assets/audio/pu/02-features.mp3",
-    recordings: "assets/audio/pu/03-recordings.mp3",
-    lecturers: "assets/audio/pu/04-lecturers.mp3",
-    schedule: "assets/audio/pu/05-schedule.mp3",
-    halloffame: "assets/audio/pu/06-halloffame.mp3",
-    faq: "assets/audio/pu/07-faq.mp3",
-    register: "assets/audio/pu/08-register.mp3"
+    hello: "assets/seasonal/audio/pu-clean/01-hero.mp3",
+    features: "assets/seasonal/audio/pu-clean/02-features.mp3",
+    recordings: "assets/seasonal/audio/pu-clean/03-recordings.mp3",
+    lecturers: "assets/seasonal/audio/pu-clean/04-lecturers.mp3",
+    schedule: "assets/seasonal/audio/pu-clean/05-schedule.mp3",
+    halloffame: "assets/seasonal/audio/pu-clean/06-halloffame.mp3",
+    faq: "assets/seasonal/audio/pu-clean/07-faq.mp3",
+    register: "assets/seasonal/audio/pu-clean/08-register.mp3"
 };
 
 const BEE_TOUR_SECTIONS = {
@@ -2467,25 +2508,36 @@ function isBeeVoiceIntentCurrent(intent) {
     return beeVoiceEnabled && intent === beeVoiceIntentToken;
 }
 
+// Pu voice transition click guard — 14 ms, token protected.
 function stopBeeVoice({ clearPending = true } = {}) {
     if (clearPending) {
         clearTimeout(beeVoicePendingTimer);
         beeVoicePendingState = null;
     }
-    beeVoicePlayToken += 1;
+    const stopToken = ++beeVoicePlayToken;
     const audio = getBeeGuideAudio();
+    let fading = false;
     if (audio) {
         audio.onloadedmetadata = null;
         audio.onended = null;
         audio.onerror = null;
-        audio.pause();
-        try { audio.currentTime = 0; } catch (error) { /* metadata may not be ready yet */ }
+        const pauseAndReset = () => {
+            if (stopToken !== beeVoicePlayToken) return;
+            audio.pause();
+            try { audio.currentTime = 0; } catch (error) { /* metadata may not be ready yet */ }
+        };
+        fading = beeVoiceEnabled && !document.hidden && !audio.paused && !audio.ended
+            && typeof window.rampPuVoiceGain === "function"
+            && window.rampPuVoiceGain(0, 14) === true;
+        if (fading) setTimeout(pauseAndReset, 14);
+        else pauseAndReset();
     }
     beeVoiceCurrentTrack = null;
     document.getElementById("beeGuide")?.classList.remove("is-speaking");
+    return fading;
 }
 
-function playBeeVoiceForState(stateKey, promptText) {
+async function playBeeVoiceForState(stateKey, promptText) {
     const source = BEE_VOICE_TRACKS[stateKey];
     const audio = getBeeGuideAudio();
     if (!beeVoiceEnabled || !source || !audio || beePlayedVoiceTracks.has(source) || document.hidden) {
@@ -2493,8 +2545,12 @@ function playBeeVoiceForState(stateKey, promptText) {
         return Promise.resolve(false);
     }
 
-    stopBeeVoice({ clearPending: false });
+    const fading = stopBeeVoice({ clearPending: false });
     const token = ++beeVoicePlayToken;
+    if (fading) {
+        await new Promise(resolve => setTimeout(resolve, 14));
+        if (!beeVoiceEnabled || document.hidden || token !== beeVoicePlayToken || beeGuideCurrentState !== stateKey) return false;
+    }
     beeVoiceCurrentTrack = source;
     audio.src = source;
     audio.load();
@@ -2943,9 +2999,9 @@ document.addEventListener("DOMContentLoaded", initBeeGuide);
 </script>
 
 
-<script src="assets/modern/pu-guide-art.js?v=20261113"></script>
+<script src="assets/modern/pu-guide-art.js?v=20261205-clean-transitions"></script>
 
 
 
-<script src="assets/modern/tiktok-stats-v8.js?v=8"></script><script src="assets/modern/v8.js?v=20261121-scroll"></script><script type="module" src="assets/modern/family-photo.js?v=20261113-pu"></script></body></html>
+<script src="assets/modern/tiktok-stats-v8.js?v=8"></script><script src="assets/modern/v8.js?v=20261205-preview-media"></script></body></html>
 

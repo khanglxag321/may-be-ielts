@@ -9,10 +9,34 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let context;
   let analyser;
+  let outputGain;
   let samples;
   let frame = 0;
   let energy = 0;
   let lastFrame = 0;
+
+  // Optional: native playback still works before Web Audio is unlocked.
+  // Metering stays before this gain so the original mouth animation is intact.
+  window.rampPuVoiceGain = (target, durationMs = 20) => {
+    if (!outputGain || context?.state !== 'running') return false;
+    try {
+      const now = context.currentTime;
+      const gain = outputGain.gain;
+      if (typeof gain.cancelAndHoldAtTime === 'function') gain.cancelAndHoldAtTime(now);
+      else {
+        const current = gain.value;
+        gain.cancelScheduledValues(now);
+        gain.setValueAtTime(current, now);
+      }
+      const level = Math.max(0, Math.min(1, Number(target)));
+      const seconds = Math.max(0, Number(durationMs) || 0) / 1000;
+      if (seconds) gain.linearRampToValueAtTime(level, now + seconds);
+      else gain.setValueAtTime(level, now);
+      return true;
+    } catch {
+      return false;
+    }
+  };
 
   window.connectPuAudio = async () => {
     try {
@@ -23,9 +47,13 @@
       if (context.state !== 'running' || analyser) return;
       const meter = context.createAnalyser();
       meter.fftSize = 256;
-      meter.connect(context.destination);
+      const gain = context.createGain();
+      gain.gain.value = audio.paused ? 0 : 1;
+      meter.connect(gain);
+      gain.connect(context.destination);
       context.createMediaElementSource(audio).connect(meter);
       analyser = meter;
+      outputGain = gain;
       samples = new Float32Array(meter.fftSize);
     } catch {
       // Playback still works when the browser does not expose a usable analyser.
@@ -72,6 +100,10 @@
     }
   }
 
+  audio.addEventListener('playing', () => window.rampPuVoiceGain(1, 20));
+  for (const event of ['pause', 'ended', 'emptied']) {
+    audio.addEventListener(event, () => window.rampPuVoiceGain(0, 0));
+  }
   for (const event of ['playing', 'pause', 'ended', 'emptied']) audio.addEventListener(event, sync);
   new MutationObserver(sync).observe(guide, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', sync);

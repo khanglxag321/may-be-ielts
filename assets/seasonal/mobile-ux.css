@@ -1,0 +1,72 @@
+/* Focused touch improvements. The existing desktop guide keeps its flight path. */
+@media (max-width: 820px), (max-width: 1024px) and (pointer: coarse) {
+  #beeGuide {
+    inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)) auto !important;
+    width: 64px !important;
+    height: 64px !important;
+    transform: none !important;
+    animation: none !important;
+    will-change: auto;
+  }
+  #beeGuide .bee-guide-avatar {
+    transform: none !important;
+    pointer-events: auto;
+  }
+  #beeGuide .pu-guide-art { transform: none !important; }
+  #beeGuide .bee-guide-voice-toggle {
+    right: 68px;
+    bottom: 10px;
+    width: 44px;
+    height: 44px;
+  }
+  #beeGuide .bee-guide-prompt,
+  #beeGuide .bee-prompt-dismiss { display: none !important; }
+  #beeGuide .bee-guide-panel,
+  #beeGuide[data-panel="below"] .bee-guide-panel {
+    inset: auto 0 80px auto !important;
+    width: min(328px, calc(100vw - 24px));
+    max-height: calc(100dvh - 180px - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #beeGuide.is-open .bee-guide-panel { display: block; }
+  #beeGuide .bee-tour-stop {
+    inset: auto 0 80px auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  #beeGuide .bee-tour-stop[hidden] { display: none; }
+  html.mobile-form-focused #beeGuide,
+  html.mobile-overlay-open #beeGuide {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  html.mobile-form-focused #beeGuide *,
+  html.mobile-overlay-open #beeGuide * { pointer-events: none !important; }
+  #heroPuIntro,
+  #beeTourStart,
+  .schedule-filter-button,
+  .feature-tile-foot > a {
+    min-height: 44px;
+  }
+  .feature-tile-foot > a { display: inline-flex; align-items: center; }
+  .footer-col li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  #registrationForm input,
+  #registrationForm select { scroll-margin-block: 105px 130px; }
+  #recordingModal,
+  .tuition-modal-card,
+  .privilege-dialog,
+  .hof-dialog-grid { overscroll-behavior: contain; }
+}
+
+.zoomable-image[role="button"]:focus-visible {
+  outline: 3px solid #2c6bff;
+  outline-offset: 4px;
+}

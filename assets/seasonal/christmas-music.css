@@ -1,0 +1,27 @@
+.season-music-controls { display:inline-flex; align-items:center; }
+.world-controls .season-music-toggle,
+.season-music-toggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:9px 14px;
+  border:1px solid #ffffff35;
+  border-radius:999px;
+  background:#ffffff08;
+  color:#dce6ff;
+  font:500 12px/1.4 'Plus Jakarta Sans',sans-serif;
+  touch-action:manipulation;
+  user-select:none;
+  cursor:pointer;
+  transition:background 150ms ease-out,transform 150ms ease-out;
+}
+.season-music-icon { width:18px; height:18px; flex:none; color:#9ec1ff; }
+.season-music-state { padding-left:8px; border-left:1px solid #ffffff2d; font-size:10px; color:#b3c5e5; }
+.season-music-toggle[aria-pressed="true"] { border-color:#a8c4ff77; background:#7fa7ff19; }
+.season-music-toggle:active { transform:scale(.98); }
+.season-music-toggle:focus-visible { outline:3px solid #7fa7ff; outline-offset:4px; }
+.season-music-announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(hover:hover) and (pointer:fine) { .season-music-toggle:hover { background:#ffffff15; } }
+@media(prefers-reduced-motion:reduce) { .season-music-toggle { transition:none; } }

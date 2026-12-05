@@ -1,0 +1,262 @@
+/* Painted depth planes: the room, tree, family and foreground are separate
+   alpha assets. Only their transforms/opacity move; there is no render loop. */
+#hero.christmas-eve-hero[data-eve-scene="layered"] .eve-hero-layout {
+  pointer-events: none;
+}
+#hero.christmas-eve-hero[data-eve-scene="layered"] .eve-hero-copy {
+  pointer-events: none;
+}
+#hero.christmas-eve-hero[data-eve-scene="layered"] .eve-hero-copy :is(h1,p,a,button) { pointer-events: auto; }
+#hero.christmas-eve-hero .eve-layered-scene {
+  z-index: 0;
+  pointer-events: none;
+  --eve-stage-width: min(100%, 200svh);
+  --eve-stage-ratio: 2 / 1;
+  --eve-family-left: 43%;
+  --eve-family-width: 48%;
+  --eve-family-bottom: 4%;
+  --eve-tree-left: 73%;
+  --eve-tree-width: 26%;
+  --eve-tree-bottom: 11%;
+  --eve-foreground-left: 42%;
+  --eve-foreground-width: 14%;
+  --eve-foreground-bottom: 1%;
+}
+#hero.christmas-eve-hero .eve-layered-scene::after {
+  z-index: 1;
+}
+#hero.christmas-eve-hero .eve-diorama-stage {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--eve-stage-width);
+  aspect-ratio: var(--eve-stage-ratio);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#hero.christmas-eve-hero .eve-parallax-plane {
+  transform: translate3d(0, 0, 0);
+  transition: transform 180ms cubic-bezier(.2,.65,.35,1);
+  pointer-events: none;
+}
+#hero.christmas-eve-hero .eve-room-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+#hero.christmas-eve-hero .eve-room-layer .eve-scene-picture,
+#hero.christmas-eve-hero .eve-room-layer .eve-scene-image {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+#hero.christmas-eve-hero .eve-room-layer .eve-scene-image {
+  position: static;
+  object-fit: fill;
+  max-height: none;
+}
+#hero.christmas-eve-hero .eve-floor-layer {
+  position: absolute;
+  left: 37%;
+  bottom: 0;
+  width: 63%;
+  height: 14%;
+  z-index: 1;
+}
+#hero.christmas-eve-hero .eve-floor-shadow {
+  position: absolute;
+  inset: 3% 2% 0;
+  background: radial-gradient(ellipse, #03091f7a 0%, #03091f38 42%, #03091f00 74%);
+}
+#hero.christmas-eve-hero .eve-floor-reflection {
+  position: absolute;
+  inset: 0 -3% 4% 25%;
+  background: radial-gradient(ellipse at 67% 50%, #ffd18470 0%, #f4c56a26 36%, #ffc66f00 72%);
+  opacity: .72;
+  transition: opacity 220ms ease;
+}
+#hero.christmas-eve-hero .eve-tree-layer {
+  position: absolute;
+  left: var(--eve-tree-left);
+  bottom: var(--eve-tree-bottom);
+  width: var(--eve-tree-width);
+  aspect-ratio: 2 / 3;
+  z-index: 2;
+}
+#hero.christmas-eve-hero .eve-tree-touch {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #ffe6a3;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+#hero.christmas-eve-hero .eve-tree-touch:focus-visible {
+  outline: 2px dashed #ffe6a3;
+  outline-offset: 5px;
+}
+#hero.christmas-eve-hero .eve-tree-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 96%;
+  pointer-events: none;
+}
+#hero.christmas-eve-hero .eve-tree-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+}
+#hero.christmas-eve-hero .eve-tree-lights {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 1;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+#hero.christmas-eve-hero .eve-tree-bulb,
+#hero.christmas-eve-hero .eve-tree-star-light {
+  position: absolute;
+  display: block;
+  width: clamp(3px, .34vw, 7px);
+  height: clamp(3px, .34vw, 7px);
+  border-radius: 50%;
+  background: #fff8d6;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#hero.christmas-eve-hero .eve-tree-bulb::before,
+#hero.christmas-eve-hero .eve-tree-star-light::before {
+  content: "";
+  position: absolute;
+  width: clamp(23px, 2.7vw, 54px);
+  height: clamp(23px, 2.7vw, 54px);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8cfdf 0%, #ffe3a1b8 11%, #ffc66f61 31%, #ffc66f00 70%);
+}
+#hero.christmas-eve-hero .eve-tree-star-light {
+  width: clamp(13px, 1.6vw, 32px);
+  height: clamp(13px, 1.6vw, 32px);
+  background: #fff0b1;
+  clip-path: polygon(50% 0, 61% 35%, 98% 38%, 69% 60%, 79% 98%, 50% 76%, 21% 98%, 31% 60%, 2% 38%, 39% 35%);
+}
+#hero.christmas-eve-hero .eve-tree-star-halo {
+  position: absolute;
+  width: clamp(45px, 6vw, 120px);
+  height: clamp(45px, 6vw, 120px);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #fff5d99c 0%, #ffde9b42 27%, #ffce7c00 70%);
+  pointer-events: none;
+}
+#hero.christmas-eve-hero .eve-layered-scene[data-lights="off"] .eve-tree-lights,
+#hero.christmas-eve-hero .eve-layered-scene[data-lights="off"] .eve-floor-reflection {
+  opacity: 0;
+}
+#hero.christmas-eve-hero .eve-family-layer {
+  position: absolute;
+  left: var(--eve-family-left);
+  bottom: var(--eve-family-bottom);
+  width: var(--eve-family-width);
+  aspect-ratio: 3 / 2;
+  z-index: 3;
+}
+#hero.christmas-eve-hero .eve-family-shadow {
+  position: absolute;
+  left: 3%;
+  bottom: -1%;
+  width: 94%;
+  height: 12%;
+  background: radial-gradient(ellipse, #03091fb3 0%, #03091f61 42%, #03091f00 72%);
+  pointer-events: none;
+}
+#hero.christmas-eve-hero .eve-family-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+}
+#hero.christmas-eve-hero .eve-foreground-layer {
+  position: absolute;
+  left: var(--eve-foreground-left);
+  bottom: var(--eve-foreground-bottom);
+  width: var(--eve-foreground-width);
+  aspect-ratio: 3 / 2;
+  z-index: 4;
+}
+#hero.christmas-eve-hero .eve-foreground-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+}
+#hero.christmas-eve-hero #eveLightButton[hidden] { display: inline-flex !important; }
+#hero.christmas-eve-hero #eveLightButton .eve-light-state-label { font: inherit; }
+
+@media (max-width: 899px) and (orientation: portrait) {
+  #hero.christmas-eve-hero .eve-layered-scene {
+    --eve-stage-width: min(100%, 66.666667svh);
+    --eve-stage-ratio: 2 / 3;
+    --eve-family-left: 1%;
+    --eve-family-width: 94%;
+    --eve-family-bottom: 5%;
+    --eve-tree-left: 45%;
+    --eve-tree-width: 54%;
+    --eve-tree-bottom: 18%;
+    --eve-foreground-left: 0%;
+    --eve-foreground-width: 28%;
+    --eve-foreground-bottom: 1%;
+  }
+  #hero.christmas-eve-hero .eve-floor-layer { left: 1%; width: 98%; height: 12%; }
+  #hero.christmas-eve-hero .eve-tree-bulb { width: 3px; height: 3px; }
+  #hero.christmas-eve-hero .eve-tree-bulb::before { width: 26px; height: 26px; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  #hero.christmas-eve-hero .eve-layered-scene {
+    --eve-tree-left: 74%;
+    --eve-tree-width: 24%;
+    --eve-tree-bottom: 6%;
+    --eve-foreground-width: 15%;
+  }
+}
+
+@media (max-height: 500px) and (max-width: 600px) and (orientation: portrait) {
+  #hero.christmas-eve-hero .eve-layered-scene {
+    --eve-tree-width: 38%;
+    --eve-tree-left: 61%;
+    --eve-tree-bottom: 16%;
+    --eve-family-bottom: 5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero.christmas-eve-hero .eve-parallax-plane,
+  #hero.christmas-eve-hero .eve-tree-lights,
+  #hero.christmas-eve-hero .eve-floor-reflection { transition: none; }
+}

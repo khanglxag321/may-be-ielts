@@ -1,0 +1,37 @@
+/* Audio remains controllable without becoming part of the hero/header composition. */
+header .nav-container > .season-controls,
+header .nav-container > .season-music-controls { display:none !important; }
+.season-music-controls { display:inline-flex; align-items:center; width:auto; height:auto; min-height:44px; flex-shrink:0; }
+.season-music-controls > button { min-width:44px; min-height:44px; }
+.season-music-controls > button svg { width:18px; height:18px; }
+.season-music-controls > button > span { display:inline; }
+.season-music-footer { display:inline-flex; align-items:center; min-height:44px; }
+.season-music-footer[hidden] { display:none !important; }
+.season-music-footer .season-music-toggle {
+  color:#b9ccf7;
+  background:transparent;
+  border:1px solid #7fa7ff30;
+  padding:8px 12px;
+  font:500 13px/1.5 'Plus Jakarta Sans',sans-serif;
+}
+.season-music-footer .season-music-state { font-size:12px; color:#b9ccf7; }
+.season-music-footer .season-music-icon { color:#9ec1ff; }
+#mobileMenu .season-music-controls { display:flex; width:100%; min-height:44px; margin:7px 0; }
+#mobileMenu .season-music-toggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  width:100%;
+  min-height:44px;
+  padding:10px 14px;
+  border:1px solid var(--blue-100,#dce6ff);
+  border-radius:10px;
+  background:#fff;
+  color:var(--navy-900,#0f1b4c);
+  font:500 16px/1.5 'Plus Jakarta Sans',sans-serif;
+  text-align:left;
+}
+#mobileMenu .season-music-state { margin-inline-start:auto; color:var(--navy-900,#0f1b4c); border-left-color:#dce6ff; font-size:14px; white-space:nowrap; }
+#mobileMenu .season-music-icon { color:var(--blue-500,#2c6bff); }
+#mobileMenu .season-music-toggle:focus-visible { outline:3px solid var(--blue-500,#2c6bff); outline-offset:3px; }

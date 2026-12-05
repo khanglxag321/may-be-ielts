@@ -1,0 +1,107 @@
+/* Reuse the actual controls and their audio handlers; only placement changes. */
+@media (max-width: 820px), (max-width: 1024px) and (pointer: coarse) {
+  .nav-container > #beeGuideVoiceToggle {
+    position: static !important;
+    inset: auto !important;
+    display: inline-grid !important;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--blue-100, #dce6ff);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--blue-500, #2c6bff);
+    font-size: 19px;
+    line-height: 1;
+    box-shadow: none;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-container > #beeGuideVoiceToggle[aria-pressed="false"] {
+    background: var(--blue-50, #f4f7ff);
+    color: var(--blue-500, #2c6bff);
+  }
+
+  .nav-container > #beeGuideVoiceToggle .bee-guide-voice-status {
+    display: none;
+  }
+
+  /* A consistent speaker glyph remains recognizable even before autoplay unlocks. */
+  .nav-container > #beeGuideVoiceToggle .bee-guide-voice-glyph {
+    display: none;
+  }
+
+  .nav-container > #beeGuideVoiceToggle::before {
+    content: "";
+    display: block;
+    width: 21px;
+    height: 21px;
+    pointer-events: none;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232c6bff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4V5Z'/%3E%3Cpath d='M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14'/%3E%3C/svg%3E");
+  }
+
+  .nav-container > #beeGuideVoiceToggle[aria-pressed="false"]::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232c6bff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4V5Z'/%3E%3Cpath d='m16 9 6 6m0-6-6 6'/%3E%3C/svg%3E");
+  }
+
+  .nav-container > #beeGuideVoiceToggle:focus-visible,
+  #mobileMenu > #beeTourStop:focus-visible {
+    outline: 3px solid var(--blue-500, #2c6bff);
+    outline-offset: 3px;
+  }
+
+  #mobileMenu > #beeTourStop {
+    position: static !important;
+    inset: auto !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin: 0 0 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--blue-300, #7fa7ff);
+    border-radius: 10px;
+    background: var(--blue-50, #f4f7ff);
+    color: var(--blue-500, #2c6bff);
+    box-shadow: none;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    touch-action: manipulation;
+  }
+
+  #mobileMenu > #beeTourStop[hidden] {
+    display: none !important;
+  }
+
+  html.touch-guide-quiet-zone #beeGuide {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  html.touch-guide-quiet-zone #beeGuide * {
+    pointer-events: none !important;
+  }
+
+  html.touch-guide-quiet-zone #beeGuide .bee-guide-avatar,
+  html.touch-guide-quiet-zone #beeGuide .bee-guide-panel,
+  html.touch-guide-quiet-zone #beeGuide .bee-guide-prompt,
+  html.touch-guide-quiet-zone #beeGuide .bee-prompt-dismiss {
+    visibility: hidden !important;
+  }
+}

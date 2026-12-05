@@ -1,0 +1,96 @@
+/* The wordmark has enough weight to balance the family scene. These rules
+   affect desktop copy only; the established portrait/short-window layouts stay. */
+@media (min-width: 900px) and (min-height: 501px) {
+  #hero.christmas-eve-hero .eve-hero-copy {
+    width: min(580px, 36vw);
+    margin-left: max(0px, calc((42vw - min(580px, 36vw)) / 2 - 5vw));
+    padding: 0;
+  }
+
+  #hero.christmas-eve-hero .hero-eyebrow {
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+
+  #hero.christmas-eve-hero .hero-title {
+    font-size: clamp(56px, 5.1vw, 92px);
+    line-height: 1.04;
+    letter-spacing: -.06em;
+    font-weight: 600;
+  }
+
+  #hero.christmas-eve-hero .hero-course-label {
+    margin-top: 18px;
+    font-size: clamp(18px, 1.15vw, 22px);
+    line-height: 1.5;
+  }
+
+  #hero.christmas-eve-hero .hero-slogan {
+    max-width: 39ch;
+    margin-top: 12px;
+    font-size: 17px;
+    line-height: 1.7;
+    text-wrap: balance;
+  }
+
+  #hero.christmas-eve-hero .hero-buttons {
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  #hero.christmas-eve-hero .hero-buttons .btn {
+    min-height: 52px;
+    padding: 13px 20px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  #hero.christmas-eve-hero .eve-tour-controls {
+    margin-top: 14px;
+    gap: 4px 18px;
+  }
+
+  #hero.christmas-eve-hero .eve-tour-controls button {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) and (min-height: 501px) {
+  #hero.christmas-eve-hero .hero-title {
+    font-size: clamp(52px, 5.1vw, 64px);
+  }
+
+  #hero.christmas-eve-hero .hero-course-label {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+
+  #hero.christmas-eve-hero .hero-slogan {
+    font-size: 16px;
+  }
+
+  #hero.christmas-eve-hero .hero-buttons .btn {
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  #hero.christmas-eve-hero .eve-tour-controls {
+    margin-top: 12px;
+    gap: 4px 14px;
+  }
+
+  #hero.christmas-eve-hero .eve-tour-controls button {
+    font-size: 13px;
+  }
+}
+
+/* Christmas red and green belong to the two complete lines of the closing
+   message, keeping the wordmark and all reading/navigation colors unchanged. */
+body[data-season="christmas"] .christmas-footer-greeting > .eve6-greeting-green {
+  color: #9de1bc;
+}
+
+body[data-season="christmas"] .christmas-footer-greeting > .eve6-greeting-red {
+  color: #ff8d87;
+}
