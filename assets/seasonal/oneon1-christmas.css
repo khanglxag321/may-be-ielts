@@ -1,0 +1,118 @@
+/* Seasonal additions only. Original may(be)1on1 layout, palette and cards stay in place. */
+.maybe-oneon1-christmas{--oneon1-red:#be3448;--oneon1-pine:#17654f}
+.maybe-oneon1-christmas [hidden]{display:none!important}
+.maybe-oneon1-christmas :is(button,a){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.maybe-oneon1-christmas :is(button,a,[tabindex]):focus-visible{outline:3px solid #2c6bff;outline-offset:4px}
+.maybe-oneon1-christmas .oneon1-skip-link{position:fixed;top:12px;left:16px;z-index:5000;background:#fff;color:#0f1b4c;padding:12px 18px;border-radius:10px;transform:translateY(-160%)}
+.maybe-oneon1-christmas .oneon1-skip-link:focus{transform:translateY(0)}
+.maybe-oneon1-christmas header{background:#fff;backdrop-filter:none}
+.maybe-oneon1-christmas .oneon1-menu-toggle{display:none}
+.maybe-oneon1-christmas :is(.cta-btn,.profile-link,.tab-btn,.modal-close){min-height:44px}
+.maybe-oneon1-christmas .mentor-bio{font-size:15px;line-height:1.8}
+.maybe-oneon1-christmas :is(#features,#mentors,#how-it-works,#faq){scroll-margin-top:96px}
+.maybe-oneon1-christmas .mentor-card:nth-child(3n+1) :is(.credential-btn,.score-item span){color:#214fba}
+.maybe-oneon1-christmas .mentor-card:nth-child(3n+2) :is(.credential-btn,.score-item span){color:#9b352d}
+.maybe-oneon1-christmas .mentor-card:nth-child(3n) :is(.credential-btn,.score-item span){color:#126b51}
+.maybe-oneon1-christmas .mentor-card:nth-child(3n+2) .schedule-btn,.maybe-oneon1-christmas .mentor-card:nth-child(3n) .schedule-btn{color:#0f1b4c}
+.maybe-oneon1-christmas .tab-btn{font-size:.75rem;position:relative}
+.maybe-oneon1-christmas .tab-btn.active::after{content:'';position:absolute;top:0;right:13px;width:6px;height:11px;background:repeating-linear-gradient(135deg,#fff5e8 0 3px,#c8394c 3px 5px,#fff5e8 5px 7px);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);pointer-events:none}
+.maybe-oneon1-christmas .mentor-portrait::after{content:'';position:absolute;right:17px;bottom:66px;width:24px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M15 14C3 16 2 6 3 3c6-1 14 0 12 11Z' fill='%23246b50'/%3E%3Cpath d='M16 14C15 2 25 1 29 3c1 7-2 13-13 11Z' fill='%23398564'/%3E%3Ccircle cx='15' cy='15' r='4' fill='%23c8394c'/%3E%3Ccircle cx='21' cy='18' r='3.5' fill='%23e45456'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.maybe-oneon1-christmas #hero{isolation:isolate}
+.maybe-oneon1-christmas .hero-content{z-index:2}
+.maybe-oneon1-christmas .oneon1-holiday-tree,.maybe-oneon1-christmas .oneon1-holiday-gifts{position:absolute;z-index:1;pointer-events:none;user-select:none}
+.maybe-oneon1-christmas .oneon1-holiday-tree{width:clamp(155px,18vw,245px);right:max(18px,calc(50% - 650px));bottom:-12px;opacity:.92}
+.maybe-oneon1-christmas .oneon1-holiday-gifts{width:clamp(140px,18vw,220px);left:max(18px,calc(50% - 650px));bottom:12px;opacity:.94}
+.maybe-oneon1-christmas .oneon1-holiday-tree img,.maybe-oneon1-christmas .oneon1-holiday-gifts img{display:block;width:100%;height:auto}
+.maybe-oneon1-christmas .oneon1-holiday-tree::after{content:'';position:absolute;inset:2% 36% auto 37%;height:16%;border-radius:50%;background:radial-gradient(ellipse,#ffdc7540,transparent 72%);mix-blend-mode:screen}
+.maybe-oneon1-christmas .oneon1-holiday-lights{position:absolute;z-index:3;top:78px;left:0;right:0;height:43px;border-top:1px solid #6080716b;pointer-events:none;overflow:hidden}
+.maybe-oneon1-christmas .oneon1-holiday-lights i{position:absolute;top:0;left:var(--bulb-x);width:5px;height:13px;border-radius:0 0 6px 6px;background:#ffda80;box-shadow:0 3px 12px 4px #ffcd583d;transform:rotate(var(--bulb-angle));transform-origin:50% 0}
+.maybe-oneon1-christmas .oneon1-holiday-lights i:nth-child(3n){background:#f3a09d;box-shadow:0 3px 11px 3px #f47e6730}
+.maybe-oneon1-christmas .oneon1-holiday-lights i:nth-child(3n+1){background:#a3d3b1;box-shadow:0 3px 11px 3px #80bd9830}
+.maybe-oneon1-christmas .feature-icon{position:relative}
+.maybe-oneon1-christmas .feature-icon::after{content:'';position:absolute;right:-5px;top:-4px;width:10px;height:10px;border:2px solid #fff3d8;border-radius:50%;background:#c8394c}
+.maybe-oneon1-christmas .oneon1-seasonal-note{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:26px;border-top:1px solid #ffffff1f}
+.maybe-oneon1-christmas .oneon1-seasonal-note p{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;color:#f1d49b;line-height:1.5}
+.maybe-oneon1-christmas .oneon1-seasonal-note p span{color:#ffafaf}
+.maybe-oneon1-christmas .season-music-toggle{font-size:12px;min-height:44px}
+.maybe-oneon1-christmas .season-music-state{font-size:12px}
+.maybe-oneon1-christmas .footer-links a{min-height:44px;display:flex;align-items:center}
+.maybe-oneon1-christmas .capacity-header{font-size:12px;line-height:1.65}
+.maybe-oneon1-christmas .status-text{font-size:12px;line-height:1.65}
+.maybe-oneon1-christmas .capacity-sync-note{font-size:12px;line-height:1.7;color:#52607c;margin-top:7px}
+.maybe-oneon1-christmas .faq-question{width:100%;font:inherit;text-align:left;border:0;background:transparent;color:#0f1b4c;font-weight:750;line-height:1.65;min-height:64px}
+.maybe-oneon1-christmas .faq-answer{max-height:none!important;padding:0 26px 24px!important;font-size:15px;line-height:1.85;overflow:visible;transition:none}
+.maybe-oneon1-christmas .modal{display:none;position:fixed;inset:0;width:min(1040px,calc(100% - 40px));height:fit-content;max-height:calc(100dvh - 40px);margin:auto;padding:0;border:0;border-radius:26px;background:#fff;color:#0f1b4c;overflow:auto;overscroll-behavior:contain;backdrop-filter:none}
+.maybe-oneon1-christmas .modal[open]{display:block}
+.maybe-oneon1-christmas .modal::backdrop{background:#050a1fd9;backdrop-filter:none}
+.maybe-oneon1-christmas .modal-content{max-width:none;margin:0;border:0;box-shadow:none;animation:none}
+.maybe-oneon1-christmas .modal-close{width:44px;height:44px;z-index:2}
+.maybe-oneon1-christmas .modal-header{padding-right:48px}
+.maybe-oneon1-christmas .modal-title{font-size:clamp(1.25rem,3vw,1.75rem);line-height:1.35;text-wrap:balance}
+.maybe-oneon1-christmas .modal-meta{font-size:13px;line-height:1.7}
+.maybe-oneon1-christmas .certificate-modal{width:min(1040px,calc(100% - 32px))}
+.maybe-oneon1-christmas .certificate-image{border-radius:0;max-height:calc(100dvh - 210px)}
+.maybe-oneon1-christmas .oneon1-day-tabs{display:none}
+.maybe-oneon1-christmas .timetable.oneon1-empty{display:block;min-width:0;width:100%}
+.maybe-oneon1-christmas .oneon1-schedule-state{padding:32px 24px;border-radius:14px;text-align:center;background:#f4f7ff}
+.maybe-oneon1-christmas .oneon1-schedule-state h4{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:10px}
+.maybe-oneon1-christmas .oneon1-schedule-state p{font-size:15px;line-height:1.8;color:#52607c}
+.maybe-oneon1-christmas .oneon1-schedule-retry{min-height:44px;margin-top:18px;padding:9px 18px;border:1px solid #c3d2f4;background:#fff;color:#2459cc;border-radius:999px;font:700 13px/1.5 'Plus Jakarta Sans',sans-serif}
+.maybe-oneon1-christmas .slot-status{display:block;font-size:12px;margin-top:4px}
+.maybe-oneon1-christmas .time-slot.unavailable{text-decoration:none}
+.maybe-oneon1-christmas .time-slot.unavailable .slot-time{text-decoration:line-through}
+@media(hover:hover) and (pointer:fine){.maybe-oneon1-christmas .mentor-card:nth-child(3n+1) .credential-btn:hover{color:#fff}.maybe-oneon1-christmas .mentor-card:nth-child(3n+2) .credential-btn:hover,.maybe-oneon1-christmas .mentor-card:nth-child(3n) .credential-btn:hover{color:#0f1b4c}}
+@media(hover:none){.maybe-oneon1-christmas .mentor-card:hover{transform:none}.maybe-oneon1-christmas .mentor-card:hover .mentor-img{transform:none}}
+@media(max-width:1080px){.maybe-oneon1-christmas .oneon1-holiday-tree{width:170px;right:2px}.maybe-oneon1-christmas .oneon1-holiday-gifts{width:155px;left:4px}}
+@media(max-width:768px){
+ .maybe-oneon1-christmas .oneon1-navigation{display:none;position:absolute;top:70px;left:0;right:0;padding:14px 20px 20px;background:#fff;border-bottom:1px solid #dce6ff;box-shadow:0 12px 24px #0f1b4c0a}
+ .maybe-oneon1-christmas .oneon1-navigation.is-open{display:block}
+ .maybe-oneon1-christmas .nav-links{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+ .maybe-oneon1-christmas .nav-links a{display:flex;align-items:center;min-height:48px;padding:8px 12px;border-radius:10px;background:#f4f7ff;font-size:14px}
+ .maybe-oneon1-christmas .oneon1-menu-toggle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;flex:none;border:1px solid #dce6ff;border-radius:50%;background:white}
+ .maybe-oneon1-christmas .oneon1-menu-toggle span{display:block;width:16px;height:2px;background:#0f1b4c;transition:transform .15s}
+ .maybe-oneon1-christmas .oneon1-menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+ .maybe-oneon1-christmas .oneon1-menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+ .maybe-oneon1-christmas .nav-actions{gap:8px}
+ .maybe-oneon1-christmas header .cta-btn{min-height:44px;font-size:12px;padding:10px 12px;letter-spacing:0}
+ .maybe-oneon1-christmas .logo{font-size:1rem;gap:6px}
+ .maybe-oneon1-christmas .logo-mark{width:26px;height:26px;flex-basis:26px}
+ .maybe-oneon1-christmas .oneon1-holiday-lights{top:70px;height:30px}
+ .maybe-oneon1-christmas .oneon1-holiday-tree{width:125px;right:-8px;bottom:-10px;opacity:.8}
+ .maybe-oneon1-christmas .oneon1-holiday-gifts{width:115px;left:-8px;bottom:8px;opacity:.85}
+ .maybe-oneon1-christmas .hero-content{padding-inline:20px}
+ .maybe-oneon1-christmas .hero-slogan{font-size:16px}
+ .maybe-oneon1-christmas .hero-cta .cta-btn{font-size:13px!important;min-height:50px;width:auto;padding:15px 22px!important}
+ .maybe-oneon1-christmas .tab-btn{font-size:12px;min-height:48px;padding-inline:12px;letter-spacing:0}
+ .maybe-oneon1-christmas .mentor-bio{font-size:15px;line-height:1.85}
+ .maybe-oneon1-christmas .mentor-actions .cta-btn,.maybe-oneon1-christmas .credential-btn{font-size:12px;letter-spacing:0}
+ .maybe-oneon1-christmas .profile-link{font-size:13px}
+ .maybe-oneon1-christmas .capacity-header{flex-wrap:wrap;align-items:center;gap:6px}
+ .maybe-oneon1-christmas .capacity-header .status-text{text-align:left}
+ .maybe-oneon1-christmas .oneon1-seasonal-note{display:block;padding-top:24px}
+ .maybe-oneon1-christmas .oneon1-seasonal-note p{font-size:1.1rem}
+ .maybe-oneon1-christmas .oneon1-navigation .season-music-controls{margin:18px 0 0 8px}
+ .maybe-oneon1-christmas .oneon1-navigation .season-music-toggle{background:#f4f7ff;color:#0f1b4c;border-color:#dce6ff;min-height:44px}
+ .maybe-oneon1-christmas .oneon1-navigation .season-music-icon{color:#2459cc}
+ .maybe-oneon1-christmas .oneon1-navigation .season-music-state{color:#52607c;border-left-color:#c6d3ef}
+ .maybe-oneon1-christmas .modal{width:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:18px}
+ .maybe-oneon1-christmas .modal-content{padding:22px 18px}
+ .maybe-oneon1-christmas .modal-close{right:12px;top:12px}
+ .maybe-oneon1-christmas .modal-header{padding-right:44px;margin-bottom:20px;padding-bottom:18px}
+ .maybe-oneon1-christmas .certificate-modal .modal-content{padding-inline:10px}
+ .maybe-oneon1-christmas .certificate-modal .modal-header{margin-inline:8px}
+ .maybe-oneon1-christmas .certificate-image{max-height:calc(100dvh - 170px)}
+ .maybe-oneon1-christmas .oneon1-day-tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 1px 10px;margin-bottom:12px;scrollbar-width:thin}
+ .maybe-oneon1-christmas .oneon1-day-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:0 0 58px;min-height:56px;border:1px solid #dce6ff;border-radius:10px;background:#fff;color:#52607c;font:700 12px/1.5 'Plus Jakarta Sans',sans-serif}
+ .maybe-oneon1-christmas .oneon1-day-tab small{font-size:11px;font-weight:500}
+ .maybe-oneon1-christmas .oneon1-day-tab[aria-selected=true]{background:#0f1b4c;color:white;border-color:#0f1b4c}
+ .maybe-oneon1-christmas .timetable-container{padding-bottom:0;margin-bottom:20px}
+ .maybe-oneon1-christmas .timetable{display:block;min-width:0}
+ .maybe-oneon1-christmas .day-col:not(.is-selected){display:none}
+ .maybe-oneon1-christmas .day-header{font-size:14px;padding:12px}
+ .maybe-oneon1-christmas .time-slot{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:14px 16px;margin-top:8px}
+ .maybe-oneon1-christmas .slot-status{font-size:12px;margin:0}
+ .maybe-oneon1-christmas .modal-footer .cta-btn{font-size:12px;letter-spacing:0;width:100%;min-height:48px}
+}
+@media(max-width:380px){.maybe-oneon1-christmas .container.nav-container{padding-inline:12px}.maybe-oneon1-christmas header .cta-btn{padding-inline:9px;font-size:12px}.maybe-oneon1-christmas .logo{font-size:.96rem}.maybe-oneon1-christmas .logo-mark{width:24px;height:24px;flex-basis:24px}.maybe-oneon1-christmas .oneon1-holiday-tree{width:105px}.maybe-oneon1-christmas .oneon1-holiday-gifts{width:100px}.maybe-oneon1-christmas .tab-btn{font-size:12px;padding-inline:8px}}
+@media(max-height:520px) and (orientation:landscape){.maybe-oneon1-christmas #hero{min-height:0;padding-top:120px;padding-bottom:80px}.maybe-oneon1-christmas .oneon1-holiday-tree{width:120px}.maybe-oneon1-christmas .oneon1-holiday-gifts{width:110px}.maybe-oneon1-christmas .certificate-image{max-height:calc(100dvh - 155px)}}
+@media(prefers-reduced-motion:reduce){.maybe-oneon1-christmas *,.maybe-oneon1-christmas *::before,.maybe-oneon1-christmas *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   if (window.maybeChristmasMusic) return;
-  const normalSource = 'assets/seasonal/audio/christmas-eve-ambient.mp3';
-  const quietSource = 'assets/seasonal/audio/christmas-eve-ambient-soft.mp3';
+  const normalSource = 'assets/seasonal/audio/maybe-jingle-bells-20261206.mp3';
+  const quietSource = 'assets/seasonal/audio/maybe-jingle-bells-20261206-soft.mp3';
   const storageKey = 'maybe-christmas-music';
   const normalGain = .07;
   const duckGain = .007;
@@ -66,8 +66,8 @@
     const voice = document.getElementById('beeGuideAudio');
     return !!voice && !voice.paused && !voice.ended && !voice.muted && voice.volume > 0;
   }
-  const modalCandidates = [...document.querySelectorAll('#recordingModal,dialog')]
-    .filter(element => element.id === 'recordingModal' || element.querySelector('video,iframe'));
+  const modalCandidates = [...document.querySelectorAll('#recordingModal,dialog,[data-music-pause="true"]')]
+    .filter(element => element.id === 'recordingModal' || element.dataset.musicPause === 'true' || element.querySelector('video,iframe'));
   function mediaBlocking() {
     if (modalCandidates.some(element => element.tagName === 'DIALOG' ? element.open : getComputedStyle(element).display !== 'none')) return true;
     return [...document.querySelectorAll('video,audio')].some(element =>

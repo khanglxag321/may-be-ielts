@@ -1,0 +1,126 @@
+/* Quiet tools beside the painted scene: each action has one complete surface. */
+#hero.christmas-eve-hero .eve-tour-controls {
+  column-gap: 7px;
+  row-gap: 7px;
+  align-items: center;
+}
+
+#hero.christmas-eve-hero .eve-tour-controls button,
+#hero.christmas-eve-hero .eve-tour-controls .eve-light-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid #cfdbf742;
+  border-radius: 999px;
+  background: #0f1b4c;
+  color: #e2eaff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  transform: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 100ms ease;
+}
+
+#hero.christmas-eve-hero .eve-tour-controls button *,
+#hero.christmas-eve-hero .eve-tour-controls button:is(:hover,:active,:focus-visible) {
+  text-decoration: none;
+}
+
+#hero.christmas-eve-hero .eve-tour-controls button > .home-tool-label {
+  color: inherit;
+  font: inherit;
+}
+#hero.christmas-eve-hero :is(#heroPuIntro,#beeTourStart) > .home-tool-label { color: inherit; }
+
+#hero.christmas-eve-hero .eve-tour-controls button > .home-tool-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: #ffe3a3;
+  line-height: 1;
+}
+
+.home-tool-icon svg { display: block; width: 16px; height: 16px; }
+
+#hero.christmas-eve-hero .eve-tour-controls button[aria-pressed="true"] {
+  border-color: #ffe3a391;
+  background: #233565;
+  color: #ffe3a3;
+}
+
+#hero.christmas-eve-hero .eve-tour-controls button:focus-visible {
+  outline: 3px solid #ffe3a3;
+  outline-offset: 3px;
+}
+
+#hero.christmas-eve-hero .eve-tour-controls button:active { transform: translateY(1px); }
+
+@media (hover: hover) and (pointer: fine) {
+  #hero.christmas-eve-hero .eve-tour-controls button:hover {
+    color: #fff;
+    background: #1a2b6b;
+    border-color: #cfdbf799;
+    text-decoration: none;
+    transform: none;
+  }
+  #hero.christmas-eve-hero .eve-tour-controls button[aria-pressed="true"]:hover {
+    background: #2b4078;
+    border-color: #ffe3a3;
+    color: #ffe3a3;
+  }
+}
+
+/* A touch browser can retain :hover after tapping; its blue must stay legible. */
+#hero.christmas-eve-hero .hero-buttons .btn-primary:hover,
+header .nav-cta:hover { background: #245de5; }
+#hero.christmas-eve-hero .hero-buttons .btn-primary:active,
+header .nav-cta:active { background: #1d50c9; transform: translateY(1px); }
+
+@media (hover: none) {
+  #hero.christmas-eve-hero .hero-buttons .btn:hover,
+  header .nav-cta:hover { transform: none; }
+}
+
+/* Expand the hit area without moving the original navigation lettering. */
+header .logo,
+header .nav-links a { min-height: 44px; }
+header .nav-links a { min-width: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; }
+header .nav-links a:focus-visible,
+header .logo:focus-visible { outline-offset: 3px; }
+body.eve-header-over-scene header :is(.nav-links a,.logo):focus-visible { outline-color: #ffe3a3; }
+
+/* FAQ cards clip overflow, so the keyboard ring belongs inside the trigger. */
+.faq-question:focus-visible { outline-offset: -5px; border-radius: inherit; }
+
+/* The study previews and registration shortcut remain text links, with room
+   for a thumb instead of the old 22–28px text-line hit area. */
+#hubPanelSkills .study-skills-grid article a,
+.enrollment-shortcut a[href="#enrollment-guide"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 899px) {
+  #hero.christmas-eve-hero .eve-tour-controls button,
+  #hero.christmas-eve-hero .eve-tour-controls .eve-light-button { padding-inline: 9px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero.christmas-eve-hero .eve-tour-controls button { transition: none; }
+  #hero.christmas-eve-hero .eve-tour-controls button:active,
+  #hero.christmas-eve-hero .hero-buttons .btn:active,
+  header .nav-cta:active { transform: none; }
+}

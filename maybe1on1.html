@@ -931,8 +931,12 @@
         }
     </style>
 <link rel="stylesheet" href="assets/ui-quality.css?v=20261026">
+<link rel="stylesheet" href="assets/seasonal/snow.css?v=20261206">
+<link rel="stylesheet" href="assets/seasonal/christmas-music.css?v=20261206">
+<link rel="stylesheet" href="assets/seasonal/oneon1-christmas.css?v=20261206">
 </head>
-<body>
+<body class="maybe-oneon1-christmas" data-season="christmas">
+<a class="oneon1-skip-link" href="#mentors">Đến danh sách mentor</a>
 
     <!-- Reusable MAYBE Bee brand mark -->
     <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
@@ -967,21 +971,22 @@
                 <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#maybe-mark"/></svg>
                 <span class="logo-word">may(be)1on1.</span>
             </a>
-            <ul class="nav-links">
+            <nav class="oneon1-navigation" id="oneon1Navigation" aria-label="Điều hướng trang 1-1"><ul class="nav-links">
                 <li><a href="#features">Hình thức</a></li>
                 <li><a href="#mentors">Mentor</a></li>
                 <li><a href="#how-it-works">Quy trình</a></li>
                 <li><a href="#faq">FAQ</a></li>
-            </ul>
+            </ul></nav>
             <div class="nav-actions">
-                <a href="https://khanglxag321.github.io/may-be-ielts/" class="btn-return"><i class="fa-solid fa-arrow-left"></i> Về may(be)ielts</a>
-                <a href="#mentors" class="cta-btn">TÌM MENTOR</a>
+                <a href="index.html#hero" class="btn-return"><i class="fa-solid fa-arrow-left"></i> Về may(be)ielts</a>
+                <a href="#mentors" class="cta-btn">TÌM MENTOR</a><button class="oneon1-menu-toggle" type="button" aria-label="Mở menu" aria-controls="oneon1Navigation" aria-expanded="false"><span></span><span></span></button>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
     <section id="hero">
+        <div class="oneon1-holiday-lights" aria-hidden="true"></div><div class="oneon1-holiday-tree" aria-hidden="true"><img src="assets/seasonal/christmas-tree-cutout-512.webp" alt="" width="512" height="768" decoding="async"></div><div class="oneon1-holiday-gifts" aria-hidden="true"><img src="assets/seasonal/christmas-foreground-cutout-512.webp" alt="" width="512" height="338" decoding="async"></div>
         <div class="container hero-content">
             <span class="badge-new">PRIVATE COACHING MODEL</span>
             <h1 class="hero-title">
@@ -1103,20 +1108,20 @@
             
             <div class="faq-list">
                 <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">Một buổi học kéo dài bao lâu? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer"><br>Mỗi buổi học 1-1 tại may(be)1on1 kéo dài chuẩn 1 tiếng 30 phút. Đây là thời gian lý tưởng để vừa đảm bảo nạp đủ kiến thức lý thuyết, vừa có thời gian luyện tập và sửa lỗi trực tiếp cùng Mentor.</div>
+                    <button class="faq-question" type="button" aria-expanded="false">Một buổi học kéo dài bao lâu? <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="faq-answer" hidden>Mỗi buổi học 1-1 tại may(be)1on1 kéo dài chuẩn 1 tiếng 30 phút. Đây là thời gian lý tưởng để vừa đảm bảo nạp đủ kiến thức lý thuyết, vừa có thời gian luyện tập và sửa lỗi trực tiếp cùng Mentor.</div>
                 </div>
                 <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">Lịch học có cố định không? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer"><br>Lịch học không hoàn toàn cố định. Bạn có thể chọn lịch hàng tuần hoặc điều chỉnh theo lịch trình cá nhân. Hãy liên hệ cô Bình An cho Writing hoặc cô Lan Trinh cho Speaking để được hỗ trợ chọn mentor và thống nhất khung giờ phù hợp.</div>
+                    <button class="faq-question" type="button" aria-expanded="false">Lịch học có cố định không? <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="faq-answer" hidden>Lịch học không hoàn toàn cố định. Bạn có thể chọn lịch hàng tuần hoặc điều chỉnh theo lịch trình cá nhân. Hãy liên hệ cô Bình An cho Writing hoặc cô Lan Trinh cho Speaking để được hỗ trợ chọn mentor và thống nhất khung giờ phù hợp.</div>
                 </div>
                 <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">Tôi có thể đổi lịch học không? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer"><br>Có. Nếu có việc đột xuất, bạn chỉ cần báo trước cho Mentor tối thiểu 24h để sắp xếp dời buổi học sang một khung giờ trống khác trong tuần mà không bị mất học phí cho buổi đó.</div>
+                    <button class="faq-question" type="button" aria-expanded="false">Tôi có thể đổi lịch học không? <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="faq-answer" hidden>Có. Nếu có việc đột xuất, bạn chỉ cần báo trước cho Mentor tối thiểu 24h để sắp xếp dời buổi học sang một khung giờ trống khác trong tuần mà không bị mất học phí cho buổi đó.</div>
                 </div>
                 <div class="faq-item">
-                    <div class="faq-question" onclick="toggleFaq(this)">Lộ trình học có giống các lớp may(be)ielts không? <i class="fa-solid fa-chevron-down"></i></div>
-                    <div class="faq-answer"><br>Hoàn toàn giống về nền tảng giáo trình, phương pháp bóc tách tư duy và chất lượng đầu ra. Điểm khác biệt lớn nhất là tốc độ học sẽ được tùy biến (nhanh/chậm) dựa trên khả năng tiếp thu và deadline thi của riêng bạn.</div>
+                    <button class="faq-question" type="button" aria-expanded="false">Lộ trình học có giống các lớp may(be)ielts không? <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="faq-answer" hidden>Hoàn toàn giống về nền tảng giáo trình, phương pháp bóc tách tư duy và chất lượng đầu ra. Điểm khác biệt lớn nhất là tốc độ học sẽ được tùy biến (nhanh/chậm) dựa trên khả năng tiếp thu và deadline thi của riêng bạn.</div>
                 </div>
             </div>
         </div>
@@ -1134,11 +1139,12 @@
                 <p>Hệ thống Private Coaching thuộc thương hiệu may(be)ielts.</p>
             </div>
             <div class="footer-links">
-                <a href="https://khanglxag321.github.io/may-be-ielts/">Trang chủ may(be)ielts</a>
+                <a href="index.html#hero">Trang chủ may(be)ielts</a>
                 <a href="#mentors">Chọn Mentor</a>
                 <a href="#contact">Liên hệ leader</a>
                 <a href="#faq">Câu hỏi thường gặp</a>
             </div>
+            <div class="oneon1-seasonal-note"><p>Chúc em một mùa Giáng sinh ấm áp.</p><div class="season-music-controls" role="group" aria-label="Nhạc nền Giáng sinh"></div></div>
             <div class="footer-bottom">
                 <span>© 2026 may(be)1on1.</span>
                 <span>Made for almost-ready learners.</span>
@@ -1147,9 +1153,9 @@
     </footer>
 
     <!-- Schedule Modal -->
-    <div id="scheduleModal" class="modal">
+    <dialog id="scheduleModal" class="modal" aria-labelledby="scheduleTitle" data-music-pause="true">
       <div class="modal-content">
-        <button class="modal-close" onclick="closeScheduleModal()"><i class="fa-solid fa-xmark"></i></button>
+        <button class="modal-close" type="button" aria-label="Đóng lịch trống" onclick="closeScheduleModal()"><i class="fa-solid fa-xmark"></i></button>
         <div class="modal-header">
           <h3 class="modal-title" id="scheduleTitle">Lịch trống</h3>
           <div class="modal-meta"><span id="scheduleUpdatedAt">Đang tải dữ liệu...</span></div>
@@ -1161,21 +1167,19 @@
         </div>
         <div class="modal-footer" style="margin-top:20px"><a id="scheduleContact" class="cta-btn" href="https://zalo.me/0825696699" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> <span id="scheduleContactLabel">Nhắn cô Bình An để hỏi lịch</span></a></div>
       </div>
-    </div>
-
-    <!-- IELTS Certificate Modal -->
-    <div id="certificateModal" class="modal certificate-modal">
+    </dialog>
+<!-- IELTS Certificate Modal -->
+    <dialog id="certificateModal" class="modal certificate-modal" aria-labelledby="certificateTitle" data-music-pause="true">
       <div class="modal-content">
-        <button class="modal-close" onclick="closeCertificateModal()"><i class="fa-solid fa-xmark"></i></button>
+        <button class="modal-close" type="button" aria-label="Đóng chứng chỉ" onclick="closeCertificateModal()"><i class="fa-solid fa-xmark"></i></button>
         <div class="modal-header">
           <h3 class="modal-title" id="certificateTitle">Chứng chỉ IELTS</h3>
           <div class="modal-meta"><span><i class="fa-solid fa-shield-halved"></i> Bằng IELTS do mentor cung cấp</span></div>
         </div>
         <img id="certificateImage" class="certificate-image" alt="Chứng chỉ IELTS">
       </div>
-    </div>
-
-    <!-- Mentor data is kept separate so future updates do not touch this page. -->
+    </dialog>
+<!-- Mentor data is kept separate so future updates do not touch this page. -->
     <script src="assets/maybe1on1/mentors.js?v=20261128-portraits"></script>
     <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbyV2EXMoRm0WUXYHvkCBzZbjBkbFQ0swVYNBf70Ae6SsNt_CXnv7nCqHaPYFNm-n1oZ/exec";
@@ -1292,5 +1296,9 @@
             renderMentors();
         });
     </script>
+<script src="assets/seasonal/oneon1-christmas.js?v=20261206"></script>
+<script src="assets/seasonal/snow.js?v=20261206"></script>
+<script src="assets/seasonal/christmas-music.js?v=20261206-jingle1"></script>
+<script src="assets/experience/modal-navigation.js?v=20261206b"></script>
 </body>
 </html>

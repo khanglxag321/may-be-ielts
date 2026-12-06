@@ -1,0 +1,40 @@
+Jingle Bells — Maybe Christmas room
+Prepared for MAYBE IELTS, 6 December 2026.
+
+COMPOSITION
+Jingle Bells / The One Horse Open Sleigh, James Lord Pierpont (1822–1893), 1857.
+The familiar public-domain chorus is performed in a new 40-bar arrangement.
+Primary catalogue / rights checks:
+https://www.loc.gov/item/2023812429/
+https://www.gutenberg.org/ebooks/10535
+Project Gutenberg identifies Pierpont and lists the composition as public domain in the USA.
+No third-party commercial recording, contemporary backing track, or vocal is used.
+
+THIS ARRANGEMENT AND RECORDING
+New locally programmed performance for this project: piano, celesta, sparse
+glockenspiel and sleigh bells, acoustic bass, and quiet bowed strings.
+92 BPM; C major; 40 bars; approximately 104.348 seconds; stereo 44.1kHz.
+Humanized note timing/velocity and room reflections; no paid generation service.
+Reproducible score/render and tools are retained in the project workspace.
+
+INSTRUMENTS
+GeneralUser GS 2.0.3 by S. Christian Collins.
+https://www.schristiancollins.com/generaluser.php
+Official license:
+https://github.com/mrbumpy409/GeneralUser-GS/blob/main/documentation/LICENSE.txt
+The license permits using the instruments in private/commercial music creation
+and publishing resulting music recordings. The SoundFont itself is not shipped
+with this website. Dependency SHA256:
+9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe
+Renderer: TinySoundFont / tinysoundfont-pybind 0.3.7 (MIT).
+https://github.com/amberwhitehead/tinysoundfont-pybind
+
+WEB DELIVERY
+maybe-jingle-bells-20261206.mp3 — normal master, MP3 128kbps stereo.
+maybe-jingle-bells-20261206-soft.mp3 — the same duration/performance scaled by0.07
+before encoding, for browsers where the existing quiet-source fallback is used.
+Retain the site's gesture-first playback, saved mute, voice ducking, and pause
+when video/modal playback or a hidden browser page requires it.
+The normal master is matched closely to the previous bed's measured loudness;
+the player's0.07 normal gain keeps this well behind foreground speech.
+Measured loudness, true peak and loop continuity checks are retained in the release QA.

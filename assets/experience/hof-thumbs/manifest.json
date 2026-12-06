@@ -1,0 +1,2271 @@
+{
+  "method": "Technical aspect-preserving resize and WebP encoding; no creative edit",
+  "maxWidth": 480,
+  "maxHeight": 960,
+  "quality": 74,
+  "uniquePhotos": 141,
+  "albumReferences": 141,
+  "originalBytes": 9813160,
+  "thumbBytes": 2510072,
+  "savedBytes": 7303088,
+  "savedPercent": 74.42,
+  "originalsUnchanged": true,
+  "files": [
+    {
+      "original": "assets/hall-of-fame/result-036.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-036-5c333b6d6d.webp",
+      "originalBytes": 63577,
+      "thumbBytes": 21432,
+      "originalSha256": "ab33e12bd16a720224d8e0eb70bdda1332e7d20720e2e8515b96744bd14831c7",
+      "thumbSha256": "5bc87252189da4fa3aef9630ab0f3b5f30133f3f5436997d018accfd01958b18",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-038.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-038-69d615faab.webp",
+      "originalBytes": 53895,
+      "thumbBytes": 18112,
+      "originalSha256": "e9b8096f41292af4c601472ead9255a6cf867b3637240c9b12bf71e506f4dffb",
+      "thumbSha256": "303d30363353444e63658ddaec59accf8466fb3e34d2b901d0d61fd71cf40b9b",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-040.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-040-07da64fc7f.webp",
+      "originalBytes": 173482,
+      "thumbBytes": 32232,
+      "originalSha256": "fc00a92c25d8a28ec6d4398701999a7090feca20f3dde629cdea2144d328e02b",
+      "thumbSha256": "d4661c62f2860467bbd15ba3007b9e4b6d04465c1e4b20d978263ae8aeaa1f30",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-041.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-041-1106823c82.webp",
+      "originalBytes": 51907,
+      "thumbBytes": 16696,
+      "originalSha256": "75bd7cacb9888d8699c48eb6c71fd7f2d17fc3d1e7e6141e8775ea0d0b3f7e2c",
+      "thumbSha256": "448f98bb1d5fbfd9821bac13429a954c436d2e62a45e6d75faa0725e7cd15e0d",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-042.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-042-61e59e4996.webp",
+      "originalBytes": 51945,
+      "thumbBytes": 16576,
+      "originalSha256": "c4e34129d547cfeec7680687b5a53ec9728c09979889f44d530c5da038a68438",
+      "thumbSha256": "987ca8dc6300e870e62c86af10468586a244a05f36a40c5b981a50f08b2d2c38",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-043.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-043-d27db90bc2.webp",
+      "originalBytes": 48428,
+      "thumbBytes": 15636,
+      "originalSha256": "1fe8837350481560beb0d0fe6bf9b5161edf7f545ef7a7e3c37f48b68a1f0888",
+      "thumbSha256": "83cbbfdf5506192bc39720fe4c255887cdef1b56ec7af97e8e786efcf3a582d0",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-045.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-045-953aa943f9.webp",
+      "originalBytes": 42840,
+      "thumbBytes": 12938,
+      "originalSha256": "586c8d04188c9197be74405c11e2657f4f76cead3069cded59f315e6a74bd889",
+      "thumbSha256": "666ac338e6b4698653d91e7dde9b67f41928015a82db07ea8fc6ead2c75f5f8f",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-046.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-046-4ea085f97c.webp",
+      "originalBytes": 134200,
+      "thumbBytes": 24900,
+      "originalSha256": "7d5552773f0cde93bcf9ab1cb2f704640efb0563f4005ea2fd25f07da4c3d181",
+      "thumbSha256": "dce4d6a2e3907d8f2cb3a18910352be95f2fb06e39edc0a46becd941930e786e",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-047.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-047-d833a925bb.webp",
+      "originalBytes": 53460,
+      "thumbBytes": 17552,
+      "originalSha256": "1f3361127d6dc576c5f95f9cd78abff18017f681fc4be2364102dca6bfecf3f1",
+      "thumbSha256": "59ad5bdc51213fefa062d88efdc5e85ae052b9bc43e4224cad993d35a4ecef72",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-048.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-048-b7b22aeafe.webp",
+      "originalBytes": 64983,
+      "thumbBytes": 21518,
+      "originalSha256": "754717fe3e2c33973bf4e51273876ea0a29a18d26a99f52d1f1aae68767392e5",
+      "thumbSha256": "dca4560c8d8012ae72fb09298da036b67f5260ec04ca3f7725805a69cf5713c9",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-049.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-049-27edfd30e1.webp",
+      "originalBytes": 47548,
+      "thumbBytes": 14696,
+      "originalSha256": "9e8b31c06bf341c56ab55f53f8e6077137aec261ba19f28ef134fcee749461d8",
+      "thumbSha256": "7d76d83447a16aa6447dd3d69dc8548664757907c769d794b1d9561e8fb2b346",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-050.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-050-d56a4ef641.webp",
+      "originalBytes": 71297,
+      "thumbBytes": 24340,
+      "originalSha256": "159217bc700cdfe6c45dc7b9f14dcacbc3b51c752bdce4f41ad5feeb2a125e46",
+      "thumbSha256": "b77a7889e0523597b36f4c6fdce7595fc5a03b8dde3a70bce41f23f7cf5c973f",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-051.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-051-de89677a29.webp",
+      "originalBytes": 49467,
+      "thumbBytes": 15808,
+      "originalSha256": "513a794395a3583efd497375488fc0d9e9072c1cf24c63313588998fb468b467",
+      "thumbSha256": "bc0da398fa89b2b795d411a524086c6339b7b974d65deec67dd62df92357f895",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-052.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-052-927cf50bf2.webp",
+      "originalBytes": 132468,
+      "thumbBytes": 25650,
+      "originalSha256": "02994059f538c23db71171be336c56e8863cf3c62bd0c9a05c8317c2abf4dceb",
+      "thumbSha256": "3b32e780228f071d5ec02d8f87b5fbd18828d0ccb7e70b2cba7aa5f5ac2deb41",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-053.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-053-c496117742.webp",
+      "originalBytes": 119906,
+      "thumbBytes": 18884,
+      "originalSha256": "fe556782a8b8889b3936cedd06a30403576519cbcc310e488d1664701e8ff8af",
+      "thumbSha256": "b441d0486b4a731e947aaf9b16c88a036e3842fb3dc0006e6362f2b8d181ea12",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-055.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-055-f472764bc1.webp",
+      "originalBytes": 139814,
+      "thumbBytes": 27402,
+      "originalSha256": "dcf20a42b1911af8a9035b408065a469928d33a81225fc5c310dc3ec4dbcf1f9",
+      "thumbSha256": "f32664adde1c3cda896f04a82bbe55784f75bb49b20c6531bddd7a266491fe3e",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-056.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-056-3ae51c1280.webp",
+      "originalBytes": 136328,
+      "thumbBytes": 22306,
+      "originalSha256": "e6b9777a77f46c30ef5c01a1d589b26ebcd4ec656c6dc3aecbbbef983a0710db",
+      "thumbSha256": "2e7d8fb89061f1e3f6f2ed59bfa88e359d83f46b701402db9927fc9568f626a0",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-057.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-057-b92366db4e.webp",
+      "originalBytes": 113293,
+      "thumbBytes": 18424,
+      "originalSha256": "783cc67a70b6fe05d7e8aafe5a527f887637edaab15fdbd6cbae76146825d3dc",
+      "thumbSha256": "ec444f26b27a35e19f330ca917f74ea1f2f25cb71254a1331b54bf84ad4bd772",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-058.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-058-9b92a64540.webp",
+      "originalBytes": 133334,
+      "thumbBytes": 25288,
+      "originalSha256": "651d86fd6d16e829d6c9dedea7486bc4c8d108c9fa1fcf08cf7b1bc25405008b",
+      "thumbSha256": "0b3e3c26ea5cd57a6281c8b731d45f1d252f954bd05da3a92f682b59cef89db9",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-060.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-060-d2777a612e.webp",
+      "originalBytes": 52754,
+      "thumbBytes": 15786,
+      "originalSha256": "77e3503dcbc745967402c526a0ff3d20db046e8d9ba0b52214e4735e6a440869",
+      "thumbSha256": "d703996433fd421e37f0432bffed200e597be6bd5229bf7df22b29988efacb3f",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-061.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-061-2716ff8cbe.webp",
+      "originalBytes": 56729,
+      "thumbBytes": 18996,
+      "originalSha256": "831cdcc2c617cb4be8a4b7f7351503b239131bd8dc589367f6001727d843cac8",
+      "thumbSha256": "b3c39c4e0b876728ae2f752de75862b24187393d68dc56ef68f0e7fc6be2f255",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-066.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-066-96927a188e.webp",
+      "originalBytes": 65369,
+      "thumbBytes": 22716,
+      "originalSha256": "c6814ca4811cc3d7bef5cd5c9a92527c82ef938c4593883dee3836c7c16dd8d5",
+      "thumbSha256": "7494a93a70c2b20dd7677731e63bf77b5594ae21197f5f1e75999f1653bc7c92",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-068.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-068-510f310f2b.webp",
+      "originalBytes": 55733,
+      "thumbBytes": 17524,
+      "originalSha256": "5d267ac0af65935ed427f1d70ab273dbf416ebcf14654d1702aaaea31ae240fe",
+      "thumbSha256": "af2c016787c1f2a77d6f92d4df96442148236bc072321ce355056f4d8f5158e6",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-071.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-071-6113697c77.webp",
+      "originalBytes": 31400,
+      "thumbBytes": 10014,
+      "originalSha256": "16ff6f1f30bf7893fc3587beb30c8ba388345e4fb488f94e1ac7002fb9f27b20",
+      "thumbSha256": "a789db40712e642cb3e7284de83980bf29c994eeb0696e3efc5f2c700fd83d94",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-072.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-072-24169e3926.webp",
+      "originalBytes": 55294,
+      "thumbBytes": 17868,
+      "originalSha256": "864c10d10f856f5b743371add27e302cc184fc15862ac724c6414038209b488c",
+      "thumbSha256": "e4df03d01612bb32bb43e512d428d20b4343fbb7b5ac3fae4ce4dece020860a0",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-075.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-075-378753f9c7.webp",
+      "originalBytes": 33775,
+      "thumbBytes": 11072,
+      "originalSha256": "9ae81e94004fd6daf5b86d8f8d3d98665fc9cf6b2af3b7ea5ea0420129e9cd58",
+      "thumbSha256": "34e783bbc0639f53220ac7e289782c5f199b89aad4c3724dbb7a0403f604d7b5",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-076.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-076-e7ab603965.webp",
+      "originalBytes": 55919,
+      "thumbBytes": 17806,
+      "originalSha256": "e02b0abb1d33430509df604419a60bf6a82985ec4508ffac2e75be5ef68ba33b",
+      "thumbSha256": "a5c37b50262d51aee6e47e897e5a732ccd0675391cd3e41772c7d8aba05cfa83",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-077.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-077-1c71670146.webp",
+      "originalBytes": 50468,
+      "thumbBytes": 15642,
+      "originalSha256": "716854eea7b27cb30c6a0fe99c75ac00c3c44c4e47fb258b42786a6d9395428e",
+      "thumbSha256": "c62b6629d35c306300d1dd548e66708cc2910d2a68e1eb66b79d6caeb78be30e",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-078.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-078-4b74415b7f.webp",
+      "originalBytes": 41611,
+      "thumbBytes": 13232,
+      "originalSha256": "432eb01d04ee6a49700805da86583c8aa4526d3aabee2f8b83def4b851dd25f2",
+      "thumbSha256": "fb6fa79b3beb10190dc280e789d111aea8e76ae2548d7817c638929624653afa",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-079.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-079-85fe8a4297.webp",
+      "originalBytes": 51694,
+      "thumbBytes": 16540,
+      "originalSha256": "be1d053c3ac6d956e110065b4c84e2825b9d3d8a0c88aaa06b36347a7fdab774",
+      "thumbSha256": "1b3e11b59f2a4136f7358f6548d2087391a77c51ab49d67cbd97a838fa966604",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-080.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-080-6eb2887138.webp",
+      "originalBytes": 113054,
+      "thumbBytes": 20330,
+      "originalSha256": "acbe897b34fa9e0ad62c221d7baca23c3a19d251a2e11c22bc61b25c232491bb",
+      "thumbSha256": "314e061da38bc4b482008491ca35570d19045b4e8e5fc0a068fadf249d6e92a6",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-082.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-082-b143f7310f.webp",
+      "originalBytes": 139728,
+      "thumbBytes": 25762,
+      "originalSha256": "0fcd48096f662cf896287562acc246b1c3631e00caac308351ef6ff90fa8bd63",
+      "thumbSha256": "11297ec21ff9503a08334d0071c6d520a0270f36b7cb41f3503ea404150722c4",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-083.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-083-1d1e76154d.webp",
+      "originalBytes": 130119,
+      "thumbBytes": 24436,
+      "originalSha256": "b872698cb2c08b3ed42812aa7b091e392c547e728c83b30ed5cc75742f9eed64",
+      "thumbSha256": "7637a6f640c3935c15d2ae82af86bf7a4eac6a07fde5901a6a0f0821747e3a15",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-084.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-084-56fed3a157.webp",
+      "originalBytes": 40727,
+      "thumbBytes": 12780,
+      "originalSha256": "0f8a0f2ce7cf3121d7cd0c1c2f05f9dfe6c821efbcfd508efb43911d57475d9a",
+      "thumbSha256": "0b3f158267f7463bfa1a10dbd9a7b304435709bfca593e595893120d6815a589",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-085.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-085-d1083ead28.webp",
+      "originalBytes": 50995,
+      "thumbBytes": 15860,
+      "originalSha256": "2d0b14c88a2b70ae48b51833365dd993d1c093dc398a4d0e2133cb53b24b6a9a",
+      "thumbSha256": "574b8befb5dbf11ec5afcbdf31698ca88accd9cc286b4e159e9137c302282f8d",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-086.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-086-25b3da6254.webp",
+      "originalBytes": 55138,
+      "thumbBytes": 18048,
+      "originalSha256": "c5f1d2b5debfc86b7506077e2791e59492016a8bae540490fae072218619f7a9",
+      "thumbSha256": "3b2c290b24b7a6db769dcc2cec6db93d38210755b9a83fade86704bc21962ea7",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-088.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-088-564f6ce55e.webp",
+      "originalBytes": 48736,
+      "thumbBytes": 15668,
+      "originalSha256": "878701c7d064388b2584595199610260b47cf9efef5f38b1d35e5099b9ad259f",
+      "thumbSha256": "c6a6232d3d209c9a0e1209ff7b88632a625551b52c5f5e7831a6be3ca5e88c0b",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-089.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-089-a46e6a1872.webp",
+      "originalBytes": 49646,
+      "thumbBytes": 15750,
+      "originalSha256": "21e80c0f3e5fe4122c8707a381b708e34a9d08aab665344f0a673f7200e89bc3",
+      "thumbSha256": "9a00cedc6847a3919a78e92e14facd780d742c3af05abcc3280882cdb5b2516a",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-090.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-090-136808ac56.webp",
+      "originalBytes": 72482,
+      "thumbBytes": 24592,
+      "originalSha256": "57d1af01618dddcc32a0a25961c57deece06b7dbbc3b11db53046a36c0ff82c5",
+      "thumbSha256": "807151bdfeaa3531a346d641a51be2858926f12dd02f117845aefc95653e9b14",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-092.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-092-afcb77a9bf.webp",
+      "originalBytes": 40631,
+      "thumbBytes": 12052,
+      "originalSha256": "349dfcf65f5f69ff75e9f03c78d6f45e67bd744970df7bca2edef0c50ce8ebff",
+      "thumbSha256": "d81ad9b13a3f67d638c6654d042c726ad0f91251acce1777a2df966d2647d6ee",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-093.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-093-bc083ba4c1.webp",
+      "originalBytes": 50533,
+      "thumbBytes": 16148,
+      "originalSha256": "729eada0ca3437be05ea7066753154adc2bc70624dd69290743df88c91a1ccc8",
+      "thumbSha256": "4904092d2b6932200926e7d214c983ef93cb92ca6a54e4acbb35e2142b50de62",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-096.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-096-0c0147ee14.webp",
+      "originalBytes": 44284,
+      "thumbBytes": 14534,
+      "originalSha256": "f8590e7d1c5871f42d704974474b3320fe3770458631420a34b1cb2d8feda8bc",
+      "thumbSha256": "e67ed00a12038873ee846db6352c7a508d8b6fb52c2983a6b89eae65ce13fb0b",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-097.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-097-581dbbb118.webp",
+      "originalBytes": 50549,
+      "thumbBytes": 15220,
+      "originalSha256": "3050175c20c71e1c826237a1e140d9819a51ffc02e5f02c13b78709aa028daa0",
+      "thumbSha256": "83e60fc9693425b8260f3a9375fc09b10f6c724136a897951369965cee0f76d6",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-098.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-098-c3e40a3167.webp",
+      "originalBytes": 62533,
+      "thumbBytes": 21228,
+      "originalSha256": "3af6dad19760712c614266b84be09585ee2df5b55217e5e74ae7ae4c07462c27",
+      "thumbSha256": "a964aefef09391038e1eeec5c37f1d774aef6b42e93d66eeb8e998658e8d5221",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-099.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-099-2c3b010dda.webp",
+      "originalBytes": 47791,
+      "thumbBytes": 15342,
+      "originalSha256": "47b485ba638784755756f17dde9f4241007fa45472e9ff60e9f3db8892aeefb6",
+      "thumbSha256": "70c72dc651dbb3bae44901bae0fcb046988fb5d6ee0c5beadde8607c7983ccf5",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-101.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-101-ab38cbf7f4.webp",
+      "originalBytes": 54807,
+      "thumbBytes": 17302,
+      "originalSha256": "9dfe0ce5ff6ecf3c12cc27b32469b12d1a7df63807de2896e170ae631990782a",
+      "thumbSha256": "650245b3e4a881e916a0dd7991d7b9885cff0ce7b646c67d013d85efbe0ea375",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-102.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-102-e82f05a104.webp",
+      "originalBytes": 125690,
+      "thumbBytes": 21976,
+      "originalSha256": "0eae537498b78d879385fdd12458c94e4aded7f5599aaa62010ecf39cc2084f3",
+      "thumbSha256": "f13e5eae0dc01547a50989e2a89be96c444c285b42214f6e7d7a284853479e02",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-105.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-105-a23108487e.webp",
+      "originalBytes": 52393,
+      "thumbBytes": 16790,
+      "originalSha256": "b75c1c8bf1626d21a4b6d48556bca9ce28a0a94d4c56ba380e715d76e5e8a9ce",
+      "thumbSha256": "b7b05a6397b900a7eee3ff74662f00cd64a2ceb8dad329f62f664319ec6b0f02",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-106.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-106-bc87f1e62a.webp",
+      "originalBytes": 60494,
+      "thumbBytes": 19816,
+      "originalSha256": "4faf086311bdc4ca3a4fefaaf87e648285d67c408fb7f9a56ece983b37c60043",
+      "thumbSha256": "a41b5ee1c655da9faed750356e59800ab273225c0770181251d6dba06f1d1e4e",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-107.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-107-988efff99e.webp",
+      "originalBytes": 45893,
+      "thumbBytes": 14584,
+      "originalSha256": "d140666f342da54ebdbea3a691a54b6d8bf7bd3cd330cb3fcfc91a21956cbee9",
+      "thumbSha256": "a4426574d27a5cfa31486e23f4935959d22a4fcbff1d52ac7b60ea0c014bca6b",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-108.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-108-b758f6e462.webp",
+      "originalBytes": 59785,
+      "thumbBytes": 20344,
+      "originalSha256": "a2a7bf690374a201d790d9522b5682c4d74ba18f18f2b233ffbb025cfa6419ae",
+      "thumbSha256": "7070ea26f76d2f8e306f4db88a4407eece5089b23e6034a12615ce35961e5f49",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-110.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-110-1fcf8e1fee.webp",
+      "originalBytes": 48019,
+      "thumbBytes": 15738,
+      "originalSha256": "7c2b83bf3c605f3689cb32a107a4430540ffdbb90851bc30fa913467d4edf7da",
+      "thumbSha256": "6d6c4669de1d5962475b42be6fa4f28d0a31dd4ea25675d60c2a1936d10981c9",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-111.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-111-8605a47d9c.webp",
+      "originalBytes": 56011,
+      "thumbBytes": 18328,
+      "originalSha256": "dc711634856f08cc53ef86525e873610b924e7439fb9cedd4bbe11cbcd482b37",
+      "thumbSha256": "a496d4df15bd64f1a7dac4e641a4e48d43349a9235b4f081b2885a7ae9b3bec3",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-112.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-112-572c582b53.webp",
+      "originalBytes": 52661,
+      "thumbBytes": 16370,
+      "originalSha256": "b76469e41d5dc860134b8da55bf43a4af65654f92666f7b9227590b19a0e29f5",
+      "thumbSha256": "068ff194355c0e5be23cc84dc8d19e94a39a3d80b998185a3d2c8fd3491b9eec",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-114.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-114-0b7db764e9.webp",
+      "originalBytes": 50461,
+      "thumbBytes": 14078,
+      "originalSha256": "a1fa2835b30edf91c863ff8b5b4f9bcb596ad3f78c03ee1d3c0871b0e1a1140c",
+      "thumbSha256": "bd514ff39b20065dd5f4111390c5afce49b99a5bbf1156ba4cd1f7eeb14cd3b0",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-115.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-115-f3f701db95.webp",
+      "originalBytes": 186384,
+      "thumbBytes": 21662,
+      "originalSha256": "9dddc1cfdb7035aff2378d359f3f90482ffa684b08e1278503c4bdccf2a37476",
+      "thumbSha256": "7f5910bdf760f95ac8c9d0b3177828f9e323edc5bc6169e2e02661a736368664",
+      "originalSize": [
+        1080,
+        1920
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-118.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-118-3d63d8982a.webp",
+      "originalBytes": 48514,
+      "thumbBytes": 15296,
+      "originalSha256": "4f335153793444ccfe67f21bfbb4caf710cd928a31d7a277d2ffb1e4fde5b7a6",
+      "thumbSha256": "01127ee5002762261df937c70ac21873d320b78f0944bd25d85b65e1017e19b7",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-119.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-119-3e9c5930a5.webp",
+      "originalBytes": 50596,
+      "thumbBytes": 15358,
+      "originalSha256": "be2d64b2deca4d306916ced9f53eeb4b6c8e3adca89ce1c533a21f6c8089cc6a",
+      "thumbSha256": "9df523b704a04d0e609e2d94594f9502b3dea060121cd972ab40418f943c64d6",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-121.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-121-8a36a15f67.webp",
+      "originalBytes": 31641,
+      "thumbBytes": 9960,
+      "originalSha256": "7a08031d123398bbe7a8303534bb7d725c9f333b04a2dfca68683a35589e6e97",
+      "thumbSha256": "42da7a16e31aec83f7ef3ffd4bfc6227eae7e5ad558c18c067911e96d9390738",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-122.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-122-fe97a0e801.webp",
+      "originalBytes": 40075,
+      "thumbBytes": 11880,
+      "originalSha256": "1a855a2ad99f749f78fd27777795a0a50d3b9f73710d7beafc8f0ed0ca6b9599",
+      "thumbSha256": "1480bf830e559dc01c85a7b34947ef16b6f32749eac355f603e6d5ef4d9f5b25",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-123.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-123-f5361d2ef6.webp",
+      "originalBytes": 57243,
+      "thumbBytes": 18774,
+      "originalSha256": "8e885e52af43c09898ea19fc7ff1cd75c0df1872924bbad397afcae2033b223b",
+      "thumbSha256": "2f64a56c421fffcdbbb4c5aee0c29f89718da3528d0dbe56ff40ce0c2bc36754",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-124.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-124-817ad7e11d.webp",
+      "originalBytes": 47735,
+      "thumbBytes": 15644,
+      "originalSha256": "33a5a20ce90ee246e79e2ab7f0a10a53ce7ddaad11b0c7f7160bb8a424971da0",
+      "thumbSha256": "fcc80b182c8b83afb0911cece3850acc7cbbe9875972fb7b831705f84cd89c0f",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-125.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-125-f85d2f31cc.webp",
+      "originalBytes": 56667,
+      "thumbBytes": 18480,
+      "originalSha256": "76538329ee058617465f49387e756014d7eb18d68ff3e65928ff2d6831a2640b",
+      "thumbSha256": "f6226d1cdad44b0a152d4e1c9061f0e9ba350aa68f77d989f80deccda7483710",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-126.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-126-47f0003323.webp",
+      "originalBytes": 48351,
+      "thumbBytes": 15728,
+      "originalSha256": "4bc5c045cf55b924b7346c580c369e7b558fbaaac290b8732ef703b7e8081d9f",
+      "thumbSha256": "b3e50e8a6457f567d2bf346632392242ebb431a6dac5f4e150e26d23037addea",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-127.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-127-86b270bdc6.webp",
+      "originalBytes": 40951,
+      "thumbBytes": 13320,
+      "originalSha256": "01152bacc7417da5e286d443c5d18bdedcb96a1950b4cdb1b12cf2c7c8f41464",
+      "thumbSha256": "93cf6fe9b7cf91732a5af5bff3286d9104d0070ec874e77e329b44c70f66ff65",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-128.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-128-883fee7751.webp",
+      "originalBytes": 84256,
+      "thumbBytes": 31296,
+      "originalSha256": "a3ca32f5b0442fd250ab70ead2c0d5957f8997acd05f1c8c91c1dc65780e2514",
+      "thumbSha256": "2dc85f4e923b272b518119e9dff1cd025bc03ea7eb2fd97e1a858e8ac8e9f545",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-129.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-129-31c4074456.webp",
+      "originalBytes": 56584,
+      "thumbBytes": 19914,
+      "originalSha256": "e8b5cb3dd685bd55850f3aba47056df1dfb2ade6e1d2e02502bf6d155986e8fb",
+      "thumbSha256": "ef15048650bd8bbe8090af8d448a8adae65ff32fa7dc278a8e1e97d7c1e158c7",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-130.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-130-83ee0e672b.webp",
+      "originalBytes": 37295,
+      "thumbBytes": 10918,
+      "originalSha256": "6f61a7e122d5cf7db97f0c21b09c64e7cfa8e5aab53748f6cfe951a1a67b585d",
+      "thumbSha256": "98a8b3cb51ad81069836ecc1b727d8943542e8df45d697b34b7e4c5e17921138",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-131.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-131-0ebfef3c79.webp",
+      "originalBytes": 35818,
+      "thumbBytes": 10876,
+      "originalSha256": "cbc786217b50b2a97c92ff597144025f695b56cbe92f46317ace9b4b44fc7943",
+      "thumbSha256": "20ca58d7a56a178f2bc0fbf306797442fb1ea0f57e15609ede3fc46c200388ff",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-132.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-132-e877f63259.webp",
+      "originalBytes": 47907,
+      "thumbBytes": 14464,
+      "originalSha256": "4a817e7a95e70011f755fc75ddc3775e42593833fe50187dc597af133b0b613c",
+      "thumbSha256": "e3715e6093107778b828e3f6e6aa21708d0a94221e35598ad6f303bd5f2b3284",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-135.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-135-34dab5d0a6.webp",
+      "originalBytes": 48363,
+      "thumbBytes": 16140,
+      "originalSha256": "950ae437f3bee4e055822caff486c0f38a3ac704bdb015958e27ed0bdf114ce8",
+      "thumbSha256": "1e068064c29f3989bac5ed94d671a9c5b5e75ac958598f3b1c4ffe312a20134a",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-136.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-136-0de8e88494.webp",
+      "originalBytes": 55436,
+      "thumbBytes": 18250,
+      "originalSha256": "99d529c0148fa003ab245967579ab42bd86051b80f7834677b9f5c8107cecefd",
+      "thumbSha256": "a1b0057ef81d64ec36582e69502625e43f14533aa5443fd142c41559c0b854e0",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-138.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-138-72a233f37c.webp",
+      "originalBytes": 50165,
+      "thumbBytes": 16014,
+      "originalSha256": "ccb9d658a815a7fd01ac4b57b3e48f4128859d7ef68a96ef1f2629fbd7834148",
+      "thumbSha256": "29556bcb1e6b6df84c3c5f6bee35e0d001626e1ffdd6b28d539269dd813bc0ff",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-139.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-139-070067357e.webp",
+      "originalBytes": 49921,
+      "thumbBytes": 16054,
+      "originalSha256": "16dfebc8e68a5aea7fa4d609e2b50416a521b0e0c20cc28f1dae29dc23f3f960",
+      "thumbSha256": "586ce562fb985e87076035173cf096f472fa67ebecb523c09b33d9c9f153ce70",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-140.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-140-f6a365a9f7.webp",
+      "originalBytes": 51556,
+      "thumbBytes": 16916,
+      "originalSha256": "700d6ed33ef6af498824356c3a2b4f14fda125c692ac1cdc11ff47d1e0359593",
+      "thumbSha256": "867898930daa6b7c3604fbbe1bb931bc73d137907278f8b93f350ff22adcb67b",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-141.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-141-a4d4930528.webp",
+      "originalBytes": 52232,
+      "thumbBytes": 17144,
+      "originalSha256": "0b0f58f086b472c8c848c17e20bfb6013d2bca9e8e1d87c1182969c4ec89d347",
+      "thumbSha256": "0b126ba30bd85ce942062e4f8ad599b7957a9b5d207a514853ffa3ee5168b7bd",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-142.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-142-d0026668b2.webp",
+      "originalBytes": 54274,
+      "thumbBytes": 17632,
+      "originalSha256": "31370cd7fc1ad29d4a80b31689522d2773d53f9e160dbf5cdd99ad169fe4d64e",
+      "thumbSha256": "81dc1c54171dc8d03f15a555afcbf160fdd2e3478f18ffb27478835413856b36",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-143.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-143-89adddaebb.webp",
+      "originalBytes": 43095,
+      "thumbBytes": 13780,
+      "originalSha256": "84b6543bb30ef4b66ddaa45e10addc276334898018ecce1c5f7182bcdfbcd459",
+      "thumbSha256": "0174d9ac5d7ad9c0e32f83fe791f6ed3e080c225ba4becc62cc1587c14e63a1a",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-144.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-144-72d88ccec1.webp",
+      "originalBytes": 37258,
+      "thumbBytes": 11388,
+      "originalSha256": "7a6c1c58d786db54f1a685b0a6ca0c974c38c1179313b470c18c51c198f23ea3",
+      "thumbSha256": "e8f09cc41c387147c8c66787042a4877f92d369137eabbab69814f8e4d707343",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-145.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-145-76b778a97c.webp",
+      "originalBytes": 33136,
+      "thumbBytes": 10774,
+      "originalSha256": "e2537d721b44c89c82a76a057c06c3f346581002b5431b76227437e6c61934aa",
+      "thumbSha256": "860bdeba0547e165aabe3e6afea09168356b53d3c1fbe84d111aea5d8f1c53e6",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-146.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-146-da918554a2.webp",
+      "originalBytes": 21854,
+      "thumbBytes": 6914,
+      "originalSha256": "c30d1f2ef4e0b15de716d80ec03a79103b9079ee779eef70d7181657e73ca3f2",
+      "thumbSha256": "28f37551d9e1668ea2250e59fcdd5554aea1afcac707521c8435a016da66e9b6",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-148.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-148-526e6feb36.webp",
+      "originalBytes": 41604,
+      "thumbBytes": 13106,
+      "originalSha256": "5a12671cf34f0c5c4bb928db36731580a43b95e996c056ace5e06460a171d424",
+      "thumbSha256": "566632ce7d67c99cbf3dd3d09db495d1d3f9276cf5bf2e41255878fed93c473a",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-149.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-149-87215e878b.webp",
+      "originalBytes": 48301,
+      "thumbBytes": 16592,
+      "originalSha256": "ae930dff782656b927f295e410ec02232b5f8eb29b1cedc3dcc42c0aed24926b",
+      "thumbSha256": "99f0684963d9f79f3e1aa0c8c3a3c4de558e8d62a33c91e35efa53bfff6bfdf3",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-151.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-151-9f929ad233.webp",
+      "originalBytes": 49959,
+      "thumbBytes": 16076,
+      "originalSha256": "dbc4b198c498fb8a5c74da43595ebbd44a065304b7e34d68c53b7c648ac11ed4",
+      "thumbSha256": "801f9c06af02c75747599610fbc282ebc491558ba1143a4a8d44a6f1bf0d83e9",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-152.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-152-f365bc2137.webp",
+      "originalBytes": 57168,
+      "thumbBytes": 17632,
+      "originalSha256": "e70b3e70df1ad90a68171b284a4951e69fad282e2e60191d3008fbeaa243ce14",
+      "thumbSha256": "7b7e72334ead6efd0f5d6e833018b535c3606f0d64a2e12bdd34a5bf8c9fb2e1",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-153.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-153-77fae402d8.webp",
+      "originalBytes": 40632,
+      "thumbBytes": 12958,
+      "originalSha256": "f5773f930738cd06ab654f52b6926fc8397b060d8c3fd7b6bc22cd7fcebd69f4",
+      "thumbSha256": "4b62e2b76a79c653013149504f0387a88048b2d9c224cac6075b1eba25b7a1b3",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-154.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-154-9b6374e0e3.webp",
+      "originalBytes": 45917,
+      "thumbBytes": 14488,
+      "originalSha256": "0a5032d7f5d09daca310c9f1daca9c85ac19df982ad21f3b55ee0cc93158c194",
+      "thumbSha256": "2bb36b86723068cf7780a20a5350e55b943c9a888688cb7a1bf827e7d2060763",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-155.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-155-0679bcf804.webp",
+      "originalBytes": 33663,
+      "thumbBytes": 9702,
+      "originalSha256": "417746b94ecbf8e34c07df37cafa1ba40676278bb5fd89c6af66d8edf3e14355",
+      "thumbSha256": "aed86a3e5e49dadca267d79ec2badc6128a1c1a610ceacb44bd1bb59b59dc684",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-156.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-156-7920b02a62.webp",
+      "originalBytes": 53457,
+      "thumbBytes": 18130,
+      "originalSha256": "417e37c63d7c656c0deec8b813c3d9301c0a2b6201917fcd6d9afd2a139b9f9d",
+      "thumbSha256": "47b4732f828ed0e8b68cbf943ae949ec9de3860b1948f70e267cd99b72a8f69c",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-157.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-157-29891acb2e.webp",
+      "originalBytes": 37949,
+      "thumbBytes": 11732,
+      "originalSha256": "62cbd25cb158470bbba51985583060db7ddbf6ad1ddd24a212c50de5e5dadac9",
+      "thumbSha256": "78cbab8c77517e75f5c293f6d39e0a1c15711dffebf61234ac57b18c7d8174b6",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-158.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-158-6ddda6e7f3.webp",
+      "originalBytes": 39855,
+      "thumbBytes": 12538,
+      "originalSha256": "c901dce716cd16ec0a9d5e0961daf8015af9553b146cff5b44a3d5e6eaeeb045",
+      "thumbSha256": "885dc03db52ea666604c681dbfdc787dd5e04a35b251e37c0ae113b0fe84579e",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-159.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-159-b225400146.webp",
+      "originalBytes": 41761,
+      "thumbBytes": 13136,
+      "originalSha256": "22cc3bfad63c42e02fd9f89daa09b266e91a0a3c7ebb0926ee02d92b5640a8bd",
+      "thumbSha256": "b31fcaea7338e1bae8810cd539f567563f71a6c0212b337b4e1f06a593aee6ca",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-160.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-160-2a36e3be6e.webp",
+      "originalBytes": 43192,
+      "thumbBytes": 14694,
+      "originalSha256": "45864067b161e92e3627f1af801242b221c57ebd6eb93cdc59efe5bf72646b50",
+      "thumbSha256": "86b77afb81ffb2e45feb5faf20890a8f9f8177a1953f74b1b41016cf8af77c91",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-163.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-163-c01ebc0243.webp",
+      "originalBytes": 47172,
+      "thumbBytes": 14806,
+      "originalSha256": "2963394eb98fabdbc99687648ff9bbde1ab5f8d3ba283f6062017dec40e8cf23",
+      "thumbSha256": "f449d6758d18c68848a2f34b9c95f272a2b9467b72d46c1050e2abf71e695ecd",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-164.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-164-7f927d6b2f.webp",
+      "originalBytes": 54426,
+      "thumbBytes": 18740,
+      "originalSha256": "5326b098e6af6a4fe2e3c7e89bd67b3911654d08578a8b78912f91722358fb09",
+      "thumbSha256": "4da024cd2d1f79611381f2bce2e4cff0e006dcfb146f84419734e57534c0fe23",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-165.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-165-ffe3930fa9.webp",
+      "originalBytes": 39014,
+      "thumbBytes": 13074,
+      "originalSha256": "352bd6d48888242270d9778002bcd24386bc485635b8b58d84a4b703d35fe03a",
+      "thumbSha256": "ff12124905d9918ae68a5126b10d2986bbfba5764047bd8fca83d528248d5fb9",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-166.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-166-1a8fdc57b5.webp",
+      "originalBytes": 52128,
+      "thumbBytes": 16990,
+      "originalSha256": "7ae7e94c83d9576cc9c18351c11a0982a71364dfa3da20f746ec94563965e3de",
+      "thumbSha256": "df74b50d1afb1e90ebb4a1e39bf8dde952a3166892902d7d39c3bb2d890944b2",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-167.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-167-d4b307b2ee.webp",
+      "originalBytes": 54838,
+      "thumbBytes": 17876,
+      "originalSha256": "37a03bc2e596b4fd55b327ec640dbb1909d9784b43afd1a90970a09344b2c3ea",
+      "thumbSha256": "de8117146a6f97135a59da13e4296db0d0d24b5f6462c3964067d4c2a133b27b",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-169.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-169-aeedbe2524.webp",
+      "originalBytes": 56504,
+      "thumbBytes": 18258,
+      "originalSha256": "bd4088ebe323102ea718fd00e55dd750f9cc60df9790a2eba444d2f5cd27ea1a",
+      "thumbSha256": "a44ad3011fdb97e80d8b7586abc3ae45fbb190733185f1066dd29173a0810284",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-170.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-170-1eef62f0b6.webp",
+      "originalBytes": 42149,
+      "thumbBytes": 13636,
+      "originalSha256": "859886b72b8d082c50ff2d3e7a274fa1cd740f01378934a11d2d76c7d09f4349",
+      "thumbSha256": "78191ed24a4e77d5628920247b53758cfa19f5137a9c1df37fc04b17ccf0bdb2",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-172.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-172-3fa0d07dcf.webp",
+      "originalBytes": 49853,
+      "thumbBytes": 15436,
+      "originalSha256": "0820ac8f861d63cf7bb0ebe1ee2a07ac34aefed5c8fd84439a1863f36d03b4b5",
+      "thumbSha256": "30fb3d265d608234276c18b797dd9c2bcd4b768d3c1f612ca895b816e574cf31",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-173.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-173-e3e3c2c450.webp",
+      "originalBytes": 63711,
+      "thumbBytes": 22650,
+      "originalSha256": "4e427797e72917899b202032abdb4d10317bf2dfc69dc23c3b15a3cbaa8e737d",
+      "thumbSha256": "e1b0cff95999edb96d06cf921294efa0ff91f7f61f64cd9d7232ddb8ad1599f6",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-174.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-174-f34b12bfb8.webp",
+      "originalBytes": 50840,
+      "thumbBytes": 17144,
+      "originalSha256": "2fac541c384fe92ec3879b5b9fed4ad581251e6b86a154718d21637e3c535dd8",
+      "thumbSha256": "1d425bdd73e35cb33c25136d843ff3433d786f22e6901d02434e2d74ac4f9918",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-175.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-175-269fb46346.webp",
+      "originalBytes": 47736,
+      "thumbBytes": 15670,
+      "originalSha256": "5f8b79f381ab54417a41d8ac97cc1651fa0837b63e486f3407d1217fd760754d",
+      "thumbSha256": "c3db603b68a386e53aaecc9c0da832bbef55adb29c286f7595e41892d5bff5fe",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-176.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-176-af3e6374f1.webp",
+      "originalBytes": 36411,
+      "thumbBytes": 10934,
+      "originalSha256": "f778cccbadfbd61eb6cdec6c5f83620505df58845bb736fe58c1b1b6d88b921f",
+      "thumbSha256": "30839c3a18f4dbf9cadf03b530c1fefcb385f86de6575506779ed5079f48aab5",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-177.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-177-b68933202e.webp",
+      "originalBytes": 53795,
+      "thumbBytes": 17648,
+      "originalSha256": "3255b599e12dfab329a1dafdd5a9e2e9503b9e908c039f0aab7d08c0b2135735",
+      "thumbSha256": "1c887db13c26f25493feb15a35384fd50e19b8fceabb851eb83460ecf17a3b1c",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-178.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-178-e1fad3c9c8.webp",
+      "originalBytes": 45760,
+      "thumbBytes": 15032,
+      "originalSha256": "24e8864681f33c59341f140ec42de2f300a0fb40fc82be64fd8b932554b3c38a",
+      "thumbSha256": "fff1782ed59e9b03196344639f558232eacb74f18d9c2becbc500e54c6ff7507",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-179.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-179-8a4b4ac613.webp",
+      "originalBytes": 46582,
+      "thumbBytes": 15560,
+      "originalSha256": "e33bbe5f8deb4645fa0854bf5c3f7bfca5c25dccbf22f86b9fa72dc07f0939a4",
+      "thumbSha256": "2b56befaeedc934257bae5ec5c88aee7875f12335b80189f95c0bcc4ee4b2803",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-180.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-180-74a71ce3cc.webp",
+      "originalBytes": 40493,
+      "thumbBytes": 12984,
+      "originalSha256": "ba1a241fe6dfb8eefefbcd7ed638c86bd10cefcce3c4aef3c1d1aa564aec33eb",
+      "thumbSha256": "8be940e12c70ac5a171ca336c7fda518338804cbfc6aa4ae535b319036580ffa",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-181.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-181-41805225b8.webp",
+      "originalBytes": 58523,
+      "thumbBytes": 19952,
+      "originalSha256": "ea233f662fc432603fb9060bad1138e30dbd260fef815cb4b65881bbf1e7b8d2",
+      "thumbSha256": "517e536dbf745b96c0a8a1a8f0cbfbca4e2f1b7ed7e5710a5c5ed5f2a89d0438",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-182.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-182-53af3b4bd8.webp",
+      "originalBytes": 35505,
+      "thumbBytes": 12440,
+      "originalSha256": "154ad2956636b29c0004cbf47e57ae2f2bd114fe6111f18efe418caf7bf3d816",
+      "thumbSha256": "43618d5ca3e381b7c746c6e352de3a143cd845282a1c25084c0ebe4deebacc4d",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-183.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-183-e53fcd9925.webp",
+      "originalBytes": 37658,
+      "thumbBytes": 12156,
+      "originalSha256": "7bde9ad5a420940b96d604c7a79817e81248070325cf016efd8709d203c4cdd9",
+      "thumbSha256": "36a9b174a3c39c189f259598e9d5fa3426ead0b8eac0462c1854fae22501e384",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-184.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-184-ba64023235.webp",
+      "originalBytes": 36152,
+      "thumbBytes": 11870,
+      "originalSha256": "b4e4456f9caa72275ee6e91a066e3d540a5b476266e5fb551d0a51467290a1c6",
+      "thumbSha256": "5e6c7f7ec0687d356bc7eef28bfeae637b63b6f478b297496e90b94758e172b7",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-188.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-188-9a2a8c8cee.webp",
+      "originalBytes": 126528,
+      "thumbBytes": 23148,
+      "originalSha256": "5ff8aa0385c302da5726b3c72b63f8da9c8339ac33c4e12979f5db1ad23957f8",
+      "thumbSha256": "ee183a4c2615192167de7e1b78c21e913e65226f534276f04f687b7356abd378",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-189.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-189-a0593b39fc.webp",
+      "originalBytes": 130197,
+      "thumbBytes": 25804,
+      "originalSha256": "bef42f107ecd034293980fa88fad9e99be8c4f754c594efa51b022f10c6e707a",
+      "thumbSha256": "6af7a819a36913fd87bc51db6d4ac2e23c1d54e8a9d9c1c2391384fca613f761",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-190.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-190-24e96ca59f.webp",
+      "originalBytes": 103816,
+      "thumbBytes": 19454,
+      "originalSha256": "1bb3a9dd6867527d4717076221da6830c123f5a52cc6e0f70e770fcb3f0a5b91",
+      "thumbSha256": "5e38b157d3afd84e37dccc8b88aa87d3c73f74eeb65dbe51369470400e47f8f2",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-191.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-191-9352ccea85.webp",
+      "originalBytes": 173127,
+      "thumbBytes": 34540,
+      "originalSha256": "9e036476bc4f2526f22455d656efd7bde1ae60a89a32478d01a0d56c1fb07cfe",
+      "thumbSha256": "714b0ed26f1db071bb6eb741ef8aa01371129ad554ccc995935572d4bbd0432d",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-192.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-192-9696a7a56d.webp",
+      "originalBytes": 84010,
+      "thumbBytes": 15414,
+      "originalSha256": "f9f12fb03eda01ead9fcd0068964ef965b8d99fb83d3a46680ce6f9450715f7e",
+      "thumbSha256": "59d7abb188082707fbf6b5d9d46eb2d1934a05f5308dc52c5ce0d781de58f15d",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-193.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-193-ee4b083e93.webp",
+      "originalBytes": 174269,
+      "thumbBytes": 31818,
+      "originalSha256": "9a8c757cb1c2e7d32d215da65bdb5c8ce99894c0246301e72b82f40db8dc3af9",
+      "thumbSha256": "fc5b1c605c60a4c0fb417dc2e2162cca5efbfd61f587bd01dd1d63c255e119e0",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-196.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-196-c8d3c77069.webp",
+      "originalBytes": 128284,
+      "thumbBytes": 25068,
+      "originalSha256": "e7d803865ff533ed7b196e2a5369c533e42d40863c3be851fc75a9535a0d9d73",
+      "thumbSha256": "09bda8ef937dbfb2b4735b6e8ba08c62f9ca5a621f1765033ce3f6493cbad3b8",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-197.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-197-6bd6a3ee12.webp",
+      "originalBytes": 126195,
+      "thumbBytes": 21710,
+      "originalSha256": "51627089bb2cc6536fdadca943f3b6536be9d1595b8b9043951337a8ba63176d",
+      "thumbSha256": "7325c06bfbefce2f051452414dff4ae64a3baa242b4641381f36348b4f63f224",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-198.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-198-be328e79a4.webp",
+      "originalBytes": 126649,
+      "thumbBytes": 19702,
+      "originalSha256": "b5ea181ccf7a5ed1d1072513b8b1eb2c79d7c411a067b9db93358d4b5926a6cf",
+      "thumbSha256": "2e73216ea7f824cdd0877cfeca416855c07a49875766aa379681b4b71d97b859",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-201.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-201-b531e00bc0.webp",
+      "originalBytes": 134587,
+      "thumbBytes": 21732,
+      "originalSha256": "ce3697ee8d7f1bcb2b6a0e4875ecefe979e43b581183124e643b4653de4f19e0",
+      "thumbSha256": "fdc009c6eadc5470c34e7642ab574055892f52b69aa43e64b920b61b417a22e2",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-203.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-203-0809dac679.webp",
+      "originalBytes": 172509,
+      "thumbBytes": 30512,
+      "originalSha256": "6e91cd7e2e4af8f4159dbdef9fc18edba837802c43057d1356c169bd69da9e0c",
+      "thumbSha256": "1dbff94f9feda37a5a56eb23ad4265138d96bc87988a00ec22dd1b98946d16e8",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-204.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-204-8df91373b2.webp",
+      "originalBytes": 112084,
+      "thumbBytes": 21672,
+      "originalSha256": "1005130777e4f78a2bfee5271c6a441b45a5d956b8eb9098009eab7e9c061250",
+      "thumbSha256": "e5fd1f092c091f30f82cccf3a5abd9074c5dea4516c7430fb13e16664164f1d5",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-205.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-205-31957ba08a.webp",
+      "originalBytes": 123374,
+      "thumbBytes": 24542,
+      "originalSha256": "83f428b37c291faa87455d91980fa95af4ecb0641c2f66dddb9a70bb0b490a76",
+      "thumbSha256": "29349deab1f483dd3003f72e1abfb9500988ce50edd628bb9411e025720a3dd3",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-206.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-206-aa4ea6e97c.webp",
+      "originalBytes": 108661,
+      "thumbBytes": 17030,
+      "originalSha256": "8a0b0853a5235fc12dcc6aece80ae8fbc03040cce139058f6a89b5a9755ce66c",
+      "thumbSha256": "96cb73be14c404745dee6a8f9566a7772420bc35bfafe2db4f6ca55e236923d5",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-207.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-207-a0b5f35a75.webp",
+      "originalBytes": 108315,
+      "thumbBytes": 20826,
+      "originalSha256": "f10ee20cbb1608c191fd6ff000922b30e0dd87ae7ce52520a689a9fbc61ab57a",
+      "thumbSha256": "99f36f3de1ee99b763aee2a02ef51acd3a05b22ada64998918f3e48939c4c34b",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-208.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-208-5e478edd8d.webp",
+      "originalBytes": 82971,
+      "thumbBytes": 14576,
+      "originalSha256": "056256fda016d709ea597d9cebb529cc014a1d8d7c148c766d25d5255a89e976",
+      "thumbSha256": "b5814edb6f760f4cf1bd30a33a90b388100f8946514f14844980d63e3915b6d8",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-212.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-212-d8594acda5.webp",
+      "originalBytes": 121597,
+      "thumbBytes": 20692,
+      "originalSha256": "3cf433f81efb6e5dba0bcaea88636791de1ca0cef5e2f761cd21ceb612f13ecb",
+      "thumbSha256": "ea4578601d7a267e562df4e94c32747d4759358cc0b8871a7caa4ebb57812c63",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-214.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-214-8a82cd2794.webp",
+      "originalBytes": 117177,
+      "thumbBytes": 17864,
+      "originalSha256": "d61951aa6cf1af9563f7216bb040bdc2c7f9baf55adc2c082202519e11a5404a",
+      "thumbSha256": "c53b8844e243ac7928950dbd250b67eaa3a7d04164f923d966175cdb48a9b3c3",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-215.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-215-13e4948a1e.webp",
+      "originalBytes": 138497,
+      "thumbBytes": 22432,
+      "originalSha256": "221f1429f59d43168044b4bd0dc403bbdef43d6a9a1b28c1f5803666d6aa0bed",
+      "thumbSha256": "a35d730d6e9db9e920c24ecc77cc85bf8eb6c748a2013eab6869f0f546938335",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-217.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-217-293af6f3b4.webp",
+      "originalBytes": 75081,
+      "thumbBytes": 16450,
+      "originalSha256": "6a2e889de47494a02564b610f4be036ef10daa10a78b646c30d3b77be912ea60",
+      "thumbSha256": "e66702fbcda5014c0fb3ddd671c647a92e9e4c90d5de2b06392924047de09bb1",
+      "originalSize": [
+        700,
+        1024
+      ],
+      "thumbSize": [
+        480,
+        702
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-253.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-253-bfe0574c27.webp",
+      "originalBytes": 174706,
+      "thumbBytes": 32000,
+      "originalSha256": "d9f0d4372259f631ff786d212bdb4d51f527ba443bca7514c80e9135ae7663f7",
+      "thumbSha256": "fba4b6107940b5616af717e14ad7b0da53c023273dad73e009e1338846187500",
+      "originalSize": [
+        720,
+        1280
+      ],
+      "thumbSize": [
+        480,
+        853
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-259.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-259-a695ed6413.webp",
+      "originalBytes": 55120,
+      "thumbBytes": 17992,
+      "originalSha256": "96ee510fa1577e6737e0978ed3739ed9da64db50946b259ca535d1949a474807",
+      "thumbSha256": "25e956482823e82972546f17502cbd1a2e8f3630caacc1f3bef9509d36df6d5a",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-264.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-264-d60fdb6231.webp",
+      "originalBytes": 43032,
+      "thumbBytes": 13482,
+      "originalSha256": "850ffc6f9cdba7ca31f254d9a6680940d06dc8ffb1de0206083220185aa0f144",
+      "thumbSha256": "2855953231c2d78afd2b181644ed24f6f1077238cec75de99adf18856e7d0895",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/hall-of-fame/result-266.jpg",
+      "thumb": "assets/experience/hof-thumbs/result-266-14b1757032.webp",
+      "originalBytes": 45829,
+      "thumbBytes": 15376,
+      "originalSha256": "f921b135f4e1160791a7f097e7566e178a0ee29f5f67006fc5d1be50d2283574",
+      "thumbSha256": "6dd576b5161dc05a23429fdef9c19ff01999824dd6d254b2f0ec89112fca16f1",
+      "originalSize": [
+        360,
+        640
+      ],
+      "thumbSize": [
+        360,
+        640
+      ]
+    },
+    {
+      "original": "assets/media/9440705758d86a79.webp",
+      "thumb": "assets/experience/hof-thumbs/9440705758d86a79-6990b2832c.webp",
+      "originalBytes": 84706,
+      "thumbBytes": 19122,
+      "originalSha256": "ff1b47cf1028a10fa3a07cb8049e845ad401bea30de4b83b3f6f11559945c36c",
+      "thumbSha256": "d1196a4c769d64e2b71358cba6fd9c3594796914153ed7af1fd7992777396241",
+      "originalSize": [
+        1015,
+        2200
+      ],
+      "thumbSize": [
+        443,
+        960
+      ]
+    },
+    {
+      "original": "assets/media/9d68a18d600489db.webp",
+      "thumb": "assets/experience/hof-thumbs/9d68a18d600489db-f5afee9c56.webp",
+      "originalBytes": 103930,
+      "thumbBytes": 27854,
+      "originalSha256": "60f24d8d94285952722000450618ae05363b111e7d2d127539a0cc8b497e02c9",
+      "thumbSha256": "ae1cc8a9834c9634b3fa8c615171b3461da4e134b2a2bace535ce69df020d91f",
+      "originalSize": [
+        945,
+        2048
+      ],
+      "thumbSize": [
+        443,
+        960
+      ]
+    },
+    {
+      "original": "assets/media/e989618da80a2889.webp",
+      "thumb": "assets/experience/hof-thumbs/e989618da80a2889-8b08d67c8a.webp",
+      "originalBytes": 86994,
+      "thumbBytes": 22700,
+      "originalSha256": "4ba4aa7365f51fda2d420878844d0f45c834c9ce598fc6d4dba33165cc65bc2c",
+      "thumbSha256": "e0406d5d96c08458071f2126d4839ab5859419ca61f14b0d0411ecead3954cec",
+      "originalSize": [
+        944,
+        2046
+      ],
+      "thumbSize": [
+        443,
+        960
+      ]
+    },
+    {
+      "original": "assets/media/f2d777a2a664e932.webp",
+      "thumb": "assets/experience/hof-thumbs/f2d777a2a664e932-a309fab3d7.webp",
+      "originalBytes": 64822,
+      "thumbBytes": 17682,
+      "originalSha256": "43ee82c8ec2e320a4ca66efa4db04e6d72e73f3be126d3ecdb781a05043bd678",
+      "thumbSha256": "fe170b64e16197af5abf614ea56adb5487d9ee42b05259d6f2ed57581150e140",
+      "originalSize": [
+        945,
+        2048
+      ],
+      "thumbSize": [
+        443,
+        960
+      ]
+    }
+  ]
+}
