@@ -13,14 +13,31 @@ assert.equal(S.date('06.01','2026-11'),'2027-01-06');
 assert.equal(S.date('28.10','2026-11'),'2026-10-28');
 const full={MaLop:'MBWrite06 oct26',GiangVien:'Gia Khang',KhaiGiang:'15.10',TongSlot:8,HocVien:8};
 const open={...full,MaLop:'MBWrite09 OCT26',HocVien:4};
-assert.deepEqual(S.visible([full,open],'2026-10'),[full,open]);
-assert.deepEqual(S.visible([full,open],'2027-03'),[full]);
+assert.deepEqual(S.visible([full,open],'2026-10-01'),[full,open]);
+assert.deepEqual(S.visible([full,open],'2026-10-15'),[],'Opening day is no longer a recruitment day');
+assert.deepEqual(S.visible([full,open],'2027-03-01'),[],'Full past cohorts must not reappear');
 const next={...open,MaLop:'MBWrite09 NOV26',KhaiGiang:'15.11'};
-assert.deepEqual(S.visible([full,open,next],'2026-10'),[open,next]);
+assert.deepEqual(S.visible([full,open,next],'2026-10-01'),[full,open,next]);
+assert.deepEqual(S.visible([full,open,next],'2026-10-15'),[next]);
 const badSpeak={...open,MaLop:'MBSpeak NOV26',GiangVien:'Tuệ Nhi'};
-assert.deepEqual(S.visible([full,badSpeak],'2026-10'),[full]);
+assert.deepEqual(S.visible([full,badSpeak],'2026-10-01'),[full]);
 const speak={...badSpeak,GiangVien:'Hồ Bách'};
-assert.deepEqual(S.visible([full,speak],'2026-10'),[speak]);
+assert.deepEqual(S.visible([full,speak],'2026-10-01'),[full,speak]);
+const nhiToday={...open,MaLop:'MBWrite03 dec26',GiangVien:'Tuệ Nhi',KhaiGiang:'10.12.2026',TongSlot:18,HocVien:6};
+const nhiFuture={...nhiToday,MaLop:'MBWrite04 dec26',KhaiGiang:'22.12.2026'};
+const futureFull={...nhiFuture,HocVien:18};
+assert.deepEqual(S.visible([nhiToday,nhiFuture,futureFull],'2026-12-10'),[nhiFuture,futureFull]);
+assert(S.isUpcoming(nhiToday,'2026-12-09'));
+assert(!S.isUpcoming(nhiToday,'2026-12-10'));
+assert(!S.isUpcoming(nhiToday,'2026-12-11'));
+assert.equal(S.todayInVietnam(new Date('2026-12-09T16:59:59.999Z')),'2026-12-09');
+assert.equal(S.todayInVietnam(new Date('2026-12-09T17:00:00.000Z')),'2026-12-10');
+assert.equal(S.todayInVietnam(new Date('2026-12-31T17:00:00.000Z')),'2027-01-01');
+assert(S.isUpcoming({...nhiToday,MaLop:'MBWrite02 jan27',KhaiGiang:'02.01'},'2026-12-31'));
+assert(!S.isUpcoming({...nhiToday,MaLop:'MBWrite02 dec25',KhaiGiang:'20.12'},'2026-12-10'),'Cohort year takes precedence over visitor year');
+for(const KhaiGiang of ['', 'không rõ', '31.02.2027', '2027-02-31']) {
+ assert(!S.isUpcoming({...nhiFuture,KhaiGiang},'2026-12-10'),'Invalid opening dates are not recruitable');
+}
 const old=(code,days,time,end,start='2026-09-01')=>({teacher:'khang',program:'write',code,days,time,start,end,sessions:15});
 const schedule=[old('MBWrite90',[1,4],'8–10PM','2026-10-12'),old('MBWrite06 OCT26',[1,4],'8–10PM','2026-12-10','2026-10-15'),old('MBWrite98',[1,4],'2–4PM','2026-11-09'),old('MBWrite99',[3,6],'2–4PM','2026-11-14'),old('MBWrite08 OCT26',[2,5],'2–4PM','2026-11-27','2026-10-02')];
 const november=S.continuationCandidates(schedule,'khang','2026-11',2,'2026-10-01');
@@ -34,7 +51,7 @@ assert(S.allowedSlot('nhi',[3,6],'8–10PM'));
 for(const file of ['index.html','team/admin.html','team/students.html','team/index.html']){
  const html=fs.readFileSync(file,'utf8');
  for(const [,attrs,body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
-  if(!/\bsrc=|application\/ld\+json/.test(attrs))new vm.Script(body,{filename:file});
+  if(!/\bsrc=|application\/ld\+json|importmap/.test(attrs))new vm.Script(body,{filename:file});
  }
 }
 // Render production public table logic with a minimal DOM, checking registration.
@@ -47,25 +64,34 @@ context.renderPublicTables([full,open].map(row=>({...row,LichHoc:'Thứ 2 + 5 (8
 assert(nodes['tbody-foundation'].innerHTML.includes('Full slot'));
 assert.equal(nodes.course.children.length,0, "schedule table must not change registration options");
 
-console.log('PASS: naming, teacher ranges, Speaking restriction, year rollover, full-class retention/replacement, registration exclusion, inline JavaScript syntax');
+console.log('PASS: naming, teacher ranges, Speaking restriction, year rollover, Vietnam-day expiry, future full-class display, registration exclusion, inline JavaScript syntax');
 
 assert(S.codeMarkup('MBWrite04 NOV26').includes('cohort-11'));
 assert(S.codeMarkup('MBWrite04 NOV26').includes('nov26'));
 assert(S.dateMarkup('06.01','2026-11').includes('2027'));
 assert(S.dateMarkup('28.10.2026','2026-11').includes('28.10'));
 
-const select = {value:'',children:[],get options(){return this.children},set innerHTML(value){this.children=[{value:'',textContent:'-- Chọn lớp --'}]},appendChild(option){this.children.push(option)}};
-const regContext={MaybeSchedule:S,document:{getElementById:()=>select,createElement:()=>({})},classHasAvailableSlots:S.available,comparePublicClasses:(a,b)=>a.MaLop.localeCompare(b.MaLop)};
+// Exercise the current two-step teacher/course controls without touching schedule filters.
+const mockSelect=()=>({value:'',children:[],disabled:false,form:{addEventListener(){}},
+ get options(){return this.children},
+ replaceChildren(...options){this.children=options;this.value=options[0]?.value||''},
+ add(option){this.children.push(option)},addEventListener(){}});
+const teacherSelect=mockSelect(),courseSelect=mockSelect();
+const regContext={MaybeSchedule:S,registrationTeacher:teacherSelect,registrationCourse:courseSelect,registrationRows:[],
+ Option:function(text,value){this.textContent=text;this.value=value},
+ classHasAvailableSlots:S.available,comparePublicClasses:(a,b)=>a.MaLop.localeCompare(b.MaLop)};
 vm.createContext(regContext);
-vm.runInContext(html.slice(html.indexOf('    function renderRegistrationCourses'),html.indexOf('    function renderPublicTables')),regContext);
+vm.runInContext(html.slice(html.indexOf('    function updateRegistrationCourseOptions'),html.indexOf('    function renderPublicTables')),regContext);
 const registrationRows=[full,open,{...open,MaLop:'MBWrite02 nov26',GiangVien:'Tuệ Nhi'},{...open,MaLop:'MBSpeak oct26',GiangVien:'Hồ Bách'}];
 regContext.renderRegistrationCourses(registrationRows);
-assert.equal(select.options.length,4);
-assert.deepEqual(new Set(select.options.slice(1).map(o=>o.value.split(' | ')[1])),new Set(['Gia Khang','Tuệ Nhi','Hồ Bách']));
-select.value='MBSpeak oct26 | Hồ Bách';
+assert.equal(teacherSelect.options.length,4);
+assert.deepEqual(new Set(teacherSelect.options.slice(1).map(o=>o.value)),new Set(['Gia Khang','Tuệ Nhi','Hồ Bách']));
+teacherSelect.value='Hồ Bách';regContext.updateRegistrationCourseOptions();
+assert.equal(courseSelect.options.length,2);
+assert.equal(courseSelect.options[1].value,'MBSpeak oct26 | Hồ Bách');
+courseSelect.value='MBSpeak oct26 | Hồ Bách';
 context.renderPublicTables([]);
-assert.equal(select.value,'MBSpeak oct26 | Hồ Bách');
-assert.equal(select.options.length,4);
+assert.equal(courseSelect.value,'MBSpeak oct26 | Hồ Bách');
 regContext.renderRegistrationCourses(registrationRows);
-assert.equal(select.value,'MBSpeak oct26 | Hồ Bách');
+assert.equal(courseSelect.value,'MBSpeak oct26 | Hồ Bách');
 console.log('PASS: all teachers in registration, full classes excluded, selection independent of schedule filters');

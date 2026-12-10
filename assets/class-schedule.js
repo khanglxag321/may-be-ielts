@@ -46,7 +46,10 @@
   }
   function date(value, referenceMonth) {
     const text=String(value||'').trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+      const check=new Date(text+'T00:00:00Z');
+      return Number.isFinite(check.getTime()) && check.toISOString().slice(0,10)===text ? text : '';
+    }
     const match=text.match(/^(\d{1,2})[.\/-](\d{1,2})(?:[.\/-](\d{2,4}))?$/);
     if (!match) return '';
     let year=match[3]?Number(match[3].length===2?'20'+match[3]:match[3]):Number(referenceMonth.slice(0,4));
@@ -100,20 +103,27 @@
     return {...cutovers,earlyIso:previous(cutovers.middleStartIso),promotionIso:previous(cutovers.fullStartIso),lowest,middle:Math.round(((lowest+original)/2)/100000)*100000,original,active:today<cutovers.middleStartIso?0:today<cutovers.fullStartIso?1:2};
   }
   function available(row) {const n=v=>Number(String(v??'').replace(/[^\d-]/g,''))||0;return n(row.TongSlot)>n(row.HocVien);}
-  function visible(rows, currentMonth) {
-    const valid = rows.filter(row => {
+  function todayInVietnam(now = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone:'Asia/Ho_Chi_Minh', year:'numeric', month:'2-digit', day:'2-digit'
+    }).formatToParts(now);
+    const part = type => parts.find(item => item.type === type).value;
+    return `${part('year')}-${part('month')}-${part('day')}`;
+  }
+  function isUpcoming(row, today = todayInVietnam()) {
+    const referenceMonth = parse(row.MaLop)?.month || today.slice(0,7);
+    const opening = date(row.KhaiGiang, referenceMonth);
+    // Compare calendar days in Vietnam, independent of the visitor's timezone.
+    // A class stops recruiting at 00:00 on its opening day, even if seats remain.
+    return Boolean(opening && opening > today);
+  }
+  function visible(rows, today = todayInVietnam()) {
+    return rows.filter(row => {
+      if (!isUpcoming(row, today)) return false;
       if (/^MBWrite/i.test(row.MaLop)) return true;
       if (!/^MBSpeak/i.test(row.MaLop)) return false;
       const teacherId = teacher(row.GiangVien);
       return teacherId === 'bach' || Boolean(speakingNumbersFor(teacherId, parse(row.MaLop)?.month).length);
-    });
-    const known=valid.map(row=>parse(row.MaLop)?.month).filter(Boolean).sort().at(-1)||currentMonth;
-    const latest=valid.map(row=>cohort(row,known)).filter(Boolean).sort().at(-1);
-    return valid.filter(row=>{
-      const month=cohort(row,known);
-      if (!month) return false;
-      // A full cohort stays visible until a later cohort is actually published.
-      return available(row) ? date(row.KhaiGiang,month)>=`${currentMonth}-01` : month===latest;
     });
   }
   const fixedKhangSlots=[
@@ -263,7 +273,7 @@
     if(!iso)return escapeHtml(value)||'—';
     return `<time class="schedule-date" datetime="${iso}">${iso.slice(8)}.${iso.slice(5,7)}<span class="date-year">${iso.slice(0,4)}</span></time>`;
   }
-  const api={months,numbers,speakingNumbers,speakingTeachers,speakingNumbersFor,writingNumbersFor,classSessions,parse,make,validate,teacher,date,cohort,tuitionEffectiveMonth,tuitionPolicy,tuitionFees,tuitionCutovers,tuitionPlan,available,visible,fixedKhangSlots,allowedSlot,nextLesson,lessonEnd,monthlyPlan,timeRange,sameSlot,slotsOverlap,itemsOverlap,continuationCandidates,normalizeCode,codeMarkup,dateMarkup};
+  const api={months,numbers,speakingNumbers,speakingTeachers,speakingNumbersFor,writingNumbersFor,classSessions,parse,make,validate,teacher,date,cohort,tuitionEffectiveMonth,tuitionPolicy,tuitionFees,tuitionCutovers,tuitionPlan,available,todayInVietnam,isUpcoming,visible,fixedKhangSlots,allowedSlot,nextLesson,lessonEnd,monthlyPlan,timeRange,sameSlot,slotsOverlap,itemsOverlap,continuationCandidates,normalizeCode,codeMarkup,dateMarkup};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.MaybeSchedule=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

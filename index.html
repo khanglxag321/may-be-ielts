@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 
-<script src="assets/class-schedule.js?v=20261114a"></script>
+<script src="assets/class-schedule.js?v=20261210-recruitment"></script>
 
 
 <link rel="stylesheet" href="assets/class-schedule.css?v=20261001d">
@@ -1493,6 +1493,8 @@ function toggleContact(){
     let activeScheduleSkill = "writing";
     let publicScheduleLoaded = false;
     let publicScheduleLoading = false;
+    let publicScheduleDay = "";
+    let publicScheduleExpiryTimer = 0;
 
     async function fetchPublicJSON(url, options = {}, timeoutMs = 25000) {
         const controller = new AbortController();
@@ -1525,13 +1527,8 @@ function toggleContact(){
 
             if (result.status === "success") {
                 publicAllScheduleRows = Array.isArray(result.data) ? result.data : [];
-                publicScheduleRows = filterClassesForRecruitment(publicAllScheduleRows);
                 publicScheduleLoaded = true;
-                renderRegistrationCourses(publicScheduleRows);
-                notice.hidden = registrationRows.length > 0;
-                document.getElementById("registerScheduleMessage").textContent = "Hiện chưa có lớp còn chỗ. Em có thể nhắn giáo viên để được tư vấn lịch mới.";
-                updateLecturerSlotNotes(publicScheduleRows);
-                renderFilteredPublicSchedule();
+                refreshRecruitmentSchedule(true);
             } else {
                 throw new Error(result.message || "Apps Script không trả về dữ liệu hợp lệ");
             }
@@ -1622,8 +1619,32 @@ function toggleContact(){
     }
 
     function filterClassesForRecruitment(data) {
-        const current = currentMonthInVietnam();
-        return MaybeSchedule.visible(Array.isArray(data) ? data : [], `${current.year}-${String(current.month).padStart(2,'0')}`);
+        return MaybeSchedule.visible(Array.isArray(data) ? data : [], MaybeSchedule.todayInVietnam());
+    }
+
+    function refreshRecruitmentSchedule(force = false) {
+        if (!publicScheduleLoaded) return;
+        const today = MaybeSchedule.todayInVietnam();
+        const upcoming = filterClassesForRecruitment(publicAllScheduleRows);
+        if (!force && publicScheduleDay === today && upcoming.length === publicScheduleRows.length &&
+            upcoming.every((row, index) => row === publicScheduleRows[index])) return;
+        publicScheduleDay = today;
+        publicScheduleRows = upcoming;
+        renderRegistrationCourses(publicScheduleRows);
+        document.getElementById("registerScheduleNotice").hidden = registrationRows.length > 0;
+        document.getElementById("registerScheduleMessage").textContent = "Hiện chưa có lớp còn chỗ. Em có thể nhắn giáo viên để được tư vấn lịch mới.";
+        updateLecturerSlotNotes(publicScheduleRows);
+        renderFilteredPublicSchedule();
+        document.dispatchEvent(new CustomEvent("maybe:schedule-updated"));
+    }
+
+    function scheduleRecruitmentExpiry() {
+        clearTimeout(publicScheduleExpiryTimer);
+        const midnight = Date.parse(MaybeSchedule.todayInVietnam() + "T00:00:00+07:00") + 86400000;
+        publicScheduleExpiryTimer = setTimeout(() => {
+            refreshRecruitmentSchedule();
+            scheduleRecruitmentExpiry();
+        }, Math.max(250, midnight - Date.now() + 100));
     }
 
     function parseSlotNumber(value) {
@@ -1681,7 +1702,7 @@ function toggleContact(){
 
     function fullScheduleNotice(teacherKey) {
         const current = currentMonthInVietnam();
-        const currentRows = publicAllScheduleRows.filter(row => {
+        const currentRows = publicScheduleRows.filter(row => {
             const openingDate = parseScheduleDate(row.KhaiGiang);
             return matchesActiveScheduleSkill(row) && teacherFilterKey(row.GiangVien) === teacherKey && openingDate &&
                 openingDate.getUTCFullYear() === current.year &&
@@ -2112,7 +2133,16 @@ function toggleContact(){
     document.addEventListener("DOMContentLoaded", () => {
         initScheduleTeacherFilter();
         loadPublicSchedule();
+        scheduleRecruitmentExpiry();
     });
+    function resumePublicSchedule() {
+        if (document.hidden) return;
+        refreshRecruitmentSchedule();
+        scheduleRecruitmentExpiry();
+    }
+    document.addEventListener("visibilitychange", resumePublicSchedule);
+    window.addEventListener("pageshow", resumePublicSchedule);
+    window.addEventListener("focus", resumePublicSchedule);
 </script>
 
 <script>
@@ -2165,6 +2195,16 @@ async function submitRegister(e){
     const submitButton = document.getElementById("registerSubmitButton");
     const status = document.getElementById("registerStatus");
     if (submitButton.disabled) return;
+
+    const selectedCourse = document.getElementById("course").value;
+    refreshRecruitmentSchedule();
+    if (selectedCourse && !registrationRows.some(row =>
+        MaybeSchedule.normalizeCode(row.MaLop) + " | " + row.GiangVien === selectedCourse &&
+        MaybeSchedule.isUpcoming(row) && classHasAvailableSlots(row))) {
+        status.textContent = "Lớp em chọn đã khai giảng hoặc không còn nhận đăng ký. Em chọn một lớp sắp mở nhé.";
+        status.className = "register-status is-error";
+        return;
+    }
 
     const facebook = normalizeFacebookLink(facebookField.value);
     facebookField.setCustomValidity(facebook ? "" : "Em nhập link Facebook cá nhân, ví dụ facebook.com/ten-cua-em nhé.");
@@ -3012,11 +3052,11 @@ document.addEventListener("DOMContentLoaded", initBeeGuide);
 <script id="maybe-experience-adapter">
 window.MaybeEnrollment = Object.freeze({
  key: row => encodeURIComponent([row.MaLop,row.GiangVien,row.KhaiGiang].join('|')),
- getClasses: () => publicScheduleRows.map(row => ({...row})),
+ getClasses: () => filterClassesForRecruitment(publicScheduleRows).map(row => ({...row})),
  get ready() { return publicScheduleLoaded; },
  describe(key) {
   const row=publicScheduleRows.find(r=>this.key(r)===key);
-  if(!row)return null;
+  if(!row||!MaybeSchedule.isUpcoming(row))return null;
   const program=MaybeSchedule.parse(row.MaLop)?.program;
   return {row:{...row},program,teacher:teacherFilterKey(row.GiangVien),available:classHasAvailableSlots(row),
    remaining:Math.max(0,parseSlotNumber(row.TongSlot)-parseSlotNumber(row.HocVien)),capacity:parseSlotNumber(row.TongSlot),
@@ -3043,7 +3083,7 @@ window.MaybeEnrollment = Object.freeze({
 });
 </script>
 
-<script src="assets/experience/class-flow.js?v=20261206-live1"></script>
+<script src="assets/experience/class-flow.js?v=20261210-recruitment"></script>
 <script src="assets/experience/schedule-filters.js?v=20261206-live1"></script>
 <script src="assets/experience/hof-gallery.js?v=20261206-live1"></script>
 <script src="assets/experience/recording-experience.js?v=20261206-live1"></script>

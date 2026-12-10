@@ -116,6 +116,21 @@
  summary.querySelector('button').addEventListener('click',()=>{schedule.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});const chosen=schedule.querySelector('tr.cf-selected .cf-detail-trigger');chosen?.focus({preventScroll:true});});
  for(const id of ['registerTeacher','course'])document.getElementById(id).addEventListener('change',()=>queueMicrotask(showSelection));
  form.addEventListener('reset',()=>queueMicrotask(showSelection));
+ document.addEventListener('maybe:schedule-updated',()=>{
+  showSelection();
+  if(!dialog.open)return;
+  const info=bridge.describe(currentKey);
+  if(!info){
+   text('.cf-error','Lớp này đã khai giảng hoặc không còn nhận đăng ký. Em chọn một lớp sắp mở nhé.');
+   el('.cf-error').hidden=false;el('.cf-choose').disabled=true;
+   el('.cf-choose').textContent='Lớp đã ngừng nhận đăng ký';
+   topAvailability.textContent='Đã ngừng nhận đăng ký';
+  }else{
+   pricing(info);el('.cf-choose').disabled=!info.available;
+   el('.cf-choose').textContent=info.available?'Ghi danh lớp này':'Lớp đã đủ học viên';
+   topAvailability.textContent=info.available?`Còn ${info.remaining}/${info.capacity} chỗ`:'Đã đủ học viên';
+  }
+ });
  function decorate(){
   for(const tr of schedule.querySelectorAll('tr[data-experience-class]')){
    const key=tr.dataset.experienceClass;const info=bridge.describe(key);if(!info)continue;
