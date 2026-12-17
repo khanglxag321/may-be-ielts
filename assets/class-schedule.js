@@ -83,7 +83,7 @@
     const day=start.getUTCDate(),info=parse(classCode);
     const isDecemberWriting = info ? info.program === 'write' && info.month === december2026
       : /^MBWrite/i.test(classCode) && startIso.startsWith(december2026);
-    if (isDecemberWriting) return {policy:'december-2026',middleStartIso:null,fullStartIso:'2026-12-20'};
+    if (isDecemberWriting) return {policy:'december-2026',middleStartIso:null,fullStartIso:'2026-12-24'};
     const policy=day>=7&&day<=12?'early':day>=18&&day<=24?'late':info?(info.number>=2&&info.number<=5?'early':'late'):(day<=14||day>=25?'early':'late');
     let year=start.getUTCFullYear(),month=start.getUTCMonth();
     if(info){year=Number(info.month.slice(0,4));month=Number(info.month.slice(5))-1;}
@@ -111,7 +111,11 @@
     return `${part('year')}-${part('month')}-${part('day')}`;
   }
   function isUpcoming(row, today = todayInVietnam()) {
-    const referenceMonth = parse(row.MaLop)?.month || today.slice(0,7);
+    // Pause recruitment for this cohort only. Keep its records in Maybe Team.
+    const code = parse(row.MaLop);
+    if (code?.month === '2026-12' && code.program === 'write' && code.number === 4 &&
+        !code.plus && teacher(row.GiangVien) === 'nhi') return false;
+    const referenceMonth = code?.month || today.slice(0,7);
     const opening = date(row.KhaiGiang, referenceMonth);
     // Compare calendar days in Vietnam, independent of the visitor's timezone.
     // A class stops recruiting at 00:00 on its opening day, even if seats remain.
