@@ -1168,7 +1168,8 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
         </div>
         <div class="christmas-footer-bottom">
             <p class="christmas-footer-credit"><span>© 2026 may(be)ielts.</span> <span>Designed by Kane Lao.</span></p>
-            <a class="christmas-footer-top-link" href="#hero">Về đầu trang</a>
+            <button type="button" id="maybe-cookie-settings">Cookie quảng cáo</button>
+        <a class="christmas-footer-top-link" href="#hero">Về đầu trang</a>
         </div>
     </footer>
 
@@ -2249,6 +2250,7 @@ async function submitRegister(e){
         status.textContent = "Đã gửi thành công! Em nhớ kiểm tra Tin nhắn chờ / Tin nhắn từ người lạ trên Facebook hoặc Zalo nhé.";
         status.className = "register-status is-success";
         form.reset();
+        document.dispatchEvent(new Event('maybe:registration-accepted'));
         showRegisterSuccessDialog();
         // Hiệu ứng hướng dẫn không được làm thay đổi kết quả nhận đơn.
         try { activateBeeGuide('success', true); } catch (error) { console.warn("Bee guide:", error); }
@@ -3090,5 +3092,20 @@ window.MaybeEnrollment = Object.freeze({
 <script src="assets/experience/benefits-experience.js?v=20261206-live1"></script>
 <script src="assets/experience/modal-navigation.js?v=20261206-live1"></script>
 <script src="assets/experience/home-polish.js?v=20261206-live1"></script>
+<style>
+#maybe-cookie-settings{cursor:pointer;background:none;border:none;padding:6px;color:inherit;font:inherit;text-decoration:underline}
+#maybe-cookie[hidden]{display:none!important}
+#maybe-cookie{position:fixed;z-index:2147483000;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:min(410px,calc(100vw - 28px));box-sizing:border-box;padding:16px 18px;border:1px solid #d3dff4;border-radius:16px;background:white;color:#142850;box-shadow:0 6px 32px #0e244d30;font:14px/1.48 system-ui,sans-serif;text-align:left;max-height:65vh;overflow:auto}
+#maybe-cookie a{color:#244fa6;text-decoration:underline}
+#maybe-cookie div{display:flex;gap:10px;margin-top:12px}
+#maybe-cookie button{cursor:pointer;flex:1;border:1px solid #254981;border-radius:10px;background:#fff;color:#183668;font:600 14px system-ui;min-height:42px}
+#maybe-cookie button:hover,#maybe-cookie button:focus-visible{background:#eef4ff}
+</style>
+<aside hidden id="maybe-cookie" aria-label="Cookie quảng cáo">
+  <strong>Cookie quảng cáo</strong><br>
+  Nếu bạn đồng ý, MAYBE sẽ dùng Meta Pixel để chia sẻ với Meta thông tin về thiết bị, lượt xem, lượt liên hệ và đăng ký nhằm đo hiệu quả và cá nhân hóa quảng cáo. Bạn có thể đổi lựa chọn ở cuối trang. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Chính sách của Meta</a>
+  <div><button type="button" data-no>Từ chối</button><button type="button" data-yes>Đồng ý</button></div>
+</aside>
+<script src="assets/experience/meta-pixel.js?v=1252043821102006"></script>
 </body></html>
 
