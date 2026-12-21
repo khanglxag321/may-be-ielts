@@ -4,20 +4,22 @@
   // Keep existing class numbers stable while allowing six teaching tracks.
   const numbers = {bach:[1,12,13,14,15,16], nhi:[2,3,4,5,10,11], khang:[6,7,8,9,17,18], 'binh-an':[9,10,11]};
   const speakingNumbers = [0,2,3,4,5,6];
+  const january2027 = '2027-01';
   const december2026 = '2026-12';
   const decemberSpeakingNumbers = {bach:[1],cici:[2,3,4],kem:[5,6,7]};
   const speakingTeachers = Object.keys(decemberSpeakingNumbers);
   function speakingNumbersFor(teacherId, month) {
+    if (month === january2027 && teacherId === 'bach') return [1,...speakingNumbers];
     if (month === december2026) return decemberSpeakingNumbers[teacherId] || [];
     return teacherId === 'bach' ? speakingNumbers : [];
   }
   function writingNumbersFor(teacherId, month) {
-    if (teacherId === 'bach' && month === december2026) return [1,2,12,13,14,15,16];
+    if (teacherId === 'bach' && [december2026,january2027].includes(month)) return [1,2,12,13,14,15,16];
     return numbers[teacherId] || [];
   }
   function classSessions(program, month) {
     if (program !== 'speak') return 15;
-    return month === december2026 ? 18 : 6;
+    return [december2026,january2027].includes(month) ? 18 : 6;
   }
   function parse(code) {
     const match = String(code || '').trim().match(/^MB(Write(\d{2})(\+)?|Speak(\d{2})?)\s+(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(\d{2})$/i);
@@ -63,6 +65,10 @@
   const tuitionEffectiveMonth = december2026;
   function money(amount) {return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
   function tuitionPolicy(teacherId,program,month) {
+    if (month === january2027) {
+      if (program === 'write' && ['bach','nhi','khang'].includes(teacherId)) return {lowest:4500000,middle:null,original:4800000,effectiveMonth:month};
+      if (program === 'speak' && teacherId === 'bach') return {lowest:4000000,middle:null,original:4500000,effectiveMonth:month};
+    }
     if (month === december2026) {
       if (program === 'write' && numbers[teacherId]) return {lowest:6000000,middle:null,original:7000000,effectiveMonth:month};
       if (program === 'speak' && speakingTeachers.includes(teacherId)) return {lowest:4500000,middle:null,original:6000000,effectiveMonth:month};
@@ -81,6 +87,8 @@
     const start=new Date(startIso+'T00:00:00Z');
     if(!Number.isFinite(start.getTime())||start.toISOString().slice(0,10)!==startIso)return null;
     const day=start.getUTCDate(),info=parse(classCode);
+    if (info?.program === 'write' && info.month === january2027)
+      return {policy:'january-2027',middleStartIso:null,fullStartIso:'2027-01-15'};
     const isDecemberWriting = info ? info.program === 'write' && info.month === december2026
       : /^MBWrite/i.test(classCode) && startIso.startsWith(december2026);
     if (isDecemberWriting) return {policy:'december-2026',middleStartIso:null,fullStartIso:'2026-12-24'};
@@ -225,8 +233,8 @@
         if(current){cursor=nextLesson(current.end,slot.days);continue;}
         const source=[...matching].filter(item=>item.end<cursor).sort((a,b)=>b.end.localeCompare(a.end))[0]||null;
         const program=source?.program==='speak'&&teacherId==='bach'?'speak':slot.program;
-        if (program === 'speak' && month === december2026) {
-          result.unmet.push(`${slotLabel(slot)}: nhập thủ công ngày kết thúc cho lớp Speaking tháng 12/2026.`);
+        if (program === 'speak' && [december2026,january2027].includes(month)) {
+          result.unmet.push(`${slotLabel(slot)}: nhập thủ công ngày kết thúc cho lớp Speaking ${month}.`);
           break;
         }
         const requestedSessions=Number(source?.sessions),sessions=Number.isFinite(requestedSessions)&&requestedSessions>0?Math.trunc(requestedSessions):(program==='speak'?6:15);

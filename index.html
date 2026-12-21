@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 
-<script src="assets/class-schedule.js?v=20261217-offer"></script>
+<script src="assets/class-schedule.js?v=jan27-20261221"></script>
 
 
 <link rel="stylesheet" href="assets/class-schedule.css?v=20261001d">
@@ -1737,7 +1737,13 @@ function toggleContact(){
             .filter(row => activeScheduleDay === "all" || scheduleDayKey(row.LichHoc) === activeScheduleDay)
             .sort(comparePublicClasses);
 
-        renderPublicTables(filtered);
+        const heading = document.querySelector('[data-schedule-category="foundation"] .category-header');
+        const januaryLevel = {khang: "5.0 → 6.5–7.0+", nhi: "6.0 → 7.0–7.5+"}[teacherKey];
+        const januaryCount = filtered.filter(row => MaybeSchedule.parse(row.MaLop)?.month === "2027-01").length;
+        if (heading) heading.textContent = activeScheduleSkill === "writing" && januaryLevel && januaryCount
+            ? (januaryCount === filtered.length ? "Writing " + januaryLevel : "Writing · " + teacherFilterLabel(teacherKey))
+            : "Writing 5.0-5.5 → 7.0+";
+        renderPublicTables(filtered, januaryCount > 0 && januaryCount < filtered.length);
 
         const notice = fullScheduleNotice(teacherKey);
         const noticeContainer = document.getElementById("scheduleFullNotices");
@@ -2049,7 +2055,7 @@ function toggleContact(){
     registrationTeacher.addEventListener("change", updateRegistrationCourseOptions);
     registrationTeacher.form.addEventListener("reset", () => queueMicrotask(updateRegistrationCourseOptions));
 
-    function renderPublicTables(data) {
+    function renderPublicTables(data, mixedCohorts = false) {
         const tbFoundation = document.getElementById('tbody-foundation');
         const tbMasterWrite = document.getElementById('tbody-master-write');
         const tbSpeaking = document.getElementById('tbody-speaking');
@@ -2072,6 +2078,8 @@ function toggleContact(){
             const classInfo = MaybeSchedule.parse(row.MaLop);
             const teacherKey = teacherFilterKey(row.GiangVien);
             const openingMonth = classInfo?.month || getTodayUtc().toISOString().slice(0, 7);
+            const level = mixedCohorts && classInfo?.program === "write" && openingMonth === "2027-01"
+                ? {khang: "5.0 → 6.5–7.0+", nhi: "6.0 → 7.0–7.5+"}[teacherKey] : "";
             const endingMonth = MaybeSchedule.date(row.KhaiGiang, openingMonth).slice(0, 7) || openingMonth;
 
             // Format lại cột Lịch học: "Thứ 2 + 5 (8:00 PM - 10:00 PM)" thành 2 dòng cho đẹp
@@ -2084,7 +2092,7 @@ function toggleContact(){
 
             const trHTML = `
                 <tr data-experience-class="${encodeURIComponent([row.MaLop, row.GiangVien, row.KhaiGiang].join("|"))}">
-                    <td data-label="Giáo viên"><strong>${row.GiangVien}</strong></td>
+                    <td data-label="Giáo viên"><strong>${row.GiangVien}</strong>${level ? `<br><small>${level}</small>` : ""}</td>
                     <td data-label="Mã lớp">${MaybeSchedule.codeMarkup(row.MaLop)}</td>
                     <td data-label="Lịch học"><span class="schedule-meeting">${lichHocFormat}</span></td>
                     <td class="schedule-dates-cell">

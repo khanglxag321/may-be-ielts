@@ -90,7 +90,7 @@
   </style>
   <script src="config.js"></script>
   <script src="auth.js?v=20261029a"></script>
-<script src="../assets/class-schedule.js?v=20261217-offer"></script>
+<script src="../assets/class-schedule.js?v=jan27-20261221"></script>
 <link rel="stylesheet" href="../assets/class-schedule.css?v=20261001d">
 </head>
 <body>
@@ -213,7 +213,7 @@
     let batchCandidates=[],batchPlan=null,singleStep=1,batchStep=1;
     let classes=loadClasses(),currentTeacher=(teachers[teamSession.teacherId]?teamSession.teacherId:"bach"),viewMode="running",exportMonth="",editingKey="",modalMode="single",backgroundSyncQueue=Promise.resolve(),pendingSyncCount=0,backgroundSyncError=false;
 
-    function loadClasses(){try{const saved=localStorage.getItem(STORE_KEY),items=saved?JSON.parse(saved):structuredClone(initialClasses);return items.map(item=>({...item,sessions:usesPublishedSpeakingEnd(item)?MaybeSchedule.classSessions(item.program,"2026-12"):item.sessions,...MaybeSchedule.tuitionFees(item)}))}catch{return structuredClone(initialClasses)}}
+    function loadClasses(){try{const saved=localStorage.getItem(STORE_KEY),items=saved?JSON.parse(saved):structuredClone(initialClasses);return items.map(item=>({...item,sessions:usesPublishedSpeakingEnd(item)?MaybeSchedule.classSessions(item.program,MaybeSchedule.parse(item.code)?.month||item.start.slice(0,7)):item.sessions,...MaybeSchedule.tuitionFees(item)}))}catch{return structuredClone(initialClasses)}}
     function saveClasses(){localStorage.setItem(STORE_KEY,JSON.stringify(classes))}
     function setSyncStatus(message,state=""){const el=document.getElementById("syncStatus");el.textContent=message;el.className=`saved ${state}`.trim()}
     async function apiGet(){const response=await fetch(`${API_URL}?t=${Date.now()}`,{cache:"no-store"});if(!response.ok)throw new Error(`HTTP ${response.status}`);const result=await response.json();if(result.status!=="success")throw new Error(result.message||"Google Apps Script trả về lỗi");return result}
@@ -260,7 +260,7 @@
     function monthLabel(key){const [y,m]=key.split("-").map(Number);return `Tháng ${m}/${y}`}
     function monthEnglish(key){const [y,m]=key.split("-").map(Number);return `${new Date(y,m-1,1).toLocaleString("en-US",{month:"short"}).toUpperCase()} ${y}`}
     function calculateEnd(start,days,count){if(!start)return"";const d=toDate(start);let sessions=days.includes(d.getDay())?1:0;while(sessions<count){d.setDate(d.getDate()+1);if(days.includes(d.getDay()))sessions++}return toIso(d)}
-    function publishedSpeakingEnd(program,month){return program==="speak"&&month==="2026-12"}
+    function publishedSpeakingEnd(program,month){return program==="speak"&&["2026-12","2027-01"].includes(month)}
     function usesPublishedSpeakingEnd(item){return publishedSpeakingEnd(item.program,MaybeSchedule.parse(item.code)?.month||String(item.start||"").slice(0,7))}
     function exactEndForItem(item){return usesPublishedSpeakingEnd(item)?"":calculateEnd(item.start,item.days,item.sessions)}
     function openingMatchesSchedule(item){return item.days.includes(toDate(item.start).getDay())}
