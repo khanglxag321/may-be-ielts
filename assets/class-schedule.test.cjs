@@ -24,7 +24,7 @@ assert.deepEqual(S.visible([full,badSpeak],'2026-10-01'),[full]);
 const speak={...badSpeak,GiangVien:'Hồ Bách'};
 assert.deepEqual(S.visible([full,speak],'2026-10-01'),[full,speak]);
 const nhiToday={...open,MaLop:'MBWrite03 dec26',GiangVien:'Tuệ Nhi',KhaiGiang:'10.12.2026',TongSlot:18,HocVien:6};
-const nhiFuture={...nhiToday,MaLop:'MBWrite04 dec26',KhaiGiang:'22.12.2026'};
+const nhiFuture={...nhiToday,MaLop:'MBWrite05 dec26',KhaiGiang:'22.12.2026'};
 const futureFull={...nhiFuture,HocVien:18};
 assert.deepEqual(S.visible([nhiToday,nhiFuture,futureFull],'2026-12-10'),[nhiFuture,futureFull]);
 assert(S.isUpcoming(nhiToday,'2026-12-09'));
@@ -95,3 +95,10 @@ assert.equal(courseSelect.value,'MBSpeak oct26 | Hồ Bách');
 regContext.renderRegistrationCourses(registrationRows);
 assert.equal(courseSelect.value,'MBSpeak oct26 | Hồ Bách');
 console.log('PASS: all teachers in registration, full classes excluded, selection independent of schedule filters');
+
+// Writing 01.2027 keeps the early price through the whole of 15/01 (Vietnam).
+const jan=today=>S.tuitionPlan('2027-01-07','MBWrite02 jan27','4.500.000','4.800.000',today);
+assert.equal(jan('2027-01-15').active,0);
+assert.equal(jan('2027-01-15').earlyIso,'2027-01-15');
+assert.equal(jan('2027-01-16').active,1);
+console.log('PASS: January 2027 price changes on 16/01');
