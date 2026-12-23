@@ -151,6 +151,7 @@
     if (calm()) drawStill(); else pen.clearRect(0, 0, width, height);
   }
   function volley(count = 6) {
+    window.nyHang?.shake(count > 6 ? 1.6 : .9);
     if (calm()) { drawStill(); return; }
     for (let index = 0; index < count; index++) {
       timers.push(setTimeout(() => { const point = skyPoint(); launch(point.x, point.y, random(.9, 1.25)); }, index * 170));

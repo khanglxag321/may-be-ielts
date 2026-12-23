@@ -2,13 +2,23 @@
 body[data-season="new-year"] .mentor-portrait::after { content: none; }
 body[data-season="new-year"] .tab-btn.active::after { content: none; }
 body[data-season="new-year"] .feature-icon::after { background: #ffd84d; }
-body[data-season="new-year"] .oneon1-holiday-lights i:nth-child(3n) { background: #ffb3cf; box-shadow: 0 3px 11px 3px #ffb3cf30; }
-body[data-season="new-year"] .oneon1-holiday-lights i:nth-child(3n+1) { background: #a9c4ff; box-shadow: 0 3px 11px 3px #8fb4ff30; }
 body[data-season="new-year"] .oneon1-seasonal-note p span { color: #ffd84d; }
-.oneon1-ny-sign, .oneon1-ny-branch { position: absolute; z-index: 1; pointer-events: none; user-select: none; }
-.oneon1-ny-sign img, .oneon1-ny-branch img { display: block; width: 100%; height: auto; }
-.oneon1-ny-sign { width: clamp(170px, 19vw, 270px); left: max(18px, calc(50% - 670px)); bottom: 34px; }
-.oneon1-ny-branch { width: clamp(150px, 21vw, 300px); right: 0; top: 96px; }
+body[data-season="new-year"] .oneon1-holiday-lights { display: none; }
+#hero .ny-hangs { top: 70px; }
+#hero .ny-hang-so { --w: clamp(38px, 3.8vw, 60px); --cord: 44px; --x: calc(3% + var(--w) * (.5 + 1.22 * var(--n))); }
+#hero .ny-hang-so:nth-child(1) { --n: 0; }
+#hero .ny-hang-so:nth-child(2) { --n: 1; }
+#hero .ny-hang-so:nth-child(3) { --n: 2; }
+#hero .ny-hang-so:nth-child(4) { --n: 3; }
+#hero .ny-hang-bong { --w: 26px; --x: 30%; --cord: 26px; }
+#hero .ny-hang-bong:nth-child(6) { --x: 40%; --cord: 0px; }
+#hero .ny-hang-bong:nth-child(7) { --x: 60%; --cord: 6px; }
+#hero .ny-hang-bong:nth-child(8) { --x: 70%; --cord: 34px; }
+.oneon1-ny-branch { position: absolute; width: clamp(150px, 25vw, 380px); right: -6px; top: 8px; transform-origin: 100% 12%; animation: oneon1-ny-bough 7s ease-in-out infinite alternate; }
+.oneon1-ny-branch img { display: block; width: 100%; height: auto; }
+@keyframes oneon1-ny-bough { from { transform: rotate(-1.1deg); } to { transform: rotate(1.2deg); } }
 @media (max-width: 768px) {
-  .oneon1-ny-sign { width: 150px; left: calc(50% - 75px); bottom: 22px; }
+  #hero .ny-hang-so { --w: 27px; --cord: 22px; --x: calc(16px + var(--w) * (.5 + 1.25 * var(--n))); }
+  #hero .ny-hang-bong { display: none; }
 }
+@media (prefers-reduced-motion: reduce) { .oneon1-ny-branch { animation: none; } }

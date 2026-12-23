@@ -1,0 +1,47 @@
+/* Hanging New Year props (photographed objects). ny-hang.js swings them; without it they simply hang still. */
+.ny-hangs { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; user-select: none; }
+.ny-hang { position: absolute; top: 0; left: var(--x); width: var(--w); margin-left: calc(var(--w) / -2); display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
+.ny-hang img { display: block; width: 100%; height: auto; max-width: none; }
+.ny-cord { flex: none; width: 3px; height: var(--cord); margin-bottom: -1px; background: repeating-linear-gradient(160deg, #a58a68 0 2px, #6d573d 2px 4px); }
+.ny-hang-den::before { content: ""; position: absolute; z-index: -1; left: -55%; width: 210%; top: calc(var(--cord) - var(--w) * .1); height: calc(var(--w) * 1.9); background: radial-gradient(closest-side, #ff9a4a4d, #ff9a4a00); opacity: var(--glow, 1); }
+.ny-hang-so .ny-cord { width: 1.5px; background: #b69252; }
+.ny-hang-bao .ny-cord { width: 2px; background: repeating-linear-gradient(160deg, #d9ae4f 0 2px, #97712a 2px 4px); }
+.ny-hang-bong .ny-cord { width: 3px; background: #15161a; }
+.ny-hang-bong::before { content: ""; position: absolute; z-index: -1; left: -90%; width: 280%; top: calc(var(--cord) + var(--w) * 1.1); height: calc(var(--w) * 2.8); background: radial-gradient(closest-side, #ffbf6652, #ffbf6600); opacity: var(--glow, 1); }
+/* Tassels were cut from the same photographs, so these widths keep them to scale. */
+.ny-hang .ny-tassel { transform-origin: 50% 0; width: 18.5%; margin-top: -1px; }
+.ny-hang-kem .ny-tassel { width: 21.4%; }
+.ny-hang-bao .ny-tassel { width: 26.3%; }
+
+/* Main page */
+#hero.christmas-eve-hero .ny-hang-so { --w: clamp(46px, 4.5vw, 76px); --cord: clamp(98px, 13svh, 128px); }
+#hero.christmas-eve-hero .ny-hang-so:nth-child(2) { --x: calc(5% + var(--w) * .5); }
+#hero.christmas-eve-hero .ny-hang-so:nth-child(3) { --x: calc(5% + var(--w) * 1.72); }
+#hero.christmas-eve-hero .ny-hang-so:nth-child(4) { --x: calc(5% + var(--w) * 2.94); }
+#hero.christmas-eve-hero .ny-hang-so:nth-child(5) { --x: calc(5% + var(--w) * 4.16); }
+#hero.christmas-eve-hero .ny-hang-kem { --x: 35.5%; --w: clamp(56px, 5.4vw, 92px); --cord: clamp(88px, 10svh, 112px); }
+/* Cords fade out before they reach the menu, so nothing runs through the logo or the links. */
+#hero.christmas-eve-hero .ny-cord { -webkit-mask-image: linear-gradient(transparent 60px, #000 96px); mask-image: linear-gradient(transparent 60px, #000 96px); }
+#features { position: relative; }
+#features .ny-hang-bao { --x: min(93%, calc(50% + 520px)); --w: 84px; --cord: 34px; }
+#footer .ny-hang-do { --x: 95.6%; --w: 78px; --cord: 58px; }
+#footer .ny-hang-kem { --x: 4.4%; --w: 64px; --cord: 96px; }
+#footer .christmas-footer-grid, #footer .christmas-footer-bottom { position: relative; z-index: 2; }
+@media (max-width: 1339px) {
+  #footer .ny-hang-kem { display: none; }
+  #footer .ny-hang-do { --x: calc(100% - 44px); --w: 54px; --cord: 0px; }
+}
+/* Narrower than this, Bee Pu's speech bubble stands where the envelope hangs. */
+@media (max-width: 1199px) {
+  #features .ny-hang-bao { display: none; }
+}
+/* Upright phones and tablets: only the lantern, its cord starting below the buttons. */
+@media (max-width: 899px) and (orientation: portrait) {
+  #hero.christmas-eve-hero .ny-hang-so { display: none; }
+  #hero.christmas-eve-hero .ny-hang-kem { --x: 85%; --w: 50px; --cord: 318px; }
+  #hero.christmas-eve-hero .ny-cord { -webkit-mask-image: linear-gradient(transparent 284px, #000 312px); mask-image: linear-gradient(transparent 284px, #000 312px); }
+}
+/* On short phones the lantern would cover a Bee. */
+@media (max-width: 559px) and (max-height: 719px) { #hero.christmas-eve-hero .ny-hangs { display: none; } }
+/* Phones on their side have no free sky. */
+@media (max-height: 520px) and (orientation: landscape) { #hero.christmas-eve-hero .ny-hangs { display: none; } }
