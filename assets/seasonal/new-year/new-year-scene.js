@@ -5,7 +5,6 @@
   const scene = document.querySelector('#beeWorld.eve-layered-scene');
   const family = scene?.querySelector('.eve-family-image');
   const canvas = scene?.querySelector('.ny-sky');
-  const sign = scene?.querySelector('.ny-sign-layer img');
   const button = document.getElementById('nyFireworkButton');
   const eyebrow = document.getElementById('nyCountdown');
   if (!hero || !scene || !family || !canvas) return;
@@ -33,14 +32,15 @@
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
     if (calm()) drawStill();
   }
-  // Bursts stay in open sky: beside the numbers on desktop, above them on phones.
+  // Bursts open between the top of the hero and the hats; the Bees' layer covers the rest.
   function skyPoint() {
-    if (wide.matches) {
-      return Math.random() < .3
-        ? { x: width * random(.1, .4), y: height * random(.2, .28) }
-        : { x: width * random(.42, .95), y: height * random(.2, .42) };
-    }
-    return { x: width * random(.08, .92), y: height * random(.42, .56) };
+    const portrait = height > width;
+    if (portrait) return { x: width * random(.08, .92), y: height * random(.44, .55) };
+    const top = Math.max(0, hero.getBoundingClientRect().top - canvas.getBoundingClientRect().top) / height;
+    const high = Math.min(.36, Math.max(.2, top + .1));
+    return Math.random() < .25
+      ? { x: width * random(.06, .36), y: height * random(high, high + .06) }
+      : { x: width * random(.4, .96), y: height * random(high, .4) };
   }
   function burst(x, y, size = 1) {
     if (sparks.length > 760) return;
@@ -57,7 +57,7 @@
     sparks.push({ x, y, flash: speed * .55, age: 0, life: .32, color });
   }
   function launch(x, y, size) {
-    rockets.push({ x: x + random(-24, 24), y: height * .74, fromY: height * .74, tx: x, ty: y, age: 0, life: random(.65, .9), size });
+    rockets.push({ x: x + random(-24, 24), y: height * .6, fromY: height * .6, tx: x, ty: y, age: 0, life: random(.65, .9), size });
     run();
   }
   function step(dt) {
@@ -120,7 +120,7 @@
   // Reduced motion / data saver: three finished bursts, no animation.
   function drawStill() {
     rockets = []; sparks = [];
-    const points = wide.matches ? [[.3, .2], [.44, .3], [.88, .24]] : [[.16, .5], [.5, .46], [.84, .51]];
+    const points = height > width ? [[.16, .5], [.5, .46], [.84, .51]] : [[.3, .34], [.52, .33], [.9, .32]];
     points.forEach(([x, y]) => burst(width * x, height * y, .9));
     sparks = sparks.filter(spark => !spark.flash);
     for (let index = 0; index < 22; index++) step(1 / 40);
@@ -155,7 +155,6 @@
     for (let index = 0; index < count; index++) {
       timers.push(setTimeout(() => { const point = skyPoint(); launch(point.x, point.y, random(.9, 1.25)); }, index * 170));
     }
-    sign?.animate?.([{ filter: 'brightness(1)' }, { filter: 'brightness(1.35)', offset: .25 }, { filter: 'brightness(1)' }], { duration: 1300, easing: 'ease-out' });
   }
   button?.addEventListener('click', () => volley());
   hero.addEventListener('click', event => {
@@ -234,7 +233,8 @@
   window.beeWorld = {
     guideAnchor() {
       const box = family.getBoundingClientRect();
-      return { x: box.left + box.width * .255, y: box.top + box.height * .74, size: Math.min(150, Math.max(64, box.height * .28)) };
+      const [x, y] = box.height > box.width ? [.28, .765] : [.522, .69];
+      return { x: box.left + box.width * x, y: box.top + box.height * y, size: Math.min(150, Math.max(64, box.height * .28)) };
     },
     depart() { scene.dataset.guideDeparted = 'true'; },
     return() { scene.dataset.guideDeparted = 'false'; },

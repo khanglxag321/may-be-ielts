@@ -133,22 +133,19 @@
     <section id="hero" class="christmas-eve-hero" aria-label="Đêm giao thừa ở nhà Bee" data-eve-scene="layered">
         <div id="beeWorld" class="eve-scene-visual eve-layered-scene" data-world-mode="new-year-terrace" data-member-count="7">
             <div class="eve-diorama-stage">
-                <div class="eve-room-layer eve-parallax-plane" data-eve-depth="2" aria-hidden="true">
+                <div class="eve-room-layer eve-parallax-plane" data-eve-depth="4" aria-hidden="true">
                     <picture class="eve-scene-picture">
-                        <source media="(max-width: 899px) and (orientation: portrait)" width="1024" height="1536" srcset="assets/seasonal/new-year/hanoi-night-phone-640.webp 640w, assets/seasonal/new-year/hanoi-night-phone-1024.webp 1024w" sizes="100vw">
-                        <img class="eve-scene-image" src="assets/seasonal/new-year/hanoi-night-2048.webp" srcset="assets/seasonal/new-year/hanoi-night-1280.webp 1280w, assets/seasonal/new-year/hanoi-night-2048.webp 2048w" sizes="100vw" width="2048" height="1024" fetchpriority="high" decoding="async" alt="">
+                        <source media="(max-width: 899px) and (orientation: portrait)" width="1200" height="1800" srcset="assets/seasonal/new-year/giao-thua-doc-720.webp 720w, assets/seasonal/new-year/giao-thua-doc-1200.webp 1200w" sizes="100vw">
+                        <img class="eve-scene-image" src="assets/seasonal/new-year/giao-thua-2048.webp" srcset="assets/seasonal/new-year/giao-thua-1280.webp 1280w, assets/seasonal/new-year/giao-thua-2048.webp 2048w, assets/seasonal/new-year/giao-thua-2720.webp 2720w" sizes="100vw" width="2720" height="1530" fetchpriority="high" decoding="sync" alt="">
                     </picture>
                 </div>
                 <canvas class="ny-sky" aria-hidden="true"></canvas>
-                <div class="ny-sign-layer eve-parallax-plane" data-eve-depth="5" aria-hidden="true">
-                    <img src="assets/seasonal/new-year/sign-2027.webp" srcset="assets/seasonal/new-year/sign-2027-620.webp 620w, assets/seasonal/new-year/sign-2027.webp 1240w" sizes="(max-width: 899px) 50vw, 34vw" width="1240" height="440" decoding="async" alt="">
-                </div>
-                <div class="eve-family-layer eve-parallax-plane" data-eve-depth="10">
-                    <span class="eve-family-shadow" aria-hidden="true"></span>
-                    <img class="eve-family-image" src="assets/seasonal/new-year/bee-family-1536.webp" srcset="assets/seasonal/new-year/bee-family-768.webp 768w, assets/seasonal/new-year/bee-family-1536.webp 1536w" sizes="(max-width: 899px) 92vw, 43vw" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Gia đình Bee gồm Gia Khang, Cici, Tuệ Nhi, Bình An, Phương Uyên, Hồ Bách và Kem cùng ngắm pháo hoa đón năm 2027 bên hồ.">
-                </div>
-                <div class="ny-branch-layer eve-parallax-plane" data-eve-depth="14" aria-hidden="true">
-                    <img src="assets/seasonal/new-year/peach-branch.webp" srcset="assets/seasonal/new-year/peach-branch-450.webp 450w, assets/seasonal/new-year/peach-branch.webp 900w" sizes="(max-width: 899px) 30vw, 19vw" width="900" height="760" decoding="async" alt="">
+                <!-- Same photograph, Bees only: fireworks pass behind them. Depth must match the layer above. -->
+                <div class="eve-family-layer eve-parallax-plane" data-eve-depth="4">
+                    <picture>
+                        <source media="(max-width: 899px) and (orientation: portrait)" width="1200" height="1800" srcset="assets/seasonal/new-year/giao-thua-doc-bee-720.webp 720w, assets/seasonal/new-year/giao-thua-doc-bee-1200.webp 1200w" sizes="100vw">
+                        <img class="eve-family-image" src="assets/seasonal/new-year/giao-thua-bee-2048.webp" srcset="assets/seasonal/new-year/giao-thua-bee-1280.webp 1280w, assets/seasonal/new-year/giao-thua-bee-2048.webp 2048w, assets/seasonal/new-year/giao-thua-bee-2720.webp 2720w" sizes="100vw" width="2720" height="1530" decoding="sync" alt="Gia đình Bee thú bông gồm Gia Khang, Cici, Tuệ Nhi, Bình An, Phương Uyên, Hồ Bách và Kem mặc áo dài, cầm pháo sáng đón năm 2027 bên Hồ Gươm.">
+                    </picture>
                 </div>
             </div>
         </div>
