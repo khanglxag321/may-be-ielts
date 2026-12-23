@@ -88,7 +88,7 @@
     if(!Number.isFinite(start.getTime())||start.toISOString().slice(0,10)!==startIso)return null;
     const day=start.getUTCDate(),info=parse(classCode);
     if (info?.program === 'write' && info.month === january2027)
-      return {policy:'january-2027',middleStartIso:null,fullStartIso:'2027-01-15'};
+      return {policy:'january-2027',middleStartIso:null,fullStartIso:'2027-01-16'};
     const isDecemberWriting = info ? info.program === 'write' && info.month === december2026
       : /^MBWrite/i.test(classCode) && startIso.startsWith(december2026);
     if (isDecemberWriting) return {policy:'december-2026',middleStartIso:null,fullStartIso:'2026-12-24'};
