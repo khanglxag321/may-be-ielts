@@ -1,0 +1,61 @@
+/* New Year's Eve on the terrace. Layout still comes from christmas-eve-hero.css
+   and christmas-eve-layers.css; this file only dresses the scene. */
+body[data-season="new-year"] #hero.christmas-eve-hero .eve-layered-scene {
+  --eve-family-left: 45%;
+  --eve-family-width: 43%;
+  --eve-family-bottom: 3%;
+}
+#hero .ny-sky {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 130%;
+  z-index: 1;
+  pointer-events: none;
+}
+#hero .ny-sign-layer {
+  position: absolute;
+  left: 49.5%;
+  bottom: 60%;
+  width: 34%;
+  z-index: 2;
+}
+#hero .ny-sign-layer img,
+#hero .ny-branch-layer img { display: block; width: 100%; height: auto; max-width: none; }
+#hero .ny-branch-layer {
+  position: absolute;
+  right: 0;
+  bottom: 56%;
+  width: 19%;
+  z-index: 2;
+}
+#hero.christmas-eve-hero .eve-tour-controls .ny-firework-button { color: #ffe3a3; }
+
+/* City lights sit behind the copy, so the left side is dimmed more than indoors. */
+@media (min-width: 900px), (orientation: landscape) {
+  body[data-season="new-year"] #hero.christmas-eve-hero .eve-scene-visual::after {
+    background: linear-gradient(90deg, #0f1b4c var(--eve-side-gap), #0f1b4c00 calc(var(--eve-side-gap) + var(--eve-edge-blend)), #0f1b4c00 calc(100% - var(--eve-side-gap) - var(--eve-edge-blend)), #0f1b4c calc(100% - var(--eve-side-gap))), linear-gradient(90deg, #0f1b4cd6 0%, #0f1b4cc2 28%, #0f1b4c00 50%);
+  }
+}
+
+/* Six trial cards and the guide use the same uncostumed Bee art. */
+body[data-season="new-year"] .christmas-footer-greeting > .ny-greeting-lead { color: #fff; }
+body[data-season="new-year"] .christmas-footer-greeting > .ny-greeting-main { color: #ffd84d; }
+.ny-footer-icon { display: block; width: 20px; height: 20px; }
+
+@media (max-width: 899px) and (orientation: portrait) {
+  body[data-season="new-year"] #hero.christmas-eve-hero .eve-layered-scene {
+    --eve-family-left: 4%;
+    --eve-family-width: 92%;
+    --eve-family-bottom: 3%;
+  }
+  #hero .ny-sign-layer { left: 25%; width: 50%; bottom: 43%; }
+  #hero .ny-branch-layer { width: 30%; bottom: 44%; opacity: .95; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #hero .ny-branch-layer { display: none; }
+}
+@media (max-height: 500px) and (max-width: 600px) and (orientation: portrait) {
+  #hero .ny-sign-layer, #hero .ny-branch-layer { display: none; }
+}

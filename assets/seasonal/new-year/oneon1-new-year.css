@@ -1,0 +1,14 @@
+/* New Year dressing for may(be)1on1. Layout stays in oneon1-christmas.css. */
+body[data-season="new-year"] .mentor-portrait::after { content: none; }
+body[data-season="new-year"] .tab-btn.active::after { content: none; }
+body[data-season="new-year"] .feature-icon::after { background: #ffd84d; }
+body[data-season="new-year"] .oneon1-holiday-lights i:nth-child(3n) { background: #ffb3cf; box-shadow: 0 3px 11px 3px #ffb3cf30; }
+body[data-season="new-year"] .oneon1-holiday-lights i:nth-child(3n+1) { background: #a9c4ff; box-shadow: 0 3px 11px 3px #8fb4ff30; }
+body[data-season="new-year"] .oneon1-seasonal-note p span { color: #ffd84d; }
+.oneon1-ny-sign, .oneon1-ny-branch { position: absolute; z-index: 1; pointer-events: none; user-select: none; }
+.oneon1-ny-sign img, .oneon1-ny-branch img { display: block; width: 100%; height: auto; }
+.oneon1-ny-sign { width: clamp(170px, 19vw, 270px); left: max(18px, calc(50% - 670px)); bottom: 34px; }
+.oneon1-ny-branch { width: clamp(150px, 21vw, 300px); right: 0; top: 96px; }
+@media (max-width: 768px) {
+  .oneon1-ny-sign { width: 150px; left: calc(50% - 75px); bottom: 22px; }
+}

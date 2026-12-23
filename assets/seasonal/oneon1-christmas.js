@@ -105,6 +105,6 @@
  document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu();});
  const compact=matchMedia('(max-width:768px)');function placeMusic(){if(music)(compact.matches?menu:footerHost).append(music);if(!compact.matches)closeMenu();}compact.addEventListener('change',placeMusic);placeMusic();
  const lights=document.querySelector('.oneon1-holiday-lights');for(let i=0;i<18;i++){const bulb=document.createElement('i');bulb.style.setProperty('--bulb-x',`${(i+.5)/18*100}%`);bulb.style.setProperty('--bulb-angle',`${i%2?8:-8}deg`);lights.append(bulb);}
- const greeting=document.querySelector('.oneon1-seasonal-note p');greeting.innerHTML='Chúc em một mùa <span>Giáng sinh</span> ấm áp.';
+ const greeting=document.querySelector('.oneon1-seasonal-note p');greeting.innerHTML='Chúc em năm 2027 <span>nhiều điều có thể.</span>';
  window.renderMentors();
 })();
