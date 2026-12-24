@@ -15,8 +15,8 @@
 
 /* Main page */
 /* Placed against the photograph: the year hangs over the Bees, the lantern beside the name. */
-#hero.christmas-eve-hero .ny-hangs { --stage: min(100vw, 177.78svh); }
-#hero.christmas-eve-hero .ny-hang-so { --w: clamp(36px, calc(11svh - 32px), min(4.4vw, 84px)); --cord: clamp(82px, 12svh, 124px); --mid: calc(50% + var(--stage) * .209); }
+#hero.christmas-eve-hero .ny-hangs { --stage: 100vw; }
+#hero.christmas-eve-hero .ny-hang-so { --w: clamp(36px, calc(var(--ny-hats, 28.5svh) * .386 - 32px), min(4.4vw, 84px)); --cord: clamp(82px, calc(var(--ny-hats, 28.5svh) * .42), 124px); --mid: calc(50% + var(--stage) * .209); }
 #hero.christmas-eve-hero .ny-hang-so:nth-child(2) { --x: calc(var(--mid) - var(--w) * 1.83); }
 #hero.christmas-eve-hero .ny-hang-so:nth-child(3) { --x: calc(var(--mid) - var(--w) * .61); }
 #hero.christmas-eve-hero .ny-hang-so:nth-child(4) { --x: calc(var(--mid) + var(--w) * .61); }

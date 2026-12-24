@@ -7,6 +7,15 @@
   const paper = document.getElementById('cvPaper');
   const notes = document.getElementById('cvNotes');
   const status = document.getElementById('cvStatus');
+  const subtitle = document.getElementById('cvSubtitle');
+  const legend = document.getElementById('cvLegend');
+  const modes = [...document.querySelectorAll('#cvModes button')];
+  const HOME = [heading.textContent, subtitle.textContent];
+  const LEGENDS = {
+    before: 'Bài gốc của học viên, chưa sửa.',
+    marked: '<span class="cv-add">Giáo viên thêm</span><span class="cv-delete">Giáo viên bỏ</span><span class="cv-anchor">Có nhận xét<sup class="cv-pin">1</sup></span>',
+    after: 'Bài viết sau khi nhận hết phần sửa trong câu.'
+  };
   let samples, current, lastChoice;
   new ResizeObserver(entries=>{
     dialog.style.setProperty('--cv-header-height',entries[0].target.getBoundingClientRect().height+'px');
@@ -25,7 +34,41 @@
     samples = await response.json();
     return samples;
   }
+  // Words struck out and the words that replace them are one correction.
+  const edits = s => s.paragraphs.reduce((sum, p) => {
+    let inside = false;
+    for (const r of p.runs) {
+      const edited = Boolean(r.insert?.length || r.delete?.length);
+      if (edited && !inside && r.text.trim()) { sum++; inside = true; } else if (!edited) inside = false;
+    }
+    return sum;
+  }, 0);
+  const tally = s => `${edits(s)} chỗ sửa · ${s.comments.length} nhận xét`;
+  // A few real corrected lines from the essay, as the cover of its card.
+  function preview(s) {
+    const box = el('span', undefined, 'cv-peek');
+    box.setAttribute('aria-hidden', 'true');
+    const p = s.paragraphs.filter(p => p.runs.every(r => !r.image))
+      .sort((a, b) => score(b) - score(a))[0];
+    function score(p) { return p.runs.some(r => r.insert?.length) && p.runs.some(r => r.delete?.length) ? p.runs.filter(r => r.insert?.length || r.delete?.length).length : -1; }
+    let i = Math.max(0, p.runs.findIndex(r => r.insert?.length || r.delete?.length) - 1), room = 230;
+    for (; i < p.runs.length && room > 0; i++) {
+      const r = p.runs[i];
+      let text = box.childNodes.length ? r.text : r.text.replace(/^[\s,.;:]+/, '');
+      if (!text) continue;
+      if (!box.childNodes.length && text.length > 60) text = '… ' + text.slice(-55).replace(/^\S*\s/, '');
+      box.append(el('span', text, r.insert?.length ? 'cv-add' : r.delete?.length ? 'cv-delete' : ''));
+      room -= text.length;
+    }
+    return box;
+  }
+  function setMode(mode) {
+    reader.dataset.mode = mode;
+    legend.innerHTML = LEGENDS[mode];
+    modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+  }
   function selectNote(id, fromText = true) {
+    if (reader.dataset.mode !== 'marked') setMode('marked');
     const note = document.getElementById(`cv-note-${id}`);
     if (!note) return;
     dialog.querySelectorAll('.cv-active').forEach(n => n.classList.remove('cv-active'));
@@ -48,11 +91,13 @@
   }
   function render(s) {
     current = s;
-    dialog.classList.add('cv-document-mode');
+    dialog.classList.add('cv-reading');
+    dialog.dataset.teacher = s.theme;
+    setMode('marked');
     reader.className = `cv-theme-${s.theme}`;
     heading.textContent = `${teacher(s)} · Writing Task ${s.task}`;
-    document.getElementById('cvFontLabel').textContent = (s.paragraphs.flatMap(p=>p.runs).find(r=>r.style?.fontFamily)?.style.fontFamily || 'Arial') + ' ▾';
-    document.getElementById('cvReaderTitle').textContent = `${s.comments.length} nhận xét · bản chấm chữa gốc`;
+    subtitle.textContent = tally(s);
+    const pinned = new Set();
     paper.replaceChildren(); notes.replaceChildren();
     for (const p of s.paragraphs) {
       const paragraph = el('p',undefined,p.heading && p.heading !== 'NORMAL_TEXT' ? 'cv-heading' : '');
@@ -72,8 +117,6 @@
           const n = el('span',r.text.slice(start-r.start,stop-r.start));
           if(r.style?.bold) n.style.fontWeight = '700';
           if(r.style?.italic) n.style.fontStyle = 'italic';
-          if(r.style?.fontFamily) n.style.fontFamily = '"' + r.style.fontFamily.replace(/["\\]/g,'') + '", Arial, sans-serif';
-          if(r.style?.fontSize) n.style.fontSize = r.style.fontSize + 'pt';
           if(r.style?.background && !cs.length) {const bg=r.style.background;n.style.backgroundColor=`rgb(${[bg.red||0,bg.green||0,bg.blue||0].map(v=>Math.round(v*255)).join(',')})`;}
           const decorations = [];
           if(r.style?.underline) decorations.push('underline');
@@ -92,19 +135,21 @@
             n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNote(cs[0].id);}});
           }
           paragraph.append(n);
+          for(const c of cs) if(!pinned.has(c.id)) { pinned.add(c.id); const pin=el('sup',String(s.comments.indexOf(c)+1),'cv-pin'); pin.setAttribute('aria-hidden','true'); n.prepend(pin); }
         }
       }
       paper.append(paragraph);
     }
     s.comments.forEach((c,i)=>{
       const box=el('details',undefined,'cv-note'); box.id=`cv-note-${c.id}`; box.open=true;
-      const summary=el('summary',`${String(i+1).padStart(2,'0')} · ${teacher(s)}${c.resolved?' · Đã giải quyết':''}`);
-      summary.dataset.initial=s.teacher.charAt(0);
+      const summary=el('summary');
+      const face=el('span',undefined,'cv-bee'); face.setAttribute('aria-hidden','true');
+      summary.append(face,el('span',teacher(s)),el('b',`Nhận xét ${i+1}/${s.comments.length}`));
       const quote=el('details',undefined,'cv-quote');
       quote.append(el('summary','Đoạn được nhận xét'),el('blockquote',c.quote));
       box.append(summary,quote,el('div',c.content,'cv-note-body'));
       for(const r of c.replies||[]) box.append(el('div',r.content,'cv-note-body cv-note-reply'));
-      const jump=el('button','↖ Xem đoạn được nhận xét');jump.type='button';jump.addEventListener('click',()=>selectNote(c.id,false));box.append(jump);
+      const jump=el('button','Xem trong bài');jump.type='button';jump.addEventListener('click',()=>selectNote(c.id,false));box.append(jump);
       notes.append(box);
     });
     home.hidden=true;reader.hidden=false;dialog.scrollTop=0;
@@ -114,22 +159,24 @@
     try {
       const data = await load();
       const grid = document.getElementById('cvTeachers');grid.replaceChildren();
-      ['bach','nhi','khang'].forEach((theme,i)=>{
+      ['bach','nhi','khang'].forEach(theme=>{
         const pair=data.filter(s=>s.theme===theme), card=el('article',undefined,`cv-teacher cv-theme-${theme}`);
-        card.append(el('span',`0${i+1} / GIÁO VIÊN`,'cv-kicker'),el('h3',teacher(pair[0])));
+        const face=el('span',undefined,'cv-bee');face.setAttribute('aria-hidden','true');card.append(face,el('h3',teacher(pair[0])));
         pair.forEach(s=>{
           const button=el('button',undefined,'cv-choice');button.type='button';
-          button.append(el('strong',`Writing Task ${s.task} ↗`),el('small',`${s.comments.length} nhận xét · bấm để đọc bài`));
+          button.append(preview(s),el('strong',`Writing Task ${s.task}`),el('small',tally(s)));
           button.addEventListener('click',()=>{lastChoice=button;render(s);});card.append(button);
         });grid.append(card);
       }); status.textContent='';
     } catch(e) { status.textContent='Chưa tải được bài mẫu. Em vui lòng thử lại.';const retry=el('button','Thử lại');retry.type='button';retry.addEventListener('click',init);status.append(retry); }
   }
   function showChooser() {
-    dialog.classList.remove('cv-document-mode');
-    reader.hidden=true;home.hidden=false;heading.textContent='Xem cách giáo viên chấm chữa bài';dialog.scrollTop=0;lastChoice?.focus();
+    dialog.classList.remove('cv-reading');
+    delete dialog.dataset.teacher;
+    reader.hidden=true;home.hidden=false;[heading.textContent,subtitle.textContent]=HOME;dialog.scrollTop=0;lastChoice?.focus();
   }
   document.getElementById('cvBack').addEventListener('click',showChooser);
+  modes.forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));
   dialog.addEventListener('cancel',event=>{
     if(!reader.hidden){event.preventDefault();showChooser();}
   });

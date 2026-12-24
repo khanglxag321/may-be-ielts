@@ -61,8 +61,8 @@
 <script defer src="assets/seasonal/new-year/ny-hang.js?v=20261224-ny3"></script>
 <script defer src="assets/seasonal/new-year/new-year-scene.js?v=20261224-ny3"></script>
 <link rel="stylesheet" href="assets/seasonal/christmas-eve-refinements.css?v=20261205-eve6">
-<link rel="stylesheet" href="assets/seasonal/new-year/new-year.css?v=20261224-ny5">
-<link rel="stylesheet" href="assets/seasonal/new-year/ny-hang.css?v=20261224-ny5">
+<link rel="stylesheet" href="assets/seasonal/new-year/new-year.css?v=20261224-ny6">
+<link rel="stylesheet" href="assets/seasonal/new-year/ny-hang.css?v=20261224-ny6">
 <link rel="stylesheet" href="assets/experience/class-flow.css?v=20261206-live1">
 <link rel="stylesheet" href="assets/experience/schedule-filters.css?v=20261206-live1">
 <link rel="stylesheet" href="assets/experience/hof-gallery.css?v=20261206-live1">
@@ -257,37 +257,46 @@
         </div>
     </section>
 
+    <link rel="stylesheet" href="assets/experience/roadmap-map.css?v=20261224-3">
     <dialog class="privilege-dialog" id="curriculumDialog" aria-labelledby="curriculumTitle">
-        <div class="privilege-dialog-head"><div><p class="privilege-eyebrow">ĐẶC QUYỀN 01 · MAY(BE)WRITE.</p><h2 id="curriculumTitle">15 buổi. Một lộ trình rõ ràng.</h2></div><button type="button" class="privilege-close" aria-label="Đóng lộ trình" data-privilege-close="">×</button></div>
-        <p>5 chặng học, mỗi chặng gồm Task 1 → Task 2 → Practice. Xem nội dung từng buổi trong tài liệu bên dưới.</p>
-        <a class="privilege-action" href="assets/docs/maybe-ielts-lo-trinh-15-buoi.pdf?v=20261225" target="_blank" rel="noopener">Mở PDF trong tab mới ↗</a>
-        <div class="curriculum-pages">
-            <img loading="lazy" decoding="async" data-src="assets/docs/curriculum-hd-1.webp?v=20261225" width="990" height="1400" alt="Lộ trình 15 buổi IELTS Writing: 5 cặp dạng bài, 20 task được chấm chữa.">
-            <img data-src="assets/docs/curriculum-hd-2.webp?v=20261102" width="990" height="1400" loading="lazy" alt="Tổng quan 5 chặng: Dynamic Chart, Static Chart, Mixed Chart, Map và Process, kết hợp Task 2 và Practice.">
-            <img data-src="assets/docs/curriculum-hd-3.webp?v=20261102" width="990" height="1400" loading="lazy" alt="Buổi 1–3: Dynamic Chart, Agree or Disagree và Practice.">
-            <img data-src="assets/docs/curriculum-hd-4.webp?v=20261102" width="990" height="1400" loading="lazy" alt="Buổi 4–6: Static Chart, Discuss Both Views và Practice.">
-            <img data-src="assets/docs/curriculum-hd-5.webp?v=20261102" width="990" height="1400" loading="lazy" alt="Buổi 7–9: Mixed Chart, Advantages and Disadvantages và Practice.">
-            <img data-src="assets/docs/curriculum-hd-6.webp?v=20261102" width="990" height="1400" loading="lazy" alt="Buổi 10–12: Map, Positive or Negative Development và Practice.">
-            <img data-src="assets/docs/curriculum-hd-7.webp?v=20261102" width="990" height="1400" loading="lazy" alt="Buổi 13–15: Process, Two-part Question và Practice.">
+        <div class="privilege-dialog-head">
+            <div><h2 id="curriculumTitle">Bản đồ 15 buổi Writing</h2><p>Bấm vào từng buổi để xem em sẽ học gì.</p></div>
+            <div class="rm-head-actions">
+                <span class="rm-progress">Đã xem <b id="rmCount">0/15</b></span>
+                <a class="rm-pdf" href="assets/docs/maybe-ielts-lo-trinh-15-buoi.pdf?v=20261225" target="_blank" rel="noopener">Bản PDF ↗</a>
+                <button type="button" class="privilege-close" aria-label="Đóng lộ trình" data-privilege-close="">×</button>
+            </div>
         </div>
+        <div class="rm-view">
+            <div class="rm-world" id="rmWorld" role="group" aria-label="Bản đồ 5 chặng học"></div>
+            <div class="rm-legend" aria-hidden="true"><span><i class="rm-key"></i>Task 1, Task 2</span><span><i class="rm-key rm-key-practice"></i>Practice</span></div>
+        </div>
+        <section class="rm-panel" id="rmPanel" tabindex="-1" aria-label="Nội dung buổi học" aria-live="polite"><button type="button" class="rm-sheet-close" aria-label="Về bản đồ">×</button><div class="rm-card"></div></section>
     </dialog>
-    <link rel="stylesheet" href="assets/modern/correction-viewer.css">
+    <script src="assets/experience/roadmap-map.js?v=20261224-2" defer></script>
+    <link rel="stylesheet" href="assets/modern/correction-viewer.css?v=20261224-2">
     <dialog class="privilege-dialog" id="feedbackDialog" aria-labelledby="feedbackTitle">
-        <div class="privilege-dialog-head"><div><p class="privilege-eyebrow">BÀI CHẤM CHỮA MẪU · MAYBE IELTS</p><h2 id="feedbackTitle">Xem cách giáo viên chấm chữa bài</h2><div class="cv-doc-menu" aria-hidden="true">File &nbsp; Edit &nbsp; View &nbsp; Insert &nbsp; Format &nbsp; Tools &nbsp; Help</div></div><button type="button" class="privilege-close" aria-label="Đóng bài chấm chữa" data-privilege-close="">×</button></div>
+        <div class="privilege-dialog-head">
+            <span class="cv-bee cv-head-bee" aria-hidden="true"></span>
+            <div><h2 id="feedbackTitle">Bài của em được chấm thế nào?</h2><p id="cvSubtitle">6 bài thật, sửa từng câu và giải thích ngay bên cạnh.</p></div>
+            <button type="button" class="privilege-close" aria-label="Đóng bài chấm chữa" data-privilege-close="">×</button>
+        </div>
         <div class="cv-home" id="cvHome">
-            <p class="cv-intro">Em làm homework trên Google Docs và được giáo viên sửa trực tiếp, giải thích lỗi ngay trong bài. <strong>Homework luôn được chấm chữa trước buổi học tiếp theo</strong> để em có thời gian đọc feedback và hỏi lại giáo viên những chỗ chưa rõ trong buổi học. Chọn một bài mẫu bên dưới để xem cách chấm chữa — không cần đăng nhập.</p>
+            <ol class="cv-steps"><li><b>Em nộp homework</b><span>Viết trên Google Docs sau mỗi buổi.</span></li><li><b>Giáo viên sửa trực tiếp</b><span>Sửa câu, giải thích lỗi ngay trong bài.</span></li><li><b>Có bài trước buổi sau</b><span>Em kịp đọc và hỏi lại chỗ chưa rõ trên lớp.</span></li></ol>
             <p id="cvStatus" role="status">Đang tải bài mẫu…</p>
             <div class="cv-teachers" id="cvTeachers"></div>
-            <p class="privilege-note">Bản trích từ tài liệu lớp học, giữ nguyên cách viết và lời chấm chữa của giáo viên. Đây là trình xem riêng của Maybe, không phải giao diện Google Docs; nội dung chỉ để đọc, không thể chỉnh sửa hay thêm bình luận.</p>
+            <p class="cv-small">Bản trích từ tài liệu lớp học, giữ nguyên cách viết và lời chấm chữa của giáo viên. Chỉ để đọc, không cần đăng nhập.</p>
         </div>
         <div id="cvReader" hidden="">
-            <div class="cv-doc-tools" aria-label="Thanh công cụ mô phỏng Google Docs, chỉ xem">
-                <div class="cv-tools-preview" aria-hidden="true"><span>↶</span><span>↷</span><span>▣</span><span class="cv-tool-divider"></span><span>100% ▾</span><span class="cv-tool-divider"></span><span>Normal text ▾</span><span class="cv-tool-divider"></span><span id="cvFontLabel">Arial ▾</span><span class="cv-tool-size">12</span><b>B</b><i>I</i><u>U</u><span>≡</span><span>☷</span></div>
-                <span class="cv-view-badge">◉ Chỉ xem · mô phỏng Google Docs</span>
+            <div class="cv-toolbar">
+                <button type="button" id="cvBack">← Bài khác</button>
+                <div class="cv-modes" id="cvModes" role="group" aria-label="Cách xem bài"><button type="button" data-mode="before" aria-pressed="false">Em viết</button><button type="button" data-mode="marked" aria-pressed="true">Bản chấm</button><button type="button" data-mode="after" aria-pressed="false">Sau khi sửa</button></div>
+                <button type="button" id="cvAllNotes">Đọc nhận xét</button>
             </div>
-            <div class="cv-toolbar"><button type="button" id="cvBack">← Chọn bài khác</button><h3 id="cvReaderTitle"></h3><button type="button" id="cvAllNotes">Đọc nhận xét ↓</button></div>
-            <p class="cv-legend"><span class="cv-add">Gạch dưới: đề xuất thêm</span> · <span class="cv-delete">Gạch ngang: đề xuất xóa</span> · <span class="cv-anchor">Nền vàng: bấm để đọc comment</span>. Bản mô phỏng chỉ xem, không chỉnh sửa.</p>
-            <div class="cv-layout"><article class="cv-paper" id="cvPaper" aria-label="Bài viết và phần sửa"></article><aside class="cv-notes" id="cvNotes" aria-label="Nhận xét của giáo viên"></aside></div>
+            <div class="cv-layout">
+                <div class="cv-sheet"><p class="cv-legend" id="cvLegend"></p><article class="cv-paper" id="cvPaper" aria-label="Bài viết và phần sửa"></article></div>
+                <aside class="cv-notes" id="cvNotes" aria-label="Nhận xét của giáo viên"></aside>
+            </div>
         </div>
     </dialog>
     <dialog class="privilege-dialog" id="studyDialog" aria-labelledby="studyTitle">
@@ -358,7 +367,7 @@
         });
     })();
     </script>
-    <script src="assets/correction-viewer.js?v=20261031"></script>
+    <script src="assets/correction-viewer.js?v=20261224-2"></script>
 
      <!-- Recording Section -->
 
@@ -574,10 +583,6 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
                             <a href="https://www.facebook.com/binhansongbinhan" target="_blank" rel="noopener noreferrer" aria-label="Facebook của cô Bình An"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
                             <a href="https://zalo.me/0825696699" class="contact-phone" target="_blank" rel="noopener noreferrer" aria-label="Zalo của cô Bình An"><i class="fa-solid fa-comment" aria-hidden="true"></i> Zalo</a>
                         </div>
-                        <div class="lecturer-conversion">
-                            <span class="lecturer-slot-note" data-slot-teacher="binh-an" data-slot-empty="Lịch lớp Writing đang được cập nhật" aria-live="polite">Lịch lớp Writing đang được cập nhật</span>
-                            <a href="#schedule" class="lecturer-conversion-link" onclick="showTeacherSchedule('binh-an', 'writing')">Xem lịch còn slot của Bình An <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                        </div>
                     </div>
                     <div class="lecturer-video lecturer-video-empty" aria-hidden="true"></div>
                 </article>
@@ -744,7 +749,6 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
                         <button class="schedule-filter-button active" type="button" data-teacher-filter="bach" aria-pressed="true">Hồ Bách</button>
                         <button class="schedule-filter-button" type="button" data-teacher-filter="nhi" data-writing-filter aria-pressed="false">Tuệ Nhi</button>
                         <button class="schedule-filter-button" type="button" data-teacher-filter="khang" data-writing-filter aria-pressed="false">Gia Khang</button>
-                        <button class="schedule-filter-button" type="button" data-teacher-filter="binh-an" data-writing-filter aria-pressed="false">Bình An</button>
                         <button class="schedule-filter-button" type="button" data-teacher-filter="cici" data-speaking-filter aria-pressed="false" hidden>Lan Trinh</button>
                         <button class="schedule-filter-button" type="button" data-teacher-filter="kem" data-speaking-filter aria-pressed="false" hidden>Quỳnh Kem</button>
                     </div></div>
@@ -1695,12 +1699,11 @@ function toggleContact(){
             .sort(comparePublicClasses);
 
         const heading = document.querySelector('[data-schedule-category="foundation"] .category-header');
-        const januaryLevel = {khang: "5.0 → 6.5–7.0+", nhi: "6.0 → 7.0–7.5+"}[teacherKey];
-        const januaryCount = filtered.filter(row => MaybeSchedule.parse(row.MaLop)?.month === "2027-01").length;
-        if (heading) heading.textContent = activeScheduleSkill === "writing" && januaryLevel && januaryCount
-            ? (januaryCount === filtered.length ? "Writing " + januaryLevel : "Writing · " + teacherFilterLabel(teacherKey))
-            : "Writing 5.0-5.5 → 7.0+";
-        renderPublicTables(filtered, januaryCount > 0 && januaryCount < filtered.length);
+        if (heading) heading.textContent = ({
+            nhi: "Writing 6.0 → 7.0–7.5+ (Tuệ Nhi)",
+            khang: "Writing 5.0 → 6.5–7.0+ (Gia Khang)"
+        })[teacherKey] || "Writing 5.0-5.5 → 7.0+";
+        renderPublicTables(filtered);
 
         const notice = fullScheduleNotice(teacherKey);
         const noticeContainer = document.getElementById("scheduleFullNotices");
@@ -1719,7 +1722,7 @@ function toggleContact(){
     }
 
     function teachersForScheduleSkill(skill) {
-        return skill === "speaking" ? MaybeSchedule.speakingTeachers : Object.keys(MaybeSchedule.numbers);
+        return skill === "speaking" ? MaybeSchedule.speakingTeachers : Object.keys(MaybeSchedule.numbers).filter(key => key !== "binh-an");
     }
 
     function setScheduleSkill(skill, teacherKey) {
@@ -2012,7 +2015,7 @@ function toggleContact(){
     registrationTeacher.addEventListener("change", updateRegistrationCourseOptions);
     registrationTeacher.form.addEventListener("reset", () => queueMicrotask(updateRegistrationCourseOptions));
 
-    function renderPublicTables(data, mixedCohorts = false) {
+    function renderPublicTables(data) {
         const tbFoundation = document.getElementById('tbody-foundation');
         const tbMasterWrite = document.getElementById('tbody-master-write');
         const tbSpeaking = document.getElementById('tbody-speaking');
@@ -2035,8 +2038,6 @@ function toggleContact(){
             const classInfo = MaybeSchedule.parse(row.MaLop);
             const teacherKey = teacherFilterKey(row.GiangVien);
             const openingMonth = classInfo?.month || getTodayUtc().toISOString().slice(0, 7);
-            const level = mixedCohorts && classInfo?.program === "write" && openingMonth === "2027-01"
-                ? {khang: "5.0 → 6.5–7.0+", nhi: "6.0 → 7.0–7.5+"}[teacherKey] : "";
             const endingMonth = MaybeSchedule.date(row.KhaiGiang, openingMonth).slice(0, 7) || openingMonth;
 
             // Format lại cột Lịch học: "Thứ 2 + 5 (8:00 PM - 10:00 PM)" thành 2 dòng cho đẹp
@@ -2049,7 +2050,7 @@ function toggleContact(){
 
             const trHTML = `
                 <tr data-experience-class="${encodeURIComponent([row.MaLop, row.GiangVien, row.KhaiGiang].join("|"))}">
-                    <td data-label="Giáo viên"><strong>${row.GiangVien}</strong>${level ? `<br><small>${level}</small>` : ""}</td>
+                    <td data-label="Giáo viên"><strong>${row.GiangVien}</strong></td>
                     <td data-label="Mã lớp">${MaybeSchedule.codeMarkup(row.MaLop)}</td>
                     <td data-label="Lịch học"><span class="schedule-meeting">${lichHocFormat}</span></td>
                     <td class="schedule-dates-cell">

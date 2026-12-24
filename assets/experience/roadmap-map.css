@@ -1,0 +1,129 @@
+/* The 15-session roadmap drawn as a game map (roadmap-map.js). --u is one map unit. */
+#curriculumDialog { width: min(1380px, calc(100% - 32px)); height: min(860px, calc(100dvh - 32px)); max-height: none; padding: 0; overflow: hidden; background: #14307f; color: #fff; }
+#curriculumDialog[open] { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 400px; }
+#curriculumDialog .privilege-dialog-head { grid-column: 1 / -1; align-items: center; margin: 0; padding: 16px 22px; background: #0f1b4c; }
+#curriculumDialog .privilege-dialog-head h2 { margin: 0; font-size: 26px; color: #fff; }
+#curriculumDialog .privilege-dialog-head p { margin: 5px 0 0; font-size: 14px; line-height: 1.5; color: #b9c8f2; }
+.rm-head-actions { display: flex; align-items: center; gap: 14px; }
+.rm-progress { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #b9c8f2; white-space: nowrap; }
+.rm-progress::after { content: ""; width: 96px; height: 8px; border-radius: 8px; background: linear-gradient(90deg, #ffd84d calc(var(--done, 0) * 100%), #ffffff26 0); }
+.rm-progress b { color: #fff; font-variant-numeric: tabular-nums; }
+.rm-pdf { padding: 9px 14px; border: 1px solid #ffffff3d; border-radius: 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.rm-pdf:hover { background: #ffffff17; }
+#curriculumDialog .privilege-close { width: 44px; height: 44px; background: #ffffff1c; color: #fff; }
+#curriculumDialog :focus-visible { outline: 3px solid #ffd84d; outline-offset: 3px; }
+
+.rm-view { position: relative; container-type: size; display: grid; place-items: center; overflow: hidden; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='110' fill='none' stroke='%23fff' stroke-opacity='.17' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M18 26q9-9 18 0t18 0M112 74q9-9 18 0t18 0'/%3E%3C/svg%3E"), radial-gradient(90% 80% at 48% 42%, #3d7bff, #245ce0 48%, #14307f); }
+.rm-world { --u: min(100cqw / var(--mw), 100cqh / var(--mh)); position: relative; width: calc(var(--u) * var(--mw)); height: calc(var(--u) * var(--mh)); }
+.rm-world > * { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); translate: -50% -50%; }
+.rm-island { width: calc(250 * var(--u)); aspect-ratio: 250 / 190; animation: rm-rise .6s calc(var(--i) * 70ms) cubic-bezier(.2, .9, .3, 1.2) backwards; }
+.rm-island > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.rm-bee { display: block; background: url("../seasonal/new-year/bee-atlas-1254.webp") calc(var(--c) * 50%) calc(var(--r) * 50%) / 300% 300%; aspect-ratio: 1; }
+.rm-island .rm-bee { position: absolute; left: 13%; top: -13%; width: 46%; transform-origin: 50% 96%; filter: drop-shadow(0 5px 4px #0a1a4a55); animation: rm-breathe 3.6s calc(var(--i) * -.7s) ease-in-out infinite; }
+.rm-world > .rm-road { left: 0; top: 0; width: 100%; height: 100%; translate: none; pointer-events: none; overflow: visible; }
+.rm-road path { fill: none; stroke-linecap: round; }
+.rm-road-edge { stroke: #0b1f5f; stroke-opacity: .22; stroke-width: 13; }
+.rm-road-dots { stroke: #fff; stroke-width: 6; stroke-dasharray: .1 13; }
+
+.rm-node { z-index: 2; display: grid; place-items: center; width: max(38px, calc(44 * var(--u))); aspect-ratio: 1; padding: 0; border: 0; background: none; color: var(--deep); font: 700 max(15px, calc(18 * var(--u))) / 1 "Space Grotesk", sans-serif; }
+.rm-node::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff; box-shadow: 0 5px 0 var(--deep), 0 9px 12px #0a1a4a66, inset 0 0 0 4px color-mix(in srgb, var(--stage) 40%, #fff); }
+.rm-node span { position: relative; }
+.rm-node-practice::before { border-radius: 30%; rotate: 45deg; scale: .84; box-shadow: 4px 4px 0 var(--deep), 7px 7px 12px #0a1a4a66, inset 0 0 0 4px color-mix(in srgb, var(--stage) 40%, #fff); }
+.rm-node:hover::before, .rm-node.is-seen::before { background: #ffd84d; }
+.rm-node.is-seen, .rm-node:hover { color: #0f1b4c; }
+.rm-node.is-current::after { content: ""; position: absolute; inset: -8px; border: 3px solid #fff; border-radius: 50%; animation: rm-ring 1.6s ease-out infinite; }
+.rm-node:active { top: calc(var(--y) * var(--u) + 3px); }
+
+.rm-label { z-index: 1; display: grid; justify-items: center; padding: 6px 14px 7px; border: 0; border-radius: 13px; background: #fff; color: #0f1b4c; box-shadow: 0 4px 0 #0b1f5f55; font: 600 max(12.5px, calc(13 * var(--u))) / 1.35 "Plus Jakarta Sans", sans-serif; white-space: nowrap; }
+.rm-label b { color: var(--deep, #0f1b4c); font-weight: 700; }
+.rm-label:hover { background: #fff6d9; }
+.rm-label-goal { background: #ffd84d; }
+.rm-pu { z-index: 3; width: calc(66 * var(--u)); aspect-ratio: 1; pointer-events: none; margin-top: calc(-46 * var(--u)); }
+.rm-pu span { display: block; width: 100%; height: 100%; background: url("../seasonal/new-year/bee-pu-256.webp") center / contain no-repeat; filter: drop-shadow(0 4px 3px #0a1a4a77); transform-origin: 50% 95%; animation: rm-hop 1.8s ease-in-out infinite; }
+.rm-pu.is-walking span { animation: rm-step .3s ease-in-out infinite; }
+
+.rm-legend { position: absolute; right: 18px; top: 16px; display: flex; gap: 16px; padding: 8px 14px; border-radius: 10px; background: #0f1b4cb8; font-size: 13px; }
+.rm-legend span { display: flex; align-items: center; gap: 8px; }
+.rm-key { width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px #7fa7ff; flex: none; }
+.rm-key-practice { border-radius: 30%; rotate: 45deg; scale: .9; box-shadow: inset 0 0 0 3px #ffd84d; }
+
+.rm-panel { position: relative; background: #fff; color: #0f1b4c; outline: 0; }
+.rm-card { --stage: #2c6bff; --deep: #1746c4; --soft: #e8efff; display: flex; flex-direction: column; height: 100%; }
+.rm-card-head { position: relative; padding: 24px 130px 20px 24px; background: var(--soft); min-height: 122px; }
+.rm-card-head p { font-size: 14px; font-weight: 700; color: var(--deep); }
+.rm-card-head h3 { margin-top: 7px; font-size: 23px; line-height: 1.2; }
+.rm-card-head h3 span { display: block; }
+.rm-card-head .rm-bee { position: absolute; right: 6px; bottom: -10px; width: 128px; }
+.rm-head-start { padding-right: 24px; background: #fff3c4; min-height: 0; --deep: #7a5600; }
+.rm-card-body { position: relative; flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; font-size: 15px; line-height: 1.65; overscroll-behavior: contain; }
+.rm-card-body > p + p, .rm-facts + p { margin-top: 14px; }
+.rm-session { padding: 14px 16px; border-radius: 14px; border: 2px solid #e4e9f5; }
+.rm-session + .rm-session { margin-top: 12px; }
+.rm-session.is-current { border-color: var(--stage); background: color-mix(in srgb, var(--soft) 45%, #fff); }
+.rm-session h4 { display: flex; align-items: center; gap: 12px; font-size: 17px; }
+.rm-session h4 b { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--deep); color: #fff; font-size: 16px; letter-spacing: 0; }
+.rm-session-practice h4 b { border-radius: 11px; }
+.rm-session h4 small { display: block; margin-bottom: 3px; font: 600 13px/1.3 "Plus Jakarta Sans", sans-serif; letter-spacing: 0; color: var(--deep); }
+.rm-session ul { margin: 11px 0 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.6; }
+.rm-session li { position: relative; padding-left: 17px; }
+.rm-session li + li { margin-top: 6px; }
+.rm-session li::before { content: ""; position: absolute; left: 1px; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--stage); }
+.rm-card-foot { display: flex; gap: 10px; padding: 14px 24px 18px; border-top: 1px solid #e4e9f5; }
+.rm-card-foot > * { flex: 1; min-height: 46px; padding: 10px 12px; border: 0; border-radius: 12px; font: 700 15px/1.5 "Plus Jakarta Sans", sans-serif; text-align: center; }
+.rm-next { background: #0f1b4c; color: #fff; }
+.rm-next:hover { background: #2457d8; }
+.rm-prev { background: #eef1f8; color: #0f1b4c; }
+.rm-prev:hover { background: #dce6ff; }
+.rm-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.rm-facts div { padding: 13px 15px; border-radius: 13px; background: #f2f5fd; }
+.rm-facts dt { font: 700 27px/1.1 "Space Grotesk", sans-serif; color: #2457d8; }
+.rm-facts dd { margin: 5px 0 0; font-size: 14px; line-height: 1.4; }
+.rm-rhythm { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-weight: 600; }
+.rm-rhythm li { display: flex; align-items: center; gap: 11px; }
+.rm-card-body .rm-small { font-size: 13.5px; color: #58617e; }
+.rm-sheet-close { display: none; }
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  #curriculumDialog[open] { grid-template-columns: minmax(0, 1fr) 340px; }
+  .rm-progress::after { width: 50px; }
+}
+/* Small map: the numbers already say the stage, so its label keeps only the two topics. */
+@media (min-width: 901px) {
+  @container (max-width: 760px) or (max-height: 560px) {
+    .rm-label:not(.rm-label-goal) { margin-top: 5px; font-size: 12px; }
+    .rm-label:not(.rm-label-goal) b { display: none; }
+    .rm-label[data-stage="2"], .rm-label[data-stage="3"] { margin-left: -14px; }
+  }
+}
+/* Tall map; the card slides up over it. */
+@media (max-width: 900px) {
+  #curriculumDialog { width: 100%; max-width: none; height: 100dvh; margin: 0; border-radius: 0; }
+  #curriculumDialog[open] { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+  #curriculumDialog .privilege-dialog-head { padding: 12px 14px 12px 16px; gap: 10px; }
+  #curriculumDialog .privilege-dialog-head h2 { font-size: 20px; }
+  #curriculumDialog .privilege-dialog-head p { font-size: 13px; }
+  .rm-progress { display: none; }
+  .rm-head-actions { gap: 8px; }
+  .rm-pdf { padding: 11px 12px; }
+  .rm-view { container-type: inline-size; background-color: #245ce0; display: block; overflow: auto; overscroll-behavior: contain; }
+  .rm-world { --u: min(100cqw / var(--mw), 1.450px); margin: 0 auto; padding: 0; }
+  .rm-legend { display: none; }
+  .rm-view:has(~ .rm-panel.is-open) .rm-world { margin-bottom: 62dvh; }
+  .rm-panel { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; height: 64%; max-width: 640px; margin: 0 auto; border-radius: 22px 22px 0 0; overflow: hidden; box-shadow: 0 -14px 50px #04102f80; visibility: hidden; translate: 0 105%; transition: translate .32s cubic-bezier(.2, .8, .2, 1), visibility 0s .32s; }
+  .rm-panel.is-open { visibility: visible; translate: 0 0; transition-delay: 0s; }
+  .rm-sheet-close { position: absolute; z-index: 2; right: 10px; top: 10px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ffffffd9; color: #0f1b4c; font-size: 20px; }
+  .rm-card-head { min-height: 0; padding: 18px 146px 16px 18px; }
+  .rm-card-head h3 { font-size: 19px; }
+  .rm-card-head .rm-bee { width: 92px; right: 52px; bottom: -6px; }
+  .rm-head-start { padding-right: 62px; }
+  .rm-card-body { padding: 16px 18px; }
+  .rm-card-foot { padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); }
+}
+@keyframes rm-rise { from { opacity: 0; transform: translateY(40px) scale(.9); } }
+@keyframes rm-breathe { 50% { transform: scale(1.015, .975); } }
+@keyframes rm-hop { 0%, 60%, 100% { transform: none; } 78% { transform: translateY(-13%); } }
+@keyframes rm-step { 50% { transform: translateY(-15%) rotate(5deg); } }
+@keyframes rm-ring { from { opacity: 1; } to { opacity: 0; transform: scale(1.35); } }
+@keyframes rm-turn { to { transform: rotate(360deg); } }
+.rm-cog { animation: rm-turn 14s linear infinite; }
+@media (prefers-reduced-motion: reduce) { #curriculumDialog *, #curriculumDialog *::before, #curriculumDialog *::after { animation: none !important; transition: none !important; } }
