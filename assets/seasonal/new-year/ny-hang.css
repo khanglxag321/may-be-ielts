@@ -14,12 +14,14 @@
 .ny-hang-bao .ny-tassel { width: 26.3%; }
 
 /* Main page */
-#hero.christmas-eve-hero .ny-hang-so { --w: clamp(46px, 4.5vw, 76px); --cord: clamp(98px, 13svh, 128px); }
-#hero.christmas-eve-hero .ny-hang-so:nth-child(2) { --x: calc(5% + var(--w) * .5); }
-#hero.christmas-eve-hero .ny-hang-so:nth-child(3) { --x: calc(5% + var(--w) * 1.72); }
-#hero.christmas-eve-hero .ny-hang-so:nth-child(4) { --x: calc(5% + var(--w) * 2.94); }
-#hero.christmas-eve-hero .ny-hang-so:nth-child(5) { --x: calc(5% + var(--w) * 4.16); }
-#hero.christmas-eve-hero .ny-hang-kem { --x: 35.5%; --w: clamp(56px, 5.4vw, 92px); --cord: clamp(88px, 10svh, 112px); }
+/* Placed against the photograph: the year hangs over the Bees, the lantern beside the name. */
+#hero.christmas-eve-hero .ny-hangs { --stage: min(100vw, 177.78svh); }
+#hero.christmas-eve-hero .ny-hang-so { --w: clamp(42px, min(4.4vw, 7.6svh), 84px); --cord: clamp(92px, 12svh, 124px); --mid: calc(50% + var(--stage) * .19); }
+#hero.christmas-eve-hero .ny-hang-so:nth-child(2) { --x: calc(var(--mid) - var(--w) * 1.83); }
+#hero.christmas-eve-hero .ny-hang-so:nth-child(3) { --x: calc(var(--mid) - var(--w) * .61); }
+#hero.christmas-eve-hero .ny-hang-so:nth-child(4) { --x: calc(var(--mid) + var(--w) * .61); }
+#hero.christmas-eve-hero .ny-hang-so:nth-child(5) { --x: calc(var(--mid) + var(--w) * 1.83); }
+#hero.christmas-eve-hero .ny-hang-kem { --x: calc(50% - var(--stage) * .085); --w: clamp(48px, min(4.8vw, 8.2svh), 92px); --cord: clamp(76px, 9.5svh, 104px); }
 /* Cords fade out before they reach the menu, so nothing runs through the logo or the links. */
 #hero.christmas-eve-hero .ny-cord { -webkit-mask-image: linear-gradient(transparent 60px, #000 96px); mask-image: linear-gradient(transparent 60px, #000 96px); }
 #features { position: relative; }

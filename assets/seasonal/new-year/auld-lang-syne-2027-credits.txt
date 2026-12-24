@@ -1,6 +1,0 @@
-Auld Lang Syne: MAYBE New Year background music, prepared December 2026.
-Melody: traditional Scottish, public domain.
-Arrangement and sound: written and synthesized in code for this site (music box,
-soft pad, room reverb). 84 BPM, F major, 32 bars, about 91 seconds, seamless loop.
-No recording, sample library or soundfont is used.
-The -soft file is the same music at 0.07 volume, for browsers without Web Audio.

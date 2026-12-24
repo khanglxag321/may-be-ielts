@@ -61,6 +61,7 @@
     else if (kind === 'ring') { shell(Math.round(64 * many), .93, 1, 1.6, main); shell(Math.round(26 * many), .1, .35, 1.3, accent); }
     else if (kind === 'double') { shell(Math.round(80 * many), .75, 1, 1.9, main); shell(Math.round(50 * many), .2, .5, 1.5, accent); }
     else { shell(Math.round(120 * many), .35, 1, 1.8, main); shell(Math.round(24 * many), .1, 1, 2, accent); }
+    if (!calm()) window.nySound?.play('phao', { strength: size * random(.6, 1), pan: x / width * 1.2 - .6, delay: .12, pitch: random(.92, 1.1) });
     flashes.push({ x, y, radius: reach * .75, age: 0, life: .28, color: main });
   }
   function launch(x, y, size, kind) {

@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   if (window.maybeChristmasMusic) return;
-  const normalSource = 'assets/seasonal/new-year/auld-lang-syne-2027.mp3';
-  const quietSource = 'assets/seasonal/new-year/auld-lang-syne-2027-soft.mp3';
+  const normalSource = 'assets/seasonal/new-year/nhac-tet-2027.mp3';
+  const quietSource = 'assets/seasonal/new-year/nhac-tet-2027-soft.mp3';
   const storageKey = 'maybe-christmas-music';
   const normalGain = .07;
   const duckGain = .007;
@@ -33,7 +33,7 @@
   button.id = 'christmasMusicToggle';
   button.className = 'season-music-toggle';
   button.setAttribute('aria-pressed', 'false');
-  button.innerHTML = '<svg class="season-music-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.5" fill="currentColor"/></svg><span>Nhạc năm mới</span><span class="season-music-state" aria-hidden="true">Tắt</span>';
+  button.innerHTML = '<svg class="season-music-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.5" fill="currentColor"/></svg><span>Âm thanh</span><span class="season-music-state" aria-hidden="true">Tắt</span>';
   const stateLabel = button.querySelector('.season-music-state');
   const announcement = document.createElement('span');
   announcement.className = 'season-music-announcement';
@@ -91,11 +91,11 @@
     button.setAttribute('aria-pressed', String(playing));
     button.dataset.musicState = playing ? (activeVoice() ? 'ducked' : 'playing') : lastReason || 'paused';
     stateLabel.textContent = playing ? 'Bật' : requested && unlocked && !blocked ? 'Tạm dừng' : 'Tắt';
-    if (!unlocked) button.title = 'Phát nhạc năm mới nhẹ sau khi em chạm vào trang.';
-    else if (lastReason === 'video') button.title = 'Nhạc tạm dừng khi xem video. Bấm để tắt nhạc năm mới.';
-    else if (blocked) button.title = 'Bấm để phát lại nhạc năm mới.';
-    else button.title = requested ? 'Tắt nhạc năm mới' : 'Bật nhạc năm mới';
-    button.setAttribute('aria-label', !unlocked || blocked || !requested ? 'Bật nhạc năm mới' : 'Tắt nhạc năm mới');
+    if (!unlocked) button.title = 'Phát nhạc nhẹ sau khi em chạm vào trang.';
+    else if (lastReason === 'video') button.title = 'Nhạc tạm dừng khi xem video. Bấm để tắt âm thanh.';
+    else if (blocked) button.title = 'Bấm để phát lại âm thanh.';
+    else button.title = requested ? 'Tắt âm thanh' : 'Bật âm thanh';
+    button.setAttribute('aria-label', !unlocked || blocked || !requested ? 'Bật âm thanh' : 'Tắt âm thanh');
   }
 
   function setGain(value, duration = .5) {
@@ -225,7 +225,7 @@
     blocked = false;
     try { localStorage.setItem(storageKey, requested ? 'on' : 'off'); } catch { /* Still works for this visit. */ }
     sync();
-    announce(requested ? 'Đã bật nhạc năm mới ở mức nền nhỏ.' : 'Đã tắt nhạc năm mới.');
+    announce(requested ? 'Đã bật âm thanh ở mức nhỏ.' : 'Đã tắt âm thanh.');
   });
   document.addEventListener('click', event => {
     if (!event.isTrusted || button.contains(event.target) || unlocked) return;

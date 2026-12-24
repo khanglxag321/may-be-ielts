@@ -97,14 +97,13 @@
  window.closeScheduleModal=()=>{if(schedule.open)schedule.close();};
 
  document.querySelectorAll('.faq-item').forEach((item,i)=>{const button=item.querySelector('.faq-question'),answer=item.querySelector('.faq-answer');answer.id='oneon1-faq-answer-'+i;button.setAttribute('aria-controls',answer.id);button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));answer.hidden=!open;item.classList.toggle('active',open);});});
- const menuButton=document.querySelector('.oneon1-menu-toggle'),menu=document.getElementById('oneon1Navigation'),music=document.querySelector('.season-music-controls'),footerHost=document.querySelector('.oneon1-seasonal-note');
+ const menuButton=document.querySelector('.oneon1-menu-toggle'),menu=document.getElementById('oneon1Navigation'),music=document.querySelector('.season-music-controls'),footerHost=document.querySelector('.season-music-footer');
  function closeMenu(focus=false){menu.classList.remove('is-open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Mở menu');if(focus)menuButton.focus();}
  menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menu.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Đóng menu':'Mở menu');if(open)menu.querySelector('a').focus({preventScroll:true});});
  menu.addEventListener('click',e=>{const link=e.target.closest('a');if(!link)return;closeMenu();const target=document.querySelector(link.hash);if(target){target.tabIndex=-1;target.focus({preventScroll:true});}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){e.preventDefault();closeMenu(true);}});
  document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu();});
- const compact=matchMedia('(max-width:768px)');function placeMusic(){if(music)(compact.matches?menu:footerHost).append(music);if(!compact.matches)closeMenu();}compact.addEventListener('change',placeMusic);placeMusic();
+ const compact=matchMedia('(max-width:768px)');function placeMusic(){if(music){(compact.matches?menu:footerHost).append(music);footerHost.hidden=compact.matches;}if(!compact.matches)closeMenu();}compact.addEventListener('change',placeMusic);placeMusic();
  const lights=document.querySelector('.oneon1-holiday-lights');for(let i=0;i<18;i++){const bulb=document.createElement('i');bulb.style.setProperty('--bulb-x',`${(i+.5)/18*100}%`);bulb.style.setProperty('--bulb-angle',`${i%2?8:-8}deg`);lights.append(bulb);}
- const greeting=document.querySelector('.oneon1-seasonal-note p');greeting.innerHTML='Chúc em năm 2027 <span>nhiều điều có thể.</span>';
  window.renderMentors();
 })();

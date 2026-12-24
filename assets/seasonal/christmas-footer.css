@@ -98,7 +98,8 @@
   list-style: none;
 }
 
-.christmas-footer-links a {
+.christmas-footer-links a,
+.christmas-footer-place {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -127,20 +128,25 @@
   height: 100%;
 }
 
-.christmas-footer-contact .christmas-footer-links {
-  gap: 7px;
-}
-
 .christmas-footer-contact a {
   overflow-wrap: anywhere;
 }
 
-.christmas-footer-location {
-  margin: 13px 0 0 30px;
-  color: #b9ccf7;
-  font-size: 16px;
-  line-height: 1.7;
+.christmas-footer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
 }
+
+.christmas-footer-tools > button {
+  min-height: 44px;
+  padding: 0 !important;
+  color: #b9ccf7 !important;
+  text-decoration: none !important;
+}
+
+.christmas-footer-tools > button:hover { color: #fff !important; text-decoration: underline !important; text-underline-offset: 5px; }
 
 .christmas-footer-bottom {
   display: flex;
@@ -168,6 +174,7 @@
 }
 
 .christmas-footer-top-link {
+  gap: 6px;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -176,13 +183,6 @@
   white-space: nowrap;
   text-decoration: none;
   text-underline-offset: 5px;
-}
-
-/* Reserve the guide's 64px dock so it cannot cover the return link. */
-@media (min-width: 641px) and (max-width: 1050px) {
-  .christmas-footer-top-link {
-    margin-right: 80px;
-  }
 }
 
 .christmas-footer a:focus-visible {

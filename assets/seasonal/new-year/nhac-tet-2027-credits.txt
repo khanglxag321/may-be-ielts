@@ -1,0 +1,7 @@
+Nhac Tet 2027: MAYBE New Year background music and object sounds, prepared December 2026.
+Music: original melody in the Vietnamese pentatonic scale, written and synthesized in code for
+this site (dan tranh, sao, guitar, bass, wood block). 94 BPM, 32 bars, about 82 seconds, loops.
+It is not a cover of an existing song. No recording, sample library or soundfont is used.
+am-thanh/so-1..4 use the same dan tranh; den and bong are synthesized bells.
+am-thanh/phao-* and bao are built from the earshot catalogue (free to use, no credit needed).
+The -soft file is the same music at 0.09 volume, for browsers without Web Audio.

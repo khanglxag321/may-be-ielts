@@ -13,13 +13,13 @@
   footerHost.id = 'seasonMusicFooter';
   footerHost.className = 'season-music-footer';
   footerHost.setAttribute('role', 'group');
-  footerHost.setAttribute('aria-label', 'Nhạc nền');
+  footerHost.setAttribute('aria-label', 'Âm thanh');
   const returnLink = footer.querySelector('.christmas-footer-top-link');
   if (returnLink) returnLink.before(footerHost);
   else footer.append(footerHost);
   const textLabel = music.querySelector('button > span:not(.season-music-state)');
   const originalLabel = textLabel?.textContent;
-  if (textLabel) textLabel.textContent = 'Nhạc nền';
+  if (textLabel) textLabel.textContent = 'Âm thanh';
   function placeControls() {
     const host = menuLayout.matches ? menu : footerHost;
     if (music.parentNode !== host) host.append(music);

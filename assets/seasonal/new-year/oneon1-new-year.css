@@ -2,7 +2,6 @@
 body[data-season="new-year"] .mentor-portrait::after { content: none; }
 body[data-season="new-year"] .tab-btn.active::after { content: none; }
 body[data-season="new-year"] .feature-icon::after { background: #ffd84d; }
-body[data-season="new-year"] .oneon1-seasonal-note p span { color: #ffd84d; }
 body[data-season="new-year"] .oneon1-holiday-lights { display: none; }
 #hero .ny-hangs { top: 70px; }
 #hero .ny-hang-so { --w: clamp(38px, 3.8vw, 60px); --cord: 44px; --x: calc(3% + var(--w) * (.5 + 1.22 * var(--n))); }
@@ -22,3 +21,11 @@ body[data-season="new-year"] .oneon1-holiday-lights { display: none; }
   #hero .ny-hang-bong { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .oneon1-ny-branch { animation: none; } }
+/* Footer: same mould as the main site (christmas-footer.css). */
+body[data-season="new-year"] .christmas-footer-greeting > .ny-greeting-lead { color: #fff; }
+body[data-season="new-year"] .christmas-footer-greeting > .ny-greeting-main { color: #ffd84d; }
+.ny-footer-icon { display: block; width: 20px; height: 20px; }
+#footer.christmas-footer { text-align: left; border-top: 0; }
+/* Four mentors stand in one full row, or two by two, instead of three and one. */
+@media (min-width: 769px) { .mentor-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .mentor-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }

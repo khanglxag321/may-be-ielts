@@ -11,7 +11,7 @@
   const reach = length => Math.min(1, (200 / length) ** 2);
   const items = nodes.map((node, index) => ({
     node, tassel: node.querySelector('.ny-tassel'), light: node.hasAttribute('data-ny-light'),
-    angle: 0, speed: 0, tail: 0, tailSpeed: 0, length: 120, box: null, visible: false, phase: node.dataset.nyHang ? Number(node.dataset.nyHang) : 4 + index * 1.7
+    angle: 0, speed: 0, tail: 0, tailSpeed: 0, length: 120, box: null, visible: false, touched: false, phase: node.dataset.nyHang ? Number(node.dataset.nyHang) : 4 + index * 1.7
   }));
   const byNode = new Map(items.map(item => [item.node, item]));
   let frame = 0, last = 0, scrollY = window.scrollY, pointer = null;
@@ -28,6 +28,14 @@
   // Neighbours with close phases (the 2027 digits) are pushed the same way, so they do not collide.
   const side = item => Math.floor(item.phase) % 2 ? 1 : -1;
   const push = (item, amount) => { item.speed = clamp(item.speed + amount * reach(item.length), 3.2 * reach(item.length)); };
+
+  // A touched prop rings: digits are zither strings, lanterns and bulbs small bells, the envelope paper and coins.
+  const kindOf = node => ['so', 'den', 'bao', 'bong'].find(kind => node.classList.contains(`ny-hang-${kind}`));
+  const digits = nodes.filter(node => kindOf(node) === 'so');
+  function ring(item, strength) {
+    const kind = kindOf(item.node);
+    window.nySound?.play(kind, { index: kind === 'so' ? digits.indexOf(item.node) : 0, strength, pan: item.box.x / innerWidth * 1.4 - .7, pitch: kind === 'bong' ? 1 + (items.indexOf(item) % 4) * .12 : 1 });
+  }
 
   function tick(now) {
     frame = 0;
@@ -73,14 +81,17 @@
     const dx = pointer.x - before.x;
     for (const item of items) {
       if (!item.visible || !item.box) continue;
-      if (Math.abs(pointer.x - item.box.x) < item.box.reach && Math.abs(pointer.y - item.box.y) < item.box.tall) push(item, clamp(-dx * .035, .5));
+      const over = Math.abs(pointer.x - item.box.x) < item.box.reach && Math.abs(pointer.y - item.box.y) < item.box.tall;
+      if (over) push(item, clamp(-dx * .035, .5));
+      if (over && !item.touched) ring(item, .45 + Math.min(.55, Math.abs(dx) / 40));
+      item.touched = over;
     }
   }, { passive: true });
   window.addEventListener('pointerdown', event => {
     for (const item of items) {
       if (!item.visible || !item.box) continue;
       const dx = event.clientX - item.box.x;
-      if (Math.abs(dx) < item.box.reach && Math.abs(event.clientY - item.box.y) < item.box.tall) push(item, dx > 0 ? 2.4 : -2.4);
+      if (Math.abs(dx) < item.box.reach && Math.abs(event.clientY - item.box.y) < item.box.tall) { push(item, dx > 0 ? 2.4 : -2.4); ring(item, 1); }
     }
   }, { passive: true });
   window.addEventListener('scroll', () => {
