@@ -22,12 +22,14 @@ body[data-season="new-year"] #hero.christmas-eve-hero .eve-family-image { object
   z-index: 1;
   pointer-events: none;
 }
-#hero.christmas-eve-hero .eve-tour-controls .ny-firework-button { color: #ffe3a3; }
 
 /* City lights sit behind the copy, so the lower left is dimmed; wide screens fade at both edges. */
 body[data-season="new-year"] #hero.christmas-eve-hero .eve-scene-visual::after {
   background: linear-gradient(90deg, var(--ny-night) var(--eve-side-gap), #06121f00 calc(var(--eve-side-gap) + var(--eve-edge-blend)), #06121f00 calc(100% - var(--eve-side-gap) - var(--eve-edge-blend)), var(--ny-night) calc(100% - var(--eve-side-gap))), linear-gradient(to top right, #06121ff2 0%, #06121fcc 20%, #06121f00 41%);
 }
+
+/* Fireworks may open behind the menu; this keeps its words readable. */
+body[data-season="new-year"].eve-header-over-scene header { background: linear-gradient(#06121ff2 30%, #06121f00) !important; }
 
 body[data-season="new-year"] .christmas-footer-greeting > .ny-greeting-lead { color: #fff; }
 body[data-season="new-year"] .christmas-footer-greeting > .ny-greeting-main { color: #ffd84d; }
