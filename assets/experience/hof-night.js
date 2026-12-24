@@ -1,8 +1,46 @@
 /* Far lanterns rise over Hồ Gươm and light up the water. In the Hall of Fame there are 150, one for each 6.5 to 7.5. */
-const nightSky = (hof, { count = 150, keep = '.section-heading', wide = .72 } = {}) => {
+/* The lake moves: the picture is drawn again below the waterline, bent by small waves. Shore and tower stay still. */
+const lakeWater = shore => {
+  const TOP = .38, cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+  if (!gl) return null; // the still picture stays
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }, pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main() { v = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float; varying vec2 v; uniform sampler2D pic; uniform float t, isle;
+    float h(vec2 p) { p = fract(p * vec2(.1031, .1130)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13 + p.y); }
+    float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+    float wave(vec2 q) { return n(q + vec2(t * .22, -t * .6)) * .5 + n(q * vec2(1.9, 2.1) + vec2(-t * .35, -t * 1.1)) * .3 + n(q * vec2(4.1, 4.3) + vec2(t * .5, -t * 1.7)) * .2 - .5; }
+    float edge(float x) { return mix(.405, .5, smoothstep(isle, isle + .02, x) * (1. - smoothstep(.455, .475, x))); }
+    void main() {
+      vec2 u = vec2(v.x, mix(${TOP}, 1., v.y)); float e = edge(u.x), d = (u.y - .405) / .595;
+      vec3 c = texture2D(pic, u).rgb;
+      if (u.y > e) {
+        float far = d + .16, in_ = smoothstep(0., .045, u.y - e); vec2 q = vec2((u.x - .5) * 13. / far, 30. * log(far));
+        float a = wave(q), b = wave(q * vec2(.7, .8) + 19.7);
+        vec2 s = u + in_ * vec2(a * (.010 + .016 * d), b * (.016 + .026 * d)); s.y = max(s.y, edge(s.x) + .004);
+        c = texture2D(pic, clamp(s, .001, .999)).rgb;
+        float crest = smoothstep(.08, .32, a + b * .3) * in_;
+        c *= 1. + in_ * a * .8; c += crest * (vec3(.03, .055, .13) * (.5 + .5 * d) + c * .35);
+      }
+      gl_FragColor = vec4(c, 1.);
+    }`));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+  gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); gl.linkProgram(pr); gl.useProgram(pr); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const T = gl.getUniformLocation(pr, 't'), I = gl.getUniformLocation(pr, 'isle'), small = matchMedia('(max-width: 700px)'), pic = new Image(); let ready = false;
+  pic.onload = () => { gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pic); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, x]) => gl.texParameteri(gl.TEXTURE_2D, k, x)); gl.uniform1f(I, small.matches ? -1 : .2); ready = true; };
+  const load = () => { ready = false; pic.src = `assets/page27/ho-guom-dem${small.matches ? '-m' : ''}.webp`; };
+  small.addEventListener('change', load); cv.addEventListener('webglcontextlost', () => cv.remove());
+  cv.style.cssText = `top: ${TOP * 100}%; height: ${100 - TOP * 100}%; opacity: 0`; shore.append(cv);
+  return now => {
+    if (!pic.src) load(); if (!ready || gl.isContextLost()) return;
+    const w = Math.min(1900, Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 1.5))), h = Math.round(w * cv.clientHeight / cv.clientWidth);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform1f(T, now / 1000 % 3600); gl.drawArrays(gl.TRIANGLES, 0, 3); cv.style.opacity = 1;
+  };
+};
+const nightSky = (hof, { count = 150, keep = '.section-heading', wide = .72, water = false } = {}) => {
   const lake = document.createElement('div'); lake.className = 'hn-lake'; lake.setAttribute('aria-hidden', 'true'); lake.innerHTML = '<i></i><canvas></canvas>'; hof.prepend(lake);
   const shore = lake.firstElementChild, cv = lake.lastElementChild, g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const flow = water && !still && lakeWater(shore); let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const all = Array.from({ length: count }, () => { const z = rnd() ** 2.6; return { x: rnd() * 1.1 - .05, y: rnd(), z, k: rnd() * 6.28, d: (rnd() - .5) * .006, p: Math.floor(rnd() * 3) }; }).sort((a, b) => a.z - b.z);
   /* sprites: a lantern with its glow, and the streak it leaves on the water */
   const lamp = document.createElement('canvas'), dot = document.createElement('canvas'), streak = document.createElement('canvas');
@@ -23,9 +61,9 @@ const nightSky = (hof, { count = 150, keep = '.section-heading', wide = .72 } = 
     }
     g.globalAlpha = 1;
   };
-  const tick = now => { if (!on) return; if (now - last > 30) { last = now; draw(now); } requestAnimationFrame(tick); };
+  const tick = now => { if (!on) return; if (now - last > 30) { last = now; draw(now); if (flow) flow(now); } requestAnimationFrame(tick); };
   new IntersectionObserver(e => { const was = on; on = e[0].isIntersecting && !document.hidden && !still; if (e[0].isIntersecting && !pic.src) { pic.src = 'assets/page27/den-troi-1.webp'; lake.classList.add('go'); } if (on && !was) requestAnimationFrame(tick); }, { rootMargin: '200px' }).observe(lake);
   document.addEventListener('visibilitychange', () => { const r = lake.getBoundingClientRect(), was = on; on = !document.hidden && !still && r.bottom > 0 && r.top < innerHeight; if (on && !was) requestAnimationFrame(tick); });
   new ResizeObserver(size).observe(lake); size();
 };
-document.querySelectorAll('#halloffame.p27-on').forEach(e => nightSky(e));
+document.querySelectorAll('#halloffame.p27-on').forEach(e => nightSky(e, { water: true }));

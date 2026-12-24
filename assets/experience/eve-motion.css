@@ -2,8 +2,8 @@
 .eve-alive .eve-clip { opacity: 1; }
 /* The moving Bees replace the still cut-out; a mask keeps the fireworks behind them. */
 #hero.eve-alive .eve-family-image { opacity: 0; transition: opacity .9s; }
-#hero.eve-alive .ny-sky { --m: url("../page27/eve-mask-wide.webp"); -webkit-mask: var(--m) 0 100% / 100% 76.93% no-repeat, linear-gradient(#000 0 0) 0 0 / 100% 23.1% no-repeat; mask: var(--m) 0 100% / 100% 76.93% no-repeat, linear-gradient(#000 0 0) 0 0 / 100% 23.1% no-repeat; }
-#hero.eve-alive[data-clip="tall"] .ny-sky { --m: url("../page27/eve-mask-tall.webp"); }
+#hero.eve-alive .ny-sky { --m: url("../page27/eve-mask-wide-2.webp"); -webkit-mask: var(--m) 0 100% / 100% 76.93% no-repeat, linear-gradient(#000 0 0) 0 0 / 100% 23.1% no-repeat; mask: var(--m) 0 100% / 100% 76.93% no-repeat, linear-gradient(#000 0 0) 0 0 / 100% 23.1% no-repeat; }
+#hero.eve-alive[data-clip="tall"] .ny-sky { --m: url("../page27/eve-mask-tall-2.webp"); }
 
 /* After Tet: the family portrait in daylight, dark words on a pale ground. */
 body.tet-over #hero.christmas-eve-hero { --ny-night: #fbe7de; background: linear-gradient(180deg, #fff 0, #fdf1ea 40%, #fbe3d8); }

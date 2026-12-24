@@ -81,11 +81,12 @@
 <link rel="stylesheet" href="assets/experience/recording-experience.css?v=20261206-live1">
 <link rel="stylesheet" href="assets/experience/benefits-experience.css?v=20261206-live1">
 <link rel="stylesheet" href="assets/experience/home-polish.css?v=20261206-live1">
-<link rel="stylesheet" href="assets/experience/eve-motion.css?v=20261224-1">
+<link rel="stylesheet" href="assets/experience/eve-motion.css?v=20261224-3">
 <link rel="stylesheet" href="assets/experience/study-rooms.css?v=20261224-1">
 <link rel="stylesheet" href="assets/experience/teacher-play.css?v=20261224-1">
 <link rel="stylesheet" href="assets/experience/class-cinema.css?v=20261224-1">
-<link rel="stylesheet" href="assets/experience/page-2027.css?v=20261224-1">
+<link rel="stylesheet" href="assets/experience/page-2027.css?v=20261224-3">
+<link rel="stylesheet" href="assets/experience/enroll.css?v=20261224-3">
 <link rel="stylesheet" href="assets/experience/hof-night.css?v=20261224-1"></head>
 <body class="modern-site" data-season="new-year">
 
@@ -749,11 +750,9 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
 
     <!-- Schedule Section -->
     <section id="schedule" class="section-padding" data-schedule-teacher="bach">
-        <div class="container"><div class="section-heading"><p class="eyebrow">04 / Bắt đầu đúng thời điểm</p><h2 class="section-title">Lịch khai giảng &amp; Lớp đang mở</h2><p class="section-subtitle">Lịch khai giảng, học phí và tình trạng chỗ của từng lớp.</p></div>
+        <div class="container"><div class="section-heading"><p class="eyebrow">04 / Bắt đầu đúng thời điểm</p><h2 class="section-title">Lịch khai giảng</h2></div>
 
 
-
-            <p class="enrollment-shortcut">Đăng ký bằng cách nhắn trực tiếp cho giáo viên và đặt cọc <strong>10% học phí</strong>. <a href="#enrollment-guide">Xem các bước đăng ký <span aria-hidden="true">→</span></a></p>
 
             <div class="schedule-skill-tabs" role="tablist" aria-label="Kỹ năng của lớp">
                 <button type="button" role="tab" id="schedule-tab-writing" aria-controls="schedule-writing" aria-selected="true" data-schedule-skill="writing">Writing</button>
@@ -771,7 +770,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
                     </div></div>
                     <div class="schedule-filter-selects">
                         <div class="schedule-select-field" data-writing-filter><label for="scheduleDayFilter">Lọc theo lịch học</label><select class="schedule-filter-select" id="scheduleDayFilter"><option value="all">Tất cả các thứ</option><option value="2+5">Thứ 2 + 5</option><option value="3+6">Thứ 3 + 6</option><option value="4+7">Thứ 4 + 7</option></select></div>
-                        <div class="schedule-select-field"><label for="scheduleSort">Sắp xếp</label><select class="schedule-filter-select" id="scheduleSort"><option value="class">Mã lớp tăng dần</option><option value="date">Khai giảng gần nhất</option></select></div>
+                        <div class="schedule-select-field"><label for="scheduleSort">Sắp xếp</label><select class="schedule-filter-select" id="scheduleSort"><option value="date">Khai giảng gần nhất</option><option value="class">Mã lớp tăng dần</option></select></div>
                     </div>
                 </div>
                 <div class="schedule-full-notices" id="scheduleFullNotices" aria-live="polite"></div>
@@ -801,7 +800,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
             </div>
 
             <div class="schedule-category" data-schedule-category="master-write">
-                <h3 class="category-header">Master Writing 6.5 → 7.5+ (Hồ Bách)</h3>
+                <h3 class="category-header">Master Writing 6.5 → 7.5+</h3>
                 <div class="table-responsive">
                     <table>
                         <thead>
@@ -989,9 +988,8 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
                         </button>
                         <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" aria-hidden="true">
                             <div class="faq-answer-inner">
-                                <p>Em nhắn trực tiếp cho giáo viên để nhận thông tin chuyển khoản và đặt cọc <strong>10% học phí</strong>.</p>
+                                <p>Em chọn một trong hai cách: <a class="enrollment-faq-link" href="#register">gửi form đăng ký</a> để team chủ động liên hệ, hoặc <a class="enrollment-faq-link" href="#enrollment-guide">nhắn thẳng cho giáo viên</a>. Giáo viên sẽ gửi em thông tin chuyển khoản để đặt cọc <strong>10% học phí</strong>.</p>
                                 <p>Gần ngày khai giảng, em vào nhóm chung để nhận hướng dẫn thanh toán phần còn lại. Sau khi thanh toán đủ, em sẽ được thêm vào nhóm lớp.</p>
-                                <p>Nếu cần tư vấn trước khi chọn lớp, em có thể <a class="enrollment-faq-link" href="#register">để lại thông tin tại đây</a>.</p>
                             </div>
                         </div>
                     </article>
@@ -1170,7 +1168,7 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
                     <li><a href="https://www.facebook.com/profile.php?id=61585460704604" target="_blank" rel="noopener noreferrer"><span data-season-icon="facebook" aria-hidden="true"><svg class="ny-footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M14 8h3V4h-3c-2.8 0-4.500 1.800-4.500 4.500V11H7v4h2.500v6h4v-6H17l.7-4h-4.200V9c0-.6.200-1 .5-1Z"/></svg></span><span>Fanpage may(be)ielts.</span></a></li>
                     <li><a href="mailto:mbi.maybebach@gmail.com"><span data-season-icon="mail" aria-hidden="true"><svg class="ny-footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg></span><span>mbi.maybebach@gmail.com</span></a></li>
                     <li><a href="#lecturers"><span data-season-icon="chat" aria-hidden="true"><svg class="ny-footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/></svg></span><span>Liên hệ giáo viên</span></a></li>
-                    <li><a href="#enrollment-guide"><span data-season-icon="star" aria-hidden="true"><svg class="ny-footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="m12 3 2.300 6.700L21 12l-6.700 2.300L12 21l-2.300-6.700L3 12l6.700-2.300Z"/></svg></span><span>Ghi danh cùng MAYBE</span></a></li>
+                    <li><a href="#register"><span data-season-icon="star" aria-hidden="true"><svg class="ny-footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="m12 3 2.300 6.700L21 12l-6.700 2.300L12 21l-2.300-6.700L3 12l6.700-2.300Z"/></svg></span><span>Ghi danh cùng MAYBE</span></a></li>
                     <li><span class="christmas-footer-place"><span data-season-icon="pin" aria-hidden="true"><svg class="ny-footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M12 21c4.2-4.3 6.5-7.700 6.5-10.7a6.5 6.5 0 0 0-13 0C5.500 13.300 7.800 16.700 12 21Z"/><circle cx="12" cy="10.300" r="2.300"/></svg></span><span>Hà Nội, Việt Nam</span></span></li>
                 </ul>
             </div>
@@ -1468,7 +1466,7 @@ function toggleContact(){
     let publicScheduleRows = [];
     const scheduleTeacherBySkill = { writing: "bach", speaking: "bach" };
     let activeScheduleDay = "all";
-    let activeScheduleSort = "class";
+    let activeScheduleSort = "date";
     let activeScheduleSkill = "writing";
     let publicScheduleLoaded = false;
     let publicScheduleLoading = false;
@@ -1717,8 +1715,8 @@ function toggleContact(){
 
         const heading = document.querySelector('[data-schedule-category="foundation"] .category-header');
         if (heading) heading.textContent = ({
-            nhi: "Writing 6.0 → 7.0–7.5+ (Tuệ Nhi)",
-            khang: "Writing 5.0 → 6.5–7.0+ (Gia Khang)"
+            nhi: "Writing 6.0 → 7.0–7.5+",
+            khang: "Writing 5.0 → 6.5–7.0+"
         })[teacherKey] || "Writing 5.0-5.5 → 7.0+";
         renderPublicTables(filtered);
 
@@ -1731,7 +1729,7 @@ function toggleContact(){
         const result = document.getElementById("scheduleFilterResult");
         if (result) {
             result.textContent = filtered.length
-                ? `Đang hiển thị ${filtered.length} lớp · ${filtered.filter(classHasAvailableSlots).length} lớp còn chỗ · ${teacherFilterLabel(teacherKey)}.`
+                ? `${filtered.filter(classHasAvailableSlots).length} lớp còn chỗ`
                 : notice
                     ? "Các lớp trong lịch hiện tại đã đủ học viên. Vui lòng xem thông báo tuyển sinh bên trên."
                     : "Không có lớp phù hợp với bộ lọc đang chọn.";
@@ -1797,7 +1795,7 @@ function toggleContact(){
         }
         if (sortSelect) {
             sortSelect.addEventListener("change", () => {
-                activeScheduleSort = sortSelect.value || "class";
+                activeScheduleSort = sortSelect.value || "date";
                 renderFilteredPublicSchedule();
             });
         }
@@ -2353,10 +2351,10 @@ window.MaybeEnrollment = Object.freeze({
 </aside>
 <script src="assets/experience/meta-pixel.js?v=1252043821102006-2"></script>
 
-<script src="assets/experience/eve-motion.js?v=20261224-1"></script>
+<script src="assets/experience/eve-motion.js?v=20261224-3"></script>
 <script src="assets/experience/study-rooms.js?v=20261224-1"></script>
 <script src="assets/experience/teacher-play.js?v=20261224-1"></script>
 <script src="assets/experience/class-cinema.js?v=20261224-1"></script>
-<script src="assets/experience/page-2027.js?v=20261224-1"></script>
-<script src="assets/experience/hof-night.js?v=20261224-1"></script><script>teacherPlay('roster');document.querySelector('#lecturers').classList.add('nen-dem');</script></body></html>
+<script src="assets/experience/page-2027.js?v=20261224-3"></script>
+<script src="assets/experience/hof-night.js?v=20261224-2"></script><script>teacherPlay('roster');document.querySelector('#lecturers').classList.add('nen-dem');</script></body></html>
 

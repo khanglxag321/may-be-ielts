@@ -1,4 +1,4 @@
-/* New Year terrace, alive: the Bees blink and breathe, the sparklers burn. Only for the Tet season. */
+/* New Year terrace, alive: each Bee moves and blinks in its own time, one waves, the sparklers burn. Only for the Tet season. */
 (() => {
   const hero = document.querySelector('#hero.christmas-eve-hero'), room = hero?.querySelector('.eve-room-layer'), line = document.getElementById('nyCountdown');
   if (!room) return;
@@ -21,7 +21,7 @@
   clip.setAttribute('playsinline', ''); clip.setAttribute('muted', ''); clip.setAttribute('aria-hidden', 'true'); clip.tabIndex = -1; clip.disablePictureInPicture = true;
   let seen = true, shape = '';
   const play = () => { if (seen && !document.hidden) clip.play().catch(() => {}); else clip.pause(); }; // phones in power saving refuse: the picture stays
-  const load = () => { const next = tall.matches ? 'tall' : 'wide'; if (next === shape) return; shape = next; hero.classList.remove('eve-alive'); hero.dataset.clip = shape; clip.src = `assets/page27/eve-${shape}.mp4`; play(); };
+  const load = () => { const next = tall.matches ? 'tall' : 'wide'; if (next === shape) return; shape = next; hero.classList.remove('eve-alive'); hero.dataset.clip = shape; clip.src = `assets/page27/eve-${shape === 'tall' ? 'tall-3' : innerWidth * (devicePixelRatio || 1) > 1700 ? 'wide-3-2720' : 'wide-3-1920'}.mp4`; play(); };
   clip.addEventListener('playing', () => hero.classList.add('eve-alive'));
   const start = () => { room.append(clip); load(); tall.addEventListener('change', load); document.addEventListener('visibilitychange', play); new IntersectionObserver(e => { seen = e[0].isIntersecting; play(); }).observe(hero); };
   const soon = () => (window.requestIdleCallback || setTimeout)(start, { timeout: 1500 }); // after the page itself
