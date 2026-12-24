@@ -59,8 +59,6 @@
 <link rel="stylesheet" href="assets/seasonal/christmas-footer.css?v=20261205-footer1">
 <link rel="stylesheet" href="assets/seasonal/christmas-components.css?v=20261205-theme4">
 <script defer src="assets/seasonal/christmas-components.js?v=20261205-theme4"></script>
-<link rel="stylesheet" href="assets/seasonal/touch-guide-controls.css?v=20261205-eve5">
-<script defer src="assets/seasonal/touch-guide-controls.js?v=20261205-eve5"></script>
 <link rel="stylesheet" href="assets/seasonal/christmas-eve-hero.css?v=20261205-eve5">
 <link rel="stylesheet" href="assets/seasonal/christmas-eve-layers.css?v=20261205-eve6">
 <script defer src="assets/seasonal/christmas-eve-layers.js?v=20261205-eve6"></script>
@@ -171,8 +169,6 @@
                     <a class="btn btn-secondary" href="#recordings"><span class="play-circle" aria-hidden="true">▶</span> Xem lớp học thử</a>
                 </div>
                 <div class="world-controls eve-tour-controls">
-                    <button type="button" id="heroPuIntro" aria-pressed="false"><span aria-hidden="true">♫</span> Nghe Bee Pu</button>
-                    <button type="button" id="beeTourStart">Dẫn mình đi <span aria-hidden="true">↗</span></button>
                     <button type="button" class="eve-light-button" id="eveLightButton" aria-pressed="true" aria-label="Tắt đèn cây thông" title="Tắt đèn cây thông"><span aria-hidden="true">✦</span><span class="eve-light-state-label">Tắt đèn</span></button>
                 </div>
             </div>
@@ -1228,14 +1224,14 @@ Xem trực tiếp các bản ghi hình lớp học trước khi đăng ký.
         <div class="recording-player">
             <iframe id="recordingFrame" title="Recording lớp học thử" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen="">
             </iframe>
-        </div><div class="recording-guide-ledge"><span>Bee Pu<br><b>Học thử cùng bạn</b></span></div>
+        </div>
 
         <div class="recording-conversion">
             <div>
                 <strong>Cách dạy này có hợp với em không?</strong>
                 <span>Nếu có, team xem giúp em lớp nào vừa sức nhé.</span>
             </div>
-            <a href="#register" onclick="closeRecording(); activateBeeGuide('recordingCta', false);">Nhận lộ trình 7.0+ <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a href="#register" onclick="closeRecording();">Nhận lộ trình 7.0+ <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
 
     </div>
@@ -1334,7 +1330,7 @@ btn.classList.add("active");
 
 frame.src=video.url;
 
-handleBeeRecordingProgress(teacher,index);
+
 
 };
 
@@ -1346,23 +1342,17 @@ modal.style.display="block";
 
 document.body.style.overflow="hidden";
 
-handleBeeRecordingOpen(teacher);
+
 
 }
 
 function closeRecording(){
-
-const viewedTeacher=beeLastRecordingTeacher;
 
 document.getElementById("recordingModal").style.display="none";
 
 document.getElementById("recordingFrame").src="";
 
 document.body.style.overflow="auto";
-
-if(viewedTeacher){
-handleBeeRecordingClose(viewedTeacher);
-}
 
 }
 
@@ -1456,33 +1446,6 @@ function toggleContact(){
 </script>
 
 
-<!-- Bee Study Buddy · contextual CTA guide -->
-<aside class="bee-guide" id="beeGuide" data-expression="hello" data-voice="on" aria-label="Bee Pu · Phương Uyên" data-gesture="wave">
-    <div class="bee-guide-prompt" id="beeGuidePrompt" aria-hidden="true" aria-live="polite">Chưa biết bắt đầu từ đâu à?</div>
-
-    <div class="bee-guide-panel" id="beeGuidePanel" aria-hidden="true" aria-live="polite">
-        <button type="button" class="bee-guide-close" aria-label="Thu gọn Bee Study Buddy" onclick="toggleBeeGuide(false, true)">
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-        <span class="bee-guide-kicker">BEE PU · PHƯƠNG UYÊN</span>
-        <p class="bee-guide-message" id="beeGuideMessage">Chào bạn, mình là Bee. Cứ cho team biết band hiện tại và ngày thi dự kiến; chưa biết band cũng không sao đâu.</p>
-        <a href="#register" class="bee-guide-cta" onclick="activateBeeGuide('registerCta', false)">Nhận lộ trình 7.0+ <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        <button type="button" class="bee-guide-secondary" onclick="toggleBeeContacts()">Mình muốn hỏi giáo viên trước</button>
-        <div class="bee-guide-contacts" id="beeGuideContacts" hidden="">
-            <a href="https://m.me/maybebach1510" target="_blank" rel="noopener">Hồ Bách</a>
-            <a href="https://m.me/tnhi.911" target="_blank" rel="noopener">Tuệ Nhi</a>
-            <a href="https://m.me/laogiakhanglxag" target="_blank" rel="noopener">Gia Khang</a>
-        </div>
-    </div>
-
-    <button type="button" class="bee-guide-voice-toggle" id="beeGuideVoiceToggle" aria-pressed="true" aria-label="Tắt giọng nói của Bee" title="Tắt giọng Bee">
-        <span class="bee-guide-voice-glyph" aria-hidden="true">🔊</span>
-        <span class="bee-guide-voice-status" aria-hidden="true">Chạm để nghe Bee</span>
-    </button>
-    <audio id="beeGuideAudio" preload="metadata" aria-hidden="true"></audio>
-
-    <button type="button" class="bee-guide-avatar" id="beeGuideToggle" aria-expanded="false" aria-controls="beeGuidePanel" aria-label="Mở hướng dẫn của Bee Pu" onclick="toggleBeeGuide(undefined, true)"><span class="pu-guide-art" aria-hidden="true"><img src="assets/seasonal/bee-pu-christmas-512.webp" srcset="assets/seasonal/bee-pu-christmas-256.webp 256w, assets/seasonal/bee-pu-christmas-512.webp 512w" sizes="(max-width: 820px) 64px, 152px" alt="" width="1254" height="1254" draggable="false"><svg class="pu-guide-mouth" viewBox="0 0 1254 1254" aria-hidden="true"><path class="pu-mouth-opening"/><path class="pu-mouth-tongue"/></svg></span></button>
-<button type="button" id="beeTourStop" class="bee-tour-stop" hidden="">Dừng dẫn đường</button><button type="button" class="bee-prompt-dismiss" aria-label="Thu gọn lời giới thiệu">×</button></aside>
 
 <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbyBZAXmm893kl4QA4rFwiDcVCMRTz4hXbMVCr-tkIVV6tm1NNWTQOGndH8jrbPgSylh/exec'; // Điền link thật của bạn vào đây
@@ -2261,7 +2224,6 @@ async function submitRegister(e){
         document.dispatchEvent(new Event('maybe:registration-accepted'));
         showRegisterSuccessDialog();
         // Hiệu ứng hướng dẫn không được làm thay đổi kết quả nhận đơn.
-        try { activateBeeGuide('success', true); } catch (error) { console.warn("Bee guide:", error); }
     } catch (error) {
         status.textContent = "Chưa xác nhận được kết quả gửi. Thông tin em điền vẫn được giữ lại. Em có thể nhắn giáo viên để kiểm tra trước khi gửi lại nhé.";
         status.className = "register-status is-error";
@@ -2276,648 +2238,6 @@ async function submitRegister(e){
 </script>
 
 <script>
-const BEE_GUIDE_STATES = {
-    hello: {
-        expression: "hello",
-        prompt: "Chào em, chị là Phương Uyên!",
-        message: "Chào em. Chị dẫn em đi một vòng xem trên trang có gì nha."
-    },
-    features: {
-        expression: "excited",
-        prompt: "Xem đặc quyền Writing và Speaking.",
-        message: "Ở đây em chọn Writing hoặc Speaking để xem mình sẽ học gì và được hỗ trợ ra sao trong khóa nha."
-    },
-    recordings: {
-        expression: "curious",
-        prompt: "Xem thử một buổi học thực tế.",
-        message: "Nếu em muốn biết một buổi học diễn ra thế nào, em mở một video lên để xem thử lớp như nào nha!"
-    },
-    recordingBach: {
-        expression: "focused",
-        prompt: "Bee chỉ bạn lớp thầy Bách nè ✦",
-        message: "Nếu bạn đang nhắm band 7.5–8.0+, Bee rủ bạn xem lớp thầy Bách trước nha. Nhớ để ý cách thầy mở rộng ý và xử lý đề khó có đúng kiểu mình cần không."
-    },
-    recordingNhi: {
-        expression: "curious",
-        prompt: "Thích được sửa kỹ thì ghé cô Nhi nè.",
-        message: "Nếu bạn thích được sửa kỹ từng câu và xây nền Writing chắc hơn, Bee kéo bạn qua lớp cô Tuệ Nhi nha. Nghe một đoạn là cảm được nhịp giảng có hợp mình không liền."
-    },
-    recordingKhang: {
-        expression: "excited",
-        prompt: "Team mê logic thì xem thầy Khang nha!",
-        message: "Nếu bạn thích bài được bóc tách thật rõ ràng, Bee chỉ lớp thầy Gia Khang nè. Cách này thường hợp mục tiêu 6.5–7.0+ và người không muốn học bài mẫu rập khuôn."
-    },
-    afterRecordingBach: {
-        expression: "curious",
-        prompt: "Cách thầy Bách có hợp bạn không?",
-        message: () => `Bạn thấy nhịp dạy của thầy Bách có hợp mình không? Nếu vẫn phân vân, xem thêm một đoạn của cô Nhi hoặc thầy Khang để so sánh nhé. ${getBeeSlotSentence("bach", "thầy Bách")}`
-    },
-    afterRecordingNhi: {
-        expression: "curious",
-        prompt: "Bạn có hợp cách cô Nhi sửa bài không?",
-        message: () => `Cách cô Nhi sửa từng chi tiết có đúng điều bạn đang cần không? Nếu muốn một nhịp tư duy nhanh hơn, bạn có thể xem thêm thầy Bách hoặc thầy Khang. ${getBeeSlotSentence("nhi", "cô Nhi")}`
-    },
-    afterRecordingKhang: {
-        expression: "curious",
-        prompt: "Logic của thầy Khang có dễ theo không?",
-        message: () => `Bạn thấy cách thầy Khang bóc tách bài có dễ theo không? Nếu hợp, mình có thể xem profile và lịch lớp bên dưới trước khi quyết định. ${getBeeSlotSentence("khang", "thầy Khang")}`
-    },
-    recordingCta: {
-        expression: "excited",
-        prompt: "Thấy cách dạy ổn chứ?",
-        message: "Nếu cách dạy vừa nãy hợp với bạn, để lại band hiện tại và ngày thi dự kiến nhé. Team sẽ ghép thử một lộ trình trước, mình chưa cần chốt lớp ngay đâu."
-    },
-    lecturers: {
-        expression: "curious",
-        prompt: "Chọn Writing hoặc Speaking để xem hồ sơ.",
-        message: "Mục này có hồ sơ, cách dạy và thông tin liên hệ của các thầy cô. Em chọn tab Writing hoặc Speaking để xem nha."
-    },
-    teacherCtaBach: {
-        expression: "excited",
-        prompt: "Bee lọc lịch thầy Bách cho bạn nha!",
-        message: () => `Bee đưa bạn xuống đúng lịch của thầy Bách nè. ${getBeeSlotSentence("bach", "thầy Bách")} Chọn ca hợp thời gian trước rồi mình quyết định tiếp nhé.`
-    },
-    teacherCtaNhi: {
-        expression: "excited",
-        prompt: "Bee lọc lịch cô Nhi cho bạn nha!",
-        message: () => `Bee đưa bạn xuống đúng lịch của cô Nhi nè. ${getBeeSlotSentence("nhi", "cô Nhi")} Chọn ca hợp thời gian trước rồi mình quyết định tiếp nhé.`
-    },
-    teacherCtaKhang: {
-        expression: "excited",
-        prompt: "Bee lọc lịch thầy Khang cho bạn nha!",
-        message: () => `Bee đưa bạn xuống đúng lịch của thầy Khang nè. ${getBeeSlotSentence("khang", "thầy Khang")} Chọn ca hợp thời gian trước rồi mình quyết định tiếp nhé.`
-    },
-    teacherCta: {
-        expression: "excited",
-        prompt: "Ừ, mình ghi nhận rồi nha.",
-        message: "Ừ, mình ghi nhận giáo viên bạn đang quan tâm rồi. Bạn để lại thông tin nhé, team sẽ trao đổi kỹ với mình trước khi giữ lớp."
-    },
-    schedule: {
-        expression: "excited",
-        prompt: "Xem lịch, học phí và số chỗ còn lại.",
-        message: "Ở đây em sẽ xem lịch khai giảng, học phí và số chỗ còn lại của từng lớp đang mở."
-    },
-    halloffame: {
-        expression: "celebrate",
-        prompt: "Ghé album kết quả của học viên MAYBE.",
-        message: "Còn đây là album kết quả IELTS của các bạn từng học ở nhà MAYBE."
-    },
-    faq: {
-        expression: "curious",
-        prompt: "Có thắc mắc về học bù hay học phí?",
-        message: "Nếu em thắc mắc về học bù hay học phí, em hãy ghé phần câu hỏi thường gặp nha!"
-    },
-    register: {
-        expression: "excited",
-        prompt: "Để lại thông tin hoặc nhắn cho giáo viên.",
-        message: "Khi chọn được lớp, em hãy để lại thông tin hoặc nhắn cho giáo viên. Chị mong được hẹn gặp em ở lớp nha!"
-    },
-    registerCta: {
-        expression: "focused",
-        prompt: "Mình chờ bạn ở form nha.",
-        message: "Bạn cứ điền kênh liên hệ thuận tiện nhất và chọn lớp mình đang quan tâm. Team sẽ hỏi kỹ mục tiêu trước rồi mới cùng bạn quyết định."
-    },
-    success: {
-        expression: "celebrate",
-        prompt: "Tụi mình nhận được rồi!",
-        message: "Xong rồi nè, tụi mình nhận được thông tin rồi. Team sẽ liên hệ sớm để nghe kỹ mục tiêu của bạn và cùng xem lộ trình nào hợp nhất nhé."
-    }
-};
-
-const BEE_VOICE_TRACKS = {
-    hello: "assets/seasonal/audio/pu-clean/01-hero.mp3",
-    features: "assets/seasonal/audio/pu-clean/02-features.mp3",
-    recordings: "assets/seasonal/audio/pu-clean/03-recordings.mp3",
-    lecturers: "assets/seasonal/audio/pu-clean/04-lecturers.mp3",
-    schedule: "assets/seasonal/audio/pu-clean/05-schedule.mp3",
-    halloffame: "assets/seasonal/audio/pu-clean/06-halloffame.mp3",
-    faq: "assets/seasonal/audio/pu-clean/07-faq.mp3",
-    register: "assets/seasonal/audio/pu-clean/08-register.mp3"
-};
-
-const BEE_TOUR_SECTIONS = {
-    hero: "hello",
-    features: "features",
-    recordings: "recordings",
-    lecturers: "lecturers",
-    schedule: "schedule",
-    halloffame: "halloffame",
-    faq: "faq",
-    register: "register"
-};
-
-const BEE_VOICE_DWELL_MS = 850;
-
-let beeGuideTalkTimer;
-let beeGuideMoveTimer;
-let beeGuideTypeTimer;
-let beeGuideAutoCloseTimer;
-let beeGuideResizeTimer;
-let beeScrollFrame;
-let beeVoicePendingTimer;
-let beeVoicePlayToken = 0;
-let beeVoiceIntentToken = 0;
-let beeVoiceEnabled = true;
-let beeVoiceUnlocked = false;
-let beeVoiceBlocked = false;
-let beeVoicePendingState = null;
-let beeVoiceCurrentTrack = null;
-let beeGuideCurrentState = "hello";
-let beeViewportContext = "";
-let beeGuideManualInteraction = false;
-let beeGuideCurrentTarget = null;
-let beeLastRecordingTeacher = null;
-let beeTeacherSlots = {
-    bach: { total: 0, min: 0, classes: 0 },
-    nhi: { total: 0, min: 0, classes: 0 },
-    khang: { total: 0, min: 0, classes: 0 },
-    "binh-an": { total: 0, min: 0, classes: 0 }
-};
-const beePlayedVoiceTracks = new Set();
-
-const BEE_RECORDING_STATES = {
-    bach: { preview: "recordingBach", after: "afterRecordingBach" },
-    nhi: { preview: "recordingNhi", after: "afterRecordingNhi" },
-    kane: { preview: "recordingKhang", after: "afterRecordingKhang" }
-};
-
-const BEE_LECTURER_CTA_STATES = {
-    bach: "teacherCtaBach",
-    nhi: "teacherCtaNhi",
-    khang: "teacherCtaKhang"
-};
-
-function getBeeSlotSentence(teacherKey, teacherLabel) {
-    const summary = beeTeacherSlots[teacherKey] || { total: 0, min: 0, classes: 0 };
-    if (summary.min > 0 && summary.min <= 4) {
-        return `Có lớp của ${teacherLabel} chỉ còn ${summary.min} slot thôi; mình xem lịch ngay bên dưới để khỏi lỡ ca hợp nhé.`;
-    }
-    if (summary.total > 0 && summary.total <= 6) {
-        return `Các lớp đang mở cùng ${teacherLabel} còn ${summary.total} slot; mình xem lịch sớm để chọn ca hợp nhé.`;
-    }
-    if (summary.classes > 0) {
-        return `Lịch của ${teacherLabel} đang mở theo từng ca; mình nên kiểm tra ca hợp trước khi số slot thay đổi nhé.`;
-    }
-    return `Slot mới của ${teacherLabel} được đối chiếu trực tiếp với lịch bên dưới; team sẽ kiểm tra giúp bạn trước khi giữ lớp.`;
-}
-
-function getBeeGuideState(stateKey) {
-    const rawState = BEE_GUIDE_STATES[stateKey] || BEE_GUIDE_STATES.hello;
-    return {
-        ...rawState,
-        message: typeof rawState.message === "function" ? rawState.message() : rawState.message
-    };
-}
-
-function typeBeeGuidePrompt(text, durationMs = 0) {
-    const guide = document.getElementById("beeGuide");
-    const prompt = document.getElementById("beeGuidePrompt");
-    if (!guide || !prompt) return;
-    clearTimeout(beeGuideTypeTimer);
-    const characters = Array.from(String(text || ""));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        prompt.textContent = characters.join("");
-        guide.classList.remove("is-typing");
-        return;
-    }
-
-    let index = 0;
-    prompt.textContent = "";
-    guide.classList.add("is-typing");
-    const totalWeight = characters.reduce((sum, character) => {
-        return sum + (/[.!?]/.test(character) ? 3 : /[,;:]/.test(character) ? 2 : 1);
-    }, 0);
-    const syncedDelay = durationMs > 0
-        ? Math.max(24, Math.min(115, durationMs * .78 / Math.max(totalWeight, 1)))
-        : 27;
-    const writeNext = () => {
-        prompt.textContent += characters[index] || "";
-        index += 1;
-        if (index >= characters.length) {
-            guide.classList.remove("is-typing");
-            return;
-        }
-        const lastCharacter = characters[index - 1];
-        const delay = /[.!?]/.test(lastCharacter)
-            ? syncedDelay * 3
-            : /[,;:]/.test(lastCharacter)
-                ? syncedDelay * 2
-                : syncedDelay;
-        beeGuideTypeTimer = setTimeout(writeNext, delay);
-    };
-    writeNext();
-}
-
-function getBeeGuideAudio() {
-    return document.getElementById("beeGuideAudio");
-}
-
-function updateBeeVoiceUi() {
-    const guide = document.getElementById("beeGuide");
-    const button = document.getElementById("beeGuideVoiceToggle");
-    if (!guide || !button) return;
-    const mode = !beeVoiceEnabled ? "muted" : beeVoiceBlocked ? "blocked" : "on";
-    guide.dataset.voice = mode;
-    button.setAttribute("aria-pressed", String(beeVoiceEnabled));
-    const label = mode === "muted"
-        ? "Bật giọng nói của Bee"
-        : mode === "blocked"
-            ? "Chạm để bật giọng nói của Bee"
-            : "Tắt giọng nói của Bee";
-    button.setAttribute("aria-label", label);
-    button.title = label.replace(" nói của", "");
-    const glyph = button.querySelector(".bee-guide-voice-glyph");
-    if (glyph) glyph.textContent = mode === "muted" ? "🔇" : mode === "blocked" ? "☝" : "🔊";
-}
-
-function loadBeeVoicePreference() {
-    try {
-        return sessionStorage.getItem("maybeBeeVoiceMuted") !== "1";
-    } catch (error) {
-        return true;
-    }
-}
-
-function saveBeeVoicePreference() {
-    try {
-        sessionStorage.setItem("maybeBeeVoiceMuted", beeVoiceEnabled ? "0" : "1");
-    } catch (error) {
-        /* The site still works when browser storage is unavailable. */
-    }
-}
-
-function setBeeVoiceEnabled(enabled, { persist = true } = {}) {
-    beeVoiceEnabled = Boolean(enabled);
-    beeVoiceBlocked = false;
-    const intent = ++beeVoiceIntentToken;
-    // Mute immediately, before any pending play or AudioContext resume resolves.
-    const audio = getBeeGuideAudio();
-    if (audio) audio.muted = !beeVoiceEnabled;
-    stopBeeVoice();
-    if (persist) saveBeeVoicePreference();
-    updateBeeVoiceUi();
-    return intent;
-}
-
-function isBeeVoiceIntentCurrent(intent) {
-    return beeVoiceEnabled && intent === beeVoiceIntentToken;
-}
-
-// Pu voice transition click guard — 14 ms, token protected.
-function stopBeeVoice({ clearPending = true } = {}) {
-    if (clearPending) {
-        clearTimeout(beeVoicePendingTimer);
-        beeVoicePendingState = null;
-    }
-    const stopToken = ++beeVoicePlayToken;
-    const audio = getBeeGuideAudio();
-    let fading = false;
-    if (audio) {
-        audio.onloadedmetadata = null;
-        audio.onended = null;
-        audio.onerror = null;
-        const pauseAndReset = () => {
-            if (stopToken !== beeVoicePlayToken) return;
-            audio.pause();
-            try { audio.currentTime = 0; } catch (error) { /* metadata may not be ready yet */ }
-        };
-        fading = beeVoiceEnabled && !document.hidden && !audio.paused && !audio.ended
-            && typeof window.rampPuVoiceGain === "function"
-            && window.rampPuVoiceGain(0, 14) === true;
-        if (fading) setTimeout(pauseAndReset, 14);
-        else pauseAndReset();
-    }
-    beeVoiceCurrentTrack = null;
-    document.getElementById("beeGuide")?.classList.remove("is-speaking");
-    return fading;
-}
-
-async function playBeeVoiceForState(stateKey, promptText) {
-    const source = BEE_VOICE_TRACKS[stateKey];
-    const audio = getBeeGuideAudio();
-    if (!beeVoiceEnabled || !source || !audio || beePlayedVoiceTracks.has(source) || document.hidden) {
-        typeBeeGuidePrompt(promptText);
-        return Promise.resolve(false);
-    }
-
-    const fading = stopBeeVoice({ clearPending: false });
-    const token = ++beeVoicePlayToken;
-    if (fading) {
-        await new Promise(resolve => setTimeout(resolve, 14));
-        if (!beeVoiceEnabled || document.hidden || token !== beeVoicePlayToken || beeGuideCurrentState !== stateKey) return false;
-    }
-    beeVoiceCurrentTrack = source;
-    audio.src = source;
-    audio.load();
-    audio.onloadedmetadata = () => {
-        if (token !== beeVoicePlayToken || beeGuideCurrentState !== stateKey) return;
-        const durationMs = Number.isFinite(audio.duration) ? audio.duration * 1000 : 0;
-        typeBeeGuidePrompt(promptText, durationMs);
-    };
-    audio.onended = () => {
-        if (token !== beeVoicePlayToken) return;
-        beeVoiceCurrentTrack = null;
-        document.getElementById("beeGuide")?.classList.remove("is-speaking");
-    };
-    audio.onerror = () => {
-        if (token !== beeVoicePlayToken) return;
-        document.getElementById("beeGuide")?.classList.remove("is-speaking");
-        typeBeeGuidePrompt(promptText);
-    };
-
-    const playAttempt = audio.play();
-    if (!playAttempt || typeof playAttempt.then !== "function") return Promise.resolve(!audio.paused);
-    return playAttempt.then(() => {
-        if (!beeVoiceEnabled || token !== beeVoicePlayToken || beeGuideCurrentState !== stateKey) {
-            // This result may belong to an older source on the shared audio element.
-            return false;
-        }
-        beeVoiceUnlocked = true;
-        beeVoiceBlocked = false;
-        beePlayedVoiceTracks.add(source);
-        document.getElementById("beeGuide")?.classList.add("is-speaking");
-        updateBeeVoiceUi();
-        return true;
-    }).catch(error => {
-        if (token !== beeVoicePlayToken) return false;
-        beeVoiceCurrentTrack = null;
-        beeVoiceBlocked = error?.name === "NotAllowedError";
-        typeBeeGuidePrompt(promptText);
-        updateBeeVoiceUi();
-        return false;
-    });
-}
-
-function scheduleBeeVoiceForState(stateKey, promptText, immediate = false) {
-    clearTimeout(beeVoicePendingTimer);
-    beeVoicePendingState = null;
-    const source = BEE_VOICE_TRACKS[stateKey];
-    if (!beeVoiceEnabled || !source || beePlayedVoiceTracks.has(source)) {
-        stopBeeVoice();
-        typeBeeGuidePrompt(promptText);
-        return;
-    }
-    if (beeVoiceCurrentTrack === source) return;
-
-    stopBeeVoice({ clearPending: false });
-    beeVoicePendingState = stateKey;
-    const token = beeVoicePlayToken;
-    beeVoicePendingTimer = setTimeout(() => {
-        if (token !== beeVoicePlayToken || beeGuideCurrentState !== stateKey || beeVoicePendingState !== stateKey) return;
-        beeVoicePendingState = null;
-        playBeeVoiceForState(stateKey, promptText);
-    }, immediate ? 120 : BEE_VOICE_DWELL_MS);
-}
-
-async function toggleBeeVoice(event) {
-    event?.stopPropagation();
-    const shouldRetryBlockedAutoplay = beeVoiceEnabled && beeVoiceBlocked;
-    const intent = setBeeVoiceEnabled(shouldRetryBlockedAutoplay || !beeVoiceEnabled);
-    if (!beeVoiceEnabled) return;
-    await window.connectPuAudio?.();
-    if (!isBeeVoiceIntentCurrent(intent)) return;
-    const state = getBeeGuideState(beeGuideCurrentState);
-    // Explicitly enabling sound may replay the current, previously interrupted track.
-    beePlayedVoiceTracks.delete(BEE_VOICE_TRACKS[beeGuideCurrentState]);
-    playBeeVoiceForState(beeGuideCurrentState, state.prompt);
-}
-
-function unlockBeeVoiceFromInteraction(event) {
-    if (!beeVoiceEnabled || beeVoiceUnlocked || event.target?.closest?.("#heroPuIntro, #beeGuideVoiceToggle, #beeTourStart")) return;
-    const state = getBeeGuideState(beeGuideCurrentState);
-    clearTimeout(beeVoicePendingTimer);
-    beeVoicePendingState = null;
-    playBeeVoiceForState(beeGuideCurrentState, state.prompt);
-}
-
-function setBeeGuideTarget(target) {
-    const nextTarget = target && target.nodeType === 1 ? target : null;
-    if (beeGuideCurrentTarget && beeGuideCurrentTarget !== nextTarget) {
-        beeGuideCurrentTarget.classList.remove("bee-focus-target");
-    }
-    beeGuideCurrentTarget = nextTarget;
-    if (beeGuideCurrentTarget) beeGuideCurrentTarget.classList.add("bee-focus-target");
-}
-
-function moveBeeGuideForState(stateKey, target = beeGuideCurrentTarget) {
-    const guide = document.getElementById("beeGuide");
-    if (!guide) return;
-
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    const isMobile = viewportWidth <= 680;
-    const isTablet = viewportWidth > 680 && viewportWidth <= 1024;
-    const margin = isMobile ? 12 : isTablet ? 16 : 22;
-    const guideWidth = isMobile ? 68 : 360;
-    const avatarSize = isMobile ? 68 : 92;
-    let dock;
-    let point = "none";
-    let x;
-    let y;
-    const targetRect = target && target.isConnected ? target.getBoundingClientRect() : null;
-    const targetIsVisible = targetRect && targetRect.bottom > 0 && targetRect.top < viewportHeight;
-    const maxX = Math.max(margin, viewportWidth - guideWidth - margin);
-    const maxY = Math.max(margin, viewportHeight - avatarSize - margin);
-
-    if (targetIsVisible) {
-        const gap = isMobile ? 10 : 16;
-        const requestedSide = target.dataset.beeGuideSide;
-        const visibleTop = Math.max(margin, targetRect.top);
-        const visibleBottom = Math.min(viewportHeight - margin, targetRect.bottom);
-        const visibleHeight = Math.max(avatarSize, visibleBottom - visibleTop);
-        const anchorY = visibleTop + Math.min(84, visibleHeight * .24);
-        const targetCenterX = Math.max(margin + avatarSize / 2, Math.min(viewportWidth - margin - avatarSize / 2, targetRect.left + targetRect.width / 2));
-        const rawCandidates = [
-            {
-                side: "right",
-                avatarLeft: targetRect.right + gap,
-                avatarTop: anchorY - avatarSize / 2,
-                dock: "right",
-                point: "left",
-                space: viewportWidth - margin - targetRect.right
-            },
-            {
-                side: "left",
-                avatarLeft: targetRect.left - avatarSize - gap,
-                avatarTop: anchorY - avatarSize / 2,
-                dock: "left",
-                point: "right",
-                space: targetRect.left - margin
-            },
-            {
-                side: "above",
-                avatarLeft: targetCenterX - avatarSize / 2,
-                avatarTop: targetRect.top - avatarSize - gap,
-                dock: targetCenterX < viewportWidth / 2 ? "left" : "right",
-                point: "down",
-                space: targetRect.top - margin
-            },
-            {
-                side: "below",
-                avatarLeft: targetCenterX - avatarSize / 2,
-                avatarTop: targetRect.bottom + gap,
-                dock: targetCenterX < viewportWidth / 2 ? "left" : "right",
-                point: "up",
-                space: viewportHeight - margin - targetRect.bottom
-            }
-        ];
-        const blockerSelector = ".teacher-recording-card, .lecturer-images, .lecturer-info, .lecturer-video, .schedule-filter-shell, .table-responsive, .register-box";
-        const blockers = Array.from(document.querySelectorAll(blockerSelector));
-        const overlapsContent = candidate => blockers.some(blocker => {
-            if (blocker === target || blocker.contains(target)) return false;
-            const rect = blocker.getBoundingClientRect();
-            if (rect.bottom <= 0 || rect.top >= viewportHeight) return false;
-            return candidate.avatarLeft < rect.right &&
-                candidate.avatarLeft + avatarSize > rect.left &&
-                candidate.avatarTop < rect.bottom &&
-                candidate.avatarTop + avatarSize > rect.top;
-        });
-        const fitsViewport = candidate => candidate.avatarLeft >= margin &&
-            candidate.avatarLeft + avatarSize <= viewportWidth - margin &&
-            candidate.avatarTop >= margin &&
-            candidate.avatarTop + avatarSize <= viewportHeight - margin;
-        const orderedCandidates = rawCandidates.sort((a, b) => {
-            if (a.side === requestedSide) return -1;
-            if (b.side === requestedSide) return 1;
-            return b.space - a.space;
-        });
-        const chosen = orderedCandidates.find(candidate => fitsViewport(candidate) && !overlapsContent(candidate)) ||
-            orderedCandidates.find(fitsViewport) ||
-            orderedCandidates[0];
-        const avatarLeft = Math.max(margin, Math.min(viewportWidth - avatarSize - margin, chosen.avatarLeft));
-        dock = chosen.dock;
-        point = chosen.point;
-        x = dock === "left" ? avatarLeft : avatarLeft - (guideWidth - avatarSize);
-        x = Math.max(margin, Math.min(maxX, x));
-        y = Math.max(margin, Math.min(maxY, chosen.avatarTop));
-        guide.classList.add("is-targeting");
-    } else {
-        const dockByState = {
-        hello: "right",
-        recordings: "left",
-        recordingCta: "left",
-        lecturers: "right",
-        teacherCta: "right",
-        schedule: "left",
-        register: "right",
-        registerCta: "right",
-        success: "right"
-        };
-        const heightByState = {
-        hello: .74,
-        recordings: .62,
-        recordingCta: .67,
-        lecturers: .54,
-        teacherCta: .60,
-        schedule: .68,
-        register: .57,
-        registerCta: .63,
-        success: .54
-        };
-        dock = dockByState[stateKey] || "right";
-        x = dock === "left" ? margin : maxX;
-        const minY = Math.min(isMobile ? 300 : 330, maxY);
-        const targetY = Math.round(viewportHeight * (heightByState[stateKey] || .62));
-        y = Math.max(minY, Math.min(maxY, targetY));
-        guide.classList.remove("is-targeting");
-    }
-
-    guide.dataset.dock = dock;
-    guide.dataset.point = point;
-    guide.dataset.panel = y < (isMobile ? 270 : 330) ? "below" : "above";
-    guide.style.setProperty("--bee-guide-x", `${Math.round(x)}px`);
-    guide.style.setProperty("--bee-guide-y", `${Math.round(y)}px`);
-    guide.classList.remove("is-moving");
-    void guide.offsetWidth;
-    guide.classList.add("is-moving");
-    clearTimeout(beeGuideMoveTimer);
-    beeGuideMoveTimer = setTimeout(() => guide.classList.remove("is-moving"), 1150);
-}
-
-function activateBeeGuide(stateKey, forceOpen = false, target = null, options = {}) {
-    const guide = document.getElementById("beeGuide");
-    const message = document.getElementById("beeGuideMessage");
-    const prompt = document.getElementById("beeGuidePrompt");
-    const state = getBeeGuideState(stateKey);
-    if (!guide || !message || !prompt) return;
-
-    const nextStateKey = stateKey in BEE_GUIDE_STATES ? stateKey : "hello";
-    const stateChanged = beeGuideCurrentState !== nextStateKey;
-    beeGuideCurrentState = nextStateKey;
-    setBeeGuideTarget(target);
-    guide.dataset.expression = state.expression;
-    message.textContent = state.message;
-    const allowVoice = options.voice !== false;
-    if (!allowVoice) {
-        stopBeeVoice();
-        typeBeeGuidePrompt(state.prompt);
-    } else if (stateChanged || !beeVoiceCurrentTrack) {
-        scheduleBeeVoiceForState(beeGuideCurrentState, state.prompt, beeGuideCurrentState === "hello");
-    }
-    moveBeeGuideForState(beeGuideCurrentState, beeGuideCurrentTarget);
-    guide.classList.remove("is-talking");
-    void guide.offsetWidth;
-    guide.classList.add("is-talking");
-    clearTimeout(beeGuideTalkTimer);
-    beeGuideTalkTimer = setTimeout(() => guide.classList.remove("is-talking"), 1100);
-
-    if (forceOpen) toggleBeeGuide(true);
-}
-
-function toggleBeeGuide(force, isManual = false) {
-    const guide = document.getElementById("beeGuide");
-    const panel = document.getElementById("beeGuidePanel");
-    const toggle = document.getElementById("beeGuideToggle");
-    if (!guide || !panel || !toggle) return;
-
-    if (isManual) beeGuideManualInteraction = true;
-    clearTimeout(beeGuideAutoCloseTimer);
-    const shouldOpen = typeof force === "boolean" ? force : !guide.classList.contains("is-open");
-    guide.classList.toggle("is-open", shouldOpen);
-    panel.setAttribute("aria-hidden", String(!shouldOpen));
-    toggle.setAttribute("aria-expanded", String(shouldOpen));
-}
-
-function toggleBeeContacts() {
-    const contacts = document.getElementById("beeGuideContacts");
-    if (!contacts) return;
-    contacts.hidden = !contacts.hidden;
-}
-
-function scheduleBeePanelAutoClose(delay = 7200) {
-    clearTimeout(beeGuideAutoCloseTimer);
-    if (beeGuideManualInteraction) return;
-    beeGuideAutoCloseTimer = setTimeout(() => toggleBeeGuide(false), delay);
-}
-
-function getBeeRecordingCard(teacher) {
-    return document.querySelector(`[data-bee-recording="${teacher}"]`);
-}
-
-function handleBeeRecordingOpen(teacher) {
-    const state = BEE_RECORDING_STATES[teacher];
-    if (!state) return;
-    beeLastRecordingTeacher = teacher;
-    toggleBeeGuide(false);
-    const player = document.querySelector("#recordingModal .recording-player");
-    activateBeeGuide(state.preview, false, player);
-}
-
-function handleBeeRecordingProgress(teacher) {
-    const state = BEE_RECORDING_STATES[teacher];
-    if (!state) return;
-    beeLastRecordingTeacher = teacher;
-    const player = document.querySelector("#recordingModal .recording-player");
-    activateBeeGuide(state.preview, false, player);
-}
-
-function handleBeeRecordingClose(teacher) {
-    const state = BEE_RECORDING_STATES[teacher];
-    beeLastRecordingTeacher = null;
-    if (!state) return;
-    activateBeeGuide(state.after, false, getBeeRecordingCard(teacher));
-}
-
 function updateLecturerSlotNotes(rows) {
     const summaries = {
         bach: { total: 0, min: Infinity, classes: 0 },
@@ -2940,7 +2260,6 @@ function updateLecturerSlotNotes(rows) {
     Object.values(summaries).forEach(summary => {
         if (!Number.isFinite(summary.min)) summary.min = 0;
     });
-    beeTeacherSlots = summaries;
     Object.entries(summaries).forEach(([key, summary]) => {
         const note = document.querySelector(`[data-slot-teacher="${key}"]`);
         if (!note) return;
@@ -2952,113 +2271,14 @@ function updateLecturerSlotNotes(rows) {
                     ? `Slot thay đổi theo từng ca · Xem lịch đang mở của ${teacherFilterLabel(key)}`
                     : note.dataset.slotEmpty || `Chưa có lớp đang tuyển của ${teacherFilterLabel(key)} · Hỏi team về đợt tiếp theo`;
     });
-
-    const activeState = getBeeGuideState(beeGuideCurrentState);
-    const message = document.getElementById("beeGuideMessage");
-    if (message && typeof activeState.message === "string") message.textContent = activeState.message;
 }
-
-function getBeeReadingSection() {
-    const sections = Array.from(document.querySelectorAll("section[id]"));
-    if (!sections.length) return null;
-    const probeY = window.innerHeight * .42;
-    const directHit = sections.find(section => {
-        const rect = section.getBoundingClientRect();
-        return rect.top <= probeY && rect.bottom >= probeY;
-    });
-    if (directHit) return directHit;
-    return sections
-        .map(section => {
-            const rect = section.getBoundingClientRect();
-            return { section, distance: Math.abs(rect.top + rect.height / 2 - probeY) };
-        })
-        .sort((a, b) => a.distance - b.distance)[0]?.section || null;
-}
-
-function getClosestBeeTarget(selector) {
-    const center = window.innerHeight * .44;
-    return Array.from(document.querySelectorAll(selector))
-        .map(element => ({ element, rect: element.getBoundingClientRect() }))
-        .filter(item => item.rect.bottom > 0 && item.rect.top < window.innerHeight)
-        .sort((a, b) => {
-            const distanceA = Math.abs(a.rect.top + a.rect.height / 2 - center);
-            const distanceB = Math.abs(b.rect.top + b.rect.height / 2 - center);
-            return distanceA - distanceB;
-        })[0]?.element || null;
-}
-
-function syncBeeGuideToViewport(force = false) {
-    const guide = document.getElementById("beeGuide");
-    if (guide?.dataset.tour === "playing" || guide?.dataset.voicePreview) return;
-    const modal = document.getElementById("recordingModal");
-    if (modal?.style.display === "block") return;
-
-    const state = BEE_TOUR_SECTIONS[getBeeReadingSection()?.id];
-    if (!state || (!force && beeViewportContext === state)) return;
-    beeViewportContext = state;
-    activateBeeGuide(state, false);
-}
-
-function requestBeeViewportSync(force = false) {
-    if (beeScrollFrame) cancelAnimationFrame(beeScrollFrame);
-    beeScrollFrame = requestAnimationFrame(() => {
-        beeScrollFrame = null;
-        syncBeeGuideToViewport(force);
-    });
-}
-
-function initBeeGuide() {
-    setBeeVoiceEnabled(loadBeeVoicePreference(), { persist: false });
-    document.getElementById("beeGuideVoiceToggle")?.addEventListener("click", toggleBeeVoice);
-    activateBeeGuide("hello", false);
-
-    document.addEventListener("pointerdown", unlockBeeVoiceFromInteraction, { passive: true });
-    document.addEventListener("keydown", unlockBeeVoiceFromInteraction);
-    document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopBeeVoice();
-        else requestBeeViewportSync(true);
-    });
-
-    window.addEventListener("resize", () => {
-        clearTimeout(beeGuideResizeTimer);
-        beeGuideResizeTimer = setTimeout(() => {
-            requestBeeViewportSync(true);
-        }, 90);
-    });
-    window.addEventListener("scroll", () => requestBeeViewportSync(false), { passive: true });
-    requestBeeViewportSync(true);
-
-    document.querySelectorAll("[data-guide-action]").forEach(link => {
-        link.addEventListener("click", () => {
-            const teacher = link.dataset.guideAction;
-            const state = BEE_LECTURER_CTA_STATES[teacher] || "teacherCta";
-            activateBeeGuide(state, false, link.closest("[data-bee-teacher]"));
-        });
-    });
-
-    const registerForm = document.querySelector("#register form");
-    if (registerForm) {
-        registerForm.addEventListener("focusin", () => {
-            document.body.classList.add("is-form-focused");
-            activateBeeGuide("register", false, null, { voice: false });
-        });
-        registerForm.addEventListener("focusout", () => {
-            setTimeout(() => {
-                if (!registerForm.contains(document.activeElement)) document.body.classList.remove("is-form-focused");
-            }, 0);
-        });
-    }
-}
-
-document.addEventListener("DOMContentLoaded", initBeeGuide);
 </script>
 
 
-<script src="assets/modern/pu-guide-art.js?v=20261205-clean-transitions"></script>
 
 
 
-<script src="assets/modern/tiktok-stats-v8.js?v=8"></script><script src="assets/modern/v8.js?v=20261205-preview-media"></script>
+<script src="assets/modern/tiktok-stats-v8.js?v=8"></script><script src="assets/modern/v8.js?v=20261224-noguide"></script>
 <script id="maybe-experience-adapter">
 window.MaybeEnrollment = Object.freeze({
  key: row => encodeURIComponent([row.MaLop,row.GiangVien,row.KhaiGiang].join('|')),
