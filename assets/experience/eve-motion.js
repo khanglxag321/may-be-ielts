@@ -100,7 +100,7 @@
     }`];
   const WATER = [`#version 300 es
     in vec2 g; out vec2 v; uniform vec4 lake; void main() { v = lake.xy + g * lake.zw; gl_Position = vec4(v.x * 2. - 1., 1. - v.y * 2., 0., 1.); }`, `#version 300 es
-    precision highp float; in vec2 v; out vec4 o; uniform sampler2D pic; uniform vec4 lake; uniform float t;
+    precision highp float; in vec2 v; out vec4 o; uniform sampler2D pic; uniform vec4 lake, lit[4]; uniform float t; // lit: fireworks over the lake (place, colour)
     float h(vec2 p) { p = fract(p * vec2(.1031, .1130)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13 + p.y); }
     float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
     float wave(vec2 q) { return n(q + vec2(t * .2, -t * .5)) * .5 + n(q * vec2(1.9, 2.1) + vec2(-t * .32, -t * .95)) * .3 + n(q * vec2(4.1, 4.3) + vec2(t * .45, -t * 1.5)) * .2 - .5; }
@@ -110,7 +110,8 @@
       float e = shore(v.x), w = wall(v.x), in_ = smoothstep(e, e + .02, v.y) * (1. - smoothstep(w - .012, w, v.y)); if (in_ <= 0.) discard;
       float d = (v.y - .52) / .15, far = d + .2; vec2 q = vec2((v.x - .3) * 26. / far, 26. * log(far)); float a = wave(q), b = wave(q * vec2(.7, .8) + 19.7);
       vec2 s = v + in_ * vec2(a * (.003 + .006 * d), b * (.004 + .009 * d)); s.y = clamp(s.y, shore(s.x) + .003, wall(s.x));
-      vec3 c = texture(pic, (s - lake.xy) / lake.zw).rgb; c *= 1. + a * .7; c += smoothstep(.1, .34, a + b * .3) * (vec3(.015, .028, .06) + c * .3); o = vec4(c * in_, in_);
+      vec3 c = texture(pic, (s - lake.xy) / lake.zw).rgb; c *= 1. + a * .7; c += smoothstep(.1, .34, a + b * .3) * (vec3(.015, .028, .06) + c * .3);
+      for (int i = 0; i < 4; i++) { float far_ = (v.x - lit[i].x) / (.05 + .03 * d); c += lit[i].yzw * exp(-far_ * far_) * (.16 + smoothstep(-.06, .3, a + b * .45)); } o = vec4(c * in_, in_);
     }`];
 
   const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
@@ -165,9 +166,13 @@
     if (abs(cv.width - w) > 1 || abs(cv.height - h) > 1) { cv.width = w; cv.height = h; gl.viewport(0, 0, cv.width, cv.height); } look();
   };
   const p = Object.fromEntries(names.map(n => [n, {}]));
+  const lit = new Float32Array(16), shining = () => { // the four brightest shells, from new-year-scene.js
+    const all = (window.beeWorld?.lights?.() || []).sort((a, b) => b.power - a.power); lit.fill(0);
+    all.slice(0, 4).forEach((l, i) => lit.set([l.x, ...l.colour.map(c => c * l.power * .7)], i * 4)); return lit;
+  };
   const draw = (s, dt, amp) => {
     const t = s % T; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    if (lake && !tall.matches) { gl.useProgram(water.p); gl.bindVertexArray(mesh); gl.bindTexture(gl.TEXTURE_2D, lake); gl.uniform4f(water.u.lake, ...LAKE); gl.uniform1f(water.u.t, s % 3600); gl.drawElements(gl.TRIANGLES, ids.length, gl.UNSIGNED_SHORT, 0); }
+    if (lake && !tall.matches) { gl.useProgram(water.p); gl.bindVertexArray(mesh); gl.bindTexture(gl.TEXTURE_2D, lake); gl.uniform4f(water.u.lake, ...LAKE); gl.uniform1f(water.u.t, s % 3600); gl.uniform4fv(water.u['lit[0]'], shining()); gl.drawElements(gl.TRIANGLES, ids.length, gl.UNSIGNED_SHORT, 0); }
     for (const n of names) { const q = p[n]; q.lean = q.head = q.fx = q.fy = q.sq = q.arm = 0; POSES[n](t, q); q.lean *= rad * amp; q.head *= rad * amp; q.arm *= rad * amp; q.fx *= amp; q.fy *= amp; q.sq *= amp; }
     const swing = TAU * s / T, U = body.u;
     const paint = name => {
