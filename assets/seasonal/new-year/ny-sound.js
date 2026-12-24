@@ -7,11 +7,11 @@
   const folder = document.currentScript.src.replace(/ny-sound\.js.*$/, 'am-thanh/');
   if (!AudioContext) return;
   const SOUNDS = {
-    phao: { files: ['phao-1', 'phao-2', 'phao-3'], gain: .1, gap: 420 },
-    so: { files: ['so-1', 'so-2', 'so-3', 'so-4'], gain: .13, gap: 45 },
-    den: { files: ['den'], gain: .07, gap: 260 },
-    bao: { files: ['bao'], gain: .12, gap: 260 },
-    bong: { files: ['bong'], gain: .05, gap: 90 }
+    phao: { files: ['phao-1', 'phao-2', 'phao-3'], gain: .045, gap: 420 },
+    so: { files: ['so-1', 'so-2', 'so-3', 'so-4'], gain: .06, gap: 45 },
+    den: { files: ['den'], gain: .035, gap: 260 },
+    bao: { files: ['bao'], gain: .055, gap: 260 },
+    bong: { files: ['bong'], gain: .025, gap: 90 }
   };
   const buffers = new Map(), last = {};
   let context, active = 0;

@@ -4,4 +4,4 @@ Music: original melody and arrangement written for this site, G major, 101 BPM, 
 Instruments: GeneralUser GS v2.0.3 by S. Christian Collins (free for music use, commercial too).
 am-thanh/so-1..4 (zither), den and bong (bells) are synthesized in code.
 am-thanh/phao-* and bao are built from the earshot catalogue (free to use, no credit needed).
-The -soft file is the same music at 0.09 volume, for browsers without Web Audio.
+The -soft file is the same music at 0.032 volume, for browsers without Web Audio.

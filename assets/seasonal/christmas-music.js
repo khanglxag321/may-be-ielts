@@ -5,7 +5,7 @@
   const normalSource = 'assets/seasonal/new-year/nhac-tet-pop-2027.mp3';
   const quietSource = 'assets/seasonal/new-year/nhac-tet-pop-2027-soft.mp3';
   const storageKey = 'maybe-christmas-music';
-  const normalGain = .07;
+  const normalGain = .025;
   const duckGain = .007;
   const connection = navigator.connection;
   let preference = null;
