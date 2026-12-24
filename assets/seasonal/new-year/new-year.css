@@ -25,7 +25,7 @@ body[data-season="new-year"] #hero.christmas-eve-hero .eve-family-image { object
 
 /* City lights sit behind the copy, so the lower left is dimmed; wide screens fade at both edges. */
 body[data-season="new-year"] #hero.christmas-eve-hero .eve-scene-visual::after {
-  background: linear-gradient(90deg, var(--ny-night) var(--eve-side-gap), #06121f00 calc(var(--eve-side-gap) + var(--eve-edge-blend)), #06121f00 calc(100% - var(--eve-side-gap) - var(--eve-edge-blend)), var(--ny-night) calc(100% - var(--eve-side-gap))), radial-gradient(ellipse 46% 44% at 6% 14%, #06121fb8, #06121f00), linear-gradient(to top right, #06121fb3 0%, #06121f73 12%, #06121f00 30%);
+  background: linear-gradient(90deg, var(--ny-night) var(--eve-side-gap), #06121f00 calc(var(--eve-side-gap) + var(--eve-edge-blend)), #06121f00 calc(100% - var(--eve-side-gap) - var(--eve-edge-blend)), var(--ny-night) calc(100% - var(--eve-side-gap))), radial-gradient(ellipse 31% 42% at 9% 52%, #06121fd9 0%, #06121fb8 50%, #06121f00 100%);
 }
 
 /* Fireworks may open behind the menu; this keeps its words readable. */
@@ -35,8 +35,8 @@ body[data-season="new-year"] .christmas-footer-greeting > .ny-greeting-lead { co
 body[data-season="new-year"] .christmas-footer-greeting > .ny-greeting-main { color: #ffd84d; }
 .ny-footer-icon { display: block; width: 20px; height: 20px; }
 
-/* The name takes the open sky, the buttons the wall, and the lit tower on the lake stays
-   clear between them. The stage is never taller than the window, so that sky is always there. */
+/* The copy is one block, centred beside the Bees; in the photograph the lit tower stands in
+   the gap between them, so the words never cover it. The stage is never taller than the window. */
 @media (min-width: 900px) and (min-height: 600px) {
   body[data-season="new-year"] #hero.christmas-eve-hero {
     --eve-image-width: min(100vw, 177.78svh);
@@ -44,15 +44,15 @@ body[data-season="new-year"] .christmas-footer-greeting > .ny-greeting-main { co
   }
   body[data-season="new-year"] #hero.christmas-eve-hero .eve-layered-scene { --eve-stage-width: min(100%, 177.78svh); }
   body[data-season="new-year"] #hero.christmas-eve-hero .eve-hero-layout {
-    align-items: stretch;
+    align-items: center;
     min-height: calc(100svh - var(--eve-nav-height) - clamp(8px, 2svh, 22px) - clamp(24px, 4.5svh, 48px));
   }
-  body[data-season="new-year"] #hero.christmas-eve-hero .eve-hero-copy { display: flex; flex-direction: column; width: max(400px, min(580px, 38vw)); margin-left: 0; }
+  body[data-season="new-year"] #hero.christmas-eve-hero .eve-hero-copy { display: flex; flex-direction: column; width: max-content; max-width: none; margin-left: calc(max(0px, (100vw - 177.78svh) / 2) * .5); padding: 0; }
   body[data-season="new-year"] #hero.christmas-eve-hero .hero-eyebrow { margin-bottom: clamp(2px, .8svh, 10px); }
-  body[data-season="new-year"] #hero.christmas-eve-hero .hero-title { font-size: clamp(48px, min(5.2vw, 9.6svh), 96px); }
+  body[data-season="new-year"] #hero.christmas-eve-hero .hero-title { font-size: clamp(40px, min(4.5vw, 8svh), 84px); }
   body[data-season="new-year"] #hero.christmas-eve-hero .hero-course-label { margin-top: clamp(6px, 1.4svh, 16px); }
-  body[data-season="new-year"] #hero.christmas-eve-hero .hero-slogan { display: block; margin-top: clamp(0px, .5svh, 6px); max-width: none; }
-  body[data-season="new-year"] #hero.christmas-eve-hero .hero-buttons { flex-flow: row nowrap; margin-top: auto; }
+  body[data-season="new-year"] #hero.christmas-eve-hero .hero-slogan { display: block; margin-top: clamp(0px, .5svh, 6px); max-width: calc(var(--eve-side-gap) * .5 + var(--eve-image-width) * .32 - 5vw); }
+  body[data-season="new-year"] #hero.christmas-eve-hero .hero-buttons { flex-flow: row nowrap; gap: 10px; margin-top: clamp(18px, 3.4svh, 34px); }
   body[data-season="new-year"] #hero.christmas-eve-hero .hero-buttons .btn { width: auto; white-space: nowrap; }
 }
 

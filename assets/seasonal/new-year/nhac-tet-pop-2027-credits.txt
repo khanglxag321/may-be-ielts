@@ -1,0 +1,7 @@
+Nhac Tet Pop 2027: MAYBE New Year background music and object sounds, prepared December 2026.
+Music: original melody and arrangement written for this site, G major, 101 BPM, 32 bars, about
+76 seconds, loops. An upbeat Tet pop instrumental; not a cover of an existing song.
+Instruments: GeneralUser GS v2.0.3 by S. Christian Collins (free for music use, commercial too).
+am-thanh/so-1..4 (zither), den and bong (bells) are synthesized in code.
+am-thanh/phao-* and bao are built from the earshot catalogue (free to use, no credit needed).
+The -soft file is the same music at 0.09 volume, for browsers without Web Audio.

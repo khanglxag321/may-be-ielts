@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   if (window.maybeChristmasMusic) return;
-  const normalSource = 'assets/seasonal/new-year/nhac-tet-2027.mp3';
-  const quietSource = 'assets/seasonal/new-year/nhac-tet-2027-soft.mp3';
+  const normalSource = 'assets/seasonal/new-year/nhac-tet-pop-2027.mp3';
+  const quietSource = 'assets/seasonal/new-year/nhac-tet-pop-2027-soft.mp3';
   const storageKey = 'maybe-christmas-music';
   const normalGain = .07;
   const duckGain = .007;
