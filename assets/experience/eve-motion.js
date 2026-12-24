@@ -16,7 +16,7 @@
   if (line && now() >= vn('2027-01-03')) { line.removeAttribute('id'); /* the 2027 countdown lets go of it */ const n = Math.ceil((TET - now()) / 864e5); line.textContent = n > 0 ? `Còn ${n} ngày nữa là Tết Đinh Mùi.` : 'Chúc mừng năm mới Đinh Mùi.'; }
 
   const net = navigator.connection || {};
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || net.saveData || /2g|3g/.test(net.effectiveType || '')) return; // the picture stays
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || net.saveData || /2g/.test(net.effectiveType || '')) return; // the picture stays. Not for '3g': browsers guess that now and then on good lines
 
   /* ---- where everything is. Bees move in the 1920 x 1080 space of the wide photograph; the atlas keeps the pixels of the original ---- */
   const { sin, cos, PI, exp, min, max, abs, random } = Math, TAU = 2 * PI, T = 10.32, ATLAS = [2048, 1192];
