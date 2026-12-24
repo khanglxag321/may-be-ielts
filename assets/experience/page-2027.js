@@ -127,77 +127,127 @@
   ab.forEach((b, i) => b.addEventListener('click', () => { ask(i); if (innerWidth < 1000) chat.querySelector('.p27-win').scrollIntoView({ block: 'center', behavior: 'smooth' }); })); ask(0);
   faq.classList.add('p27-on'); faq.querySelector('.faq-list').after(chat);
 
-  /* Registration: one big ticket. The teachers' Bees stand on its edge, the classes are cards, the stub fills itself in.
+  /* Registration: one ticket. The list picks class and teacher in one press, the Bees on the edge narrow it to one teacher, the stub takes the student's details.
      The two selects stay in the form (hidden) and keep the values that are sent. */
-  const reg = q('#register'), form = q('#registrationForm'), teacher = q('#registerTeacher'), course = q('#course'), box = id => q('#' + id).closest('.form-group'); reg.classList.add('en-on');
-  const BEE = { bach: '100% 50%', nhi: '100% 0%', khang: '0% 0%', cici: '50% 0%', kem: '0% 100%', 'binh-an': '0% 50%' }, LABEL = { 'Lan Trinh': 'Cici' };
-  const cast = make('en-cast', ''), body = make('en-body', ''), stub = make('en-stub', `<p class="en-brand">may(be)ielts.</p><dl><div><dt>Học viên</dt><dd data-f="name"></dd></div><div class="en-day"><dt>Khai giảng</dt><dd data-f="day"></dd></div><div><dt>Lịch học</dt><dd data-f="when"></dd></div><div><dt>Lớp</dt><dd data-f="code"></dd></div><div><dt>Học phí</dt><dd data-f="fee"></dd></div></dl>`), ticket = make('en-ticket', '');
-  const cards = make('en-cards', ''), swap = make('en-swap', '<button type="button">Đổi lớp khác</button>'), fields = make('en-fields', ''), old = form.querySelector('.register-course-fields');
-  cast.setAttribute('role', 'group'); cast.setAttribute('aria-label', 'Chọn giáo viên'); cards.setAttribute('role', 'group'); cards.setAttribute('aria-label', 'Chọn lớp'); teacher.tabIndex = course.tabIndex = -1; swap.firstChild.addEventListener('click', () => picked(false));
-  q('.register-copy > .section-subtitle').replaceWith(make('en-ways', '<p>Có 2 cách đăng ký, em chọn một cách là đủ:</p><div><b>Gửi form bên dưới</b><span>Team nhận thông tin rồi chủ động nhắn em.</span></div><a href="#enrollment-guide"><b>Nhắn thẳng cho giáo viên</b><span>Không cần gửi form.</span></a>'));
-  const cue = make('en-cue', '<p></p><svg viewBox="0 0 120 74" aria-hidden="true"><path d="M4 16C46 2 96 12 100 62M84 46l16 18 14-20"/></svg>'), step = (n, text) => { const h = document.createElement('h3'); h.className = 'en-step'; h.innerHTML = `<b>${n}</b>${text}`; return h; };
-  ['name', 'phone', 'fb-link', 'email'].forEach(id => fields.append(box(id)));
-  body.append(old, step(2, 'Chọn lớp'), cards, swap, q('#registerScheduleNotice'), step(3, 'Điền thông tin của em'), fields, form.querySelector('.register-form-note')); old.classList.add('en-real'); old.append(...old.querySelectorAll('label, select'));
-  stub.append(q('#registerSubmitButton'), q('#registerStatus')); ticket.append(body, stub); form.prepend(cue, cast, ticket); const guide = q('#enrollment-guide'); reg.querySelector('.register-layout').after(guide); q('.enrollment-contact').remove();
-  form.querySelector('.register-form-note').textContent = 'Gửi xong là được rồi, em không cần nhắn thêm. Team sẽ liên hệ qua Facebook hoặc Zalo để tư vấn và hướng dẫn em đặt cọc.';
-  /* The other way: write to the teacher. The links are the ones on the teachers' own cards. */
-  guide.querySelector('h3').textContent = 'Cách khác: nhắn thẳng cho giáo viên';
-  const direct = make('en-direct', [['bach', 'Hồ Bách'], ['nhi', 'Tuệ Nhi'], ['khang', 'Gia Khang'], ['cici', 'Cici'], ['quynh', 'Kem']].map(([id, name]) => {
-    const links = [['facebook.com', 'Facebook'], ['zalo.me', 'Zalo']].map(([host, label]) => { const a = q(`#teacher-${id} a[href*="${host}"]`); return a ? `<a href="${a.href}" target="_blank" rel="noopener noreferrer" aria-label="${label} của ${name}">${label}</a>` : ''; }).join('');
-    return links && `<div style="--bee:${BEE[id === 'quynh' ? 'kem' : id]}"><i aria-hidden="true"></i><b>${name}</b><span>${links}</span></div>`;
-  }).join('')), lead = document.createElement('p'); lead.className = 'en-lead'; lead.textContent = 'Em đã gửi form ở trên thì bỏ qua phần này. Còn nếu muốn trao đổi trực tiếp, em nhắn cho giáo viên theo 4 bước:';
-  guide.querySelector('h3').after(lead); guide.append(direct);
+  const reg = q('#register'), form = q('#registrationForm'), teacher = q('#registerTeacher'), course = q('#course'), guide = q('#enrollment-guide'), st = q('#registerStatus'), box = id => q('#' + id).closest('.form-group'); reg.classList.add('en-on');
+  const TEAM = { bach: ['Hồ Bách', '100% 50%', 'bach'], nhi: ['Tuệ Nhi', '100% 0%', 'nhi'], khang: ['Gia Khang', '0% 0%', 'khang'], cici: ['Cici', '50% 0%', 'cici'], kem: ['Kem', '0% 100%', 'quynh'] }, LEVEL = { bach: 'Master Writing 6.5 → 7.5+', nhi: 'Writing 6.0 → 7.0–7.5+', khang: 'Writing 5.0 → 6.5–7.0+' }; // the schedule's own headings
+  const esc = v => String(v ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), key = v => MaybeSchedule.teacher(v), nameOf = v => TEAM[key(v)]?.[0] || v, WAIT = 'Chờ lịch mới | ';
+  const step = (n, text) => { const h = document.createElement('h3'); h.className = 'en-step'; h.innerHTML = `<b>${n}</b>${text}`; return h; };
+
+  /* Two ways, one is enough: a real switch, so only one of them is ever on screen */
+  const ways = make('en-ways', '<p id="en-ways">Có 2 cách đăng ký, em chọn một cách là đủ:</p><div role="tablist" aria-labelledby="en-ways"><button type="button" role="tab" id="en-tab-form" aria-controls="en-form"><b>Gửi form</b><span>Team nhắn em trước</span></button><button type="button" role="tab" id="en-tab-chat" aria-controls="enrollment-guide"><b>Nhắn giáo viên</b><span>Không cần gửi form</span></button></div>');
+  const tabs = [...ways.querySelectorAll('button')], panels = [form.parentNode, guide]; panels[0].id = 'en-form';
+  const way = n => tabs.forEach((t, i) => { t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1; panels[i].hidden = i !== n; });
+  panels.forEach((p, i) => { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); });
+  tabs.forEach((t, i) => { t.addEventListener('click', () => way(i)); t.addEventListener('keydown', e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); way(1 - i); tabs[1 - i].focus(); } }); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href="#register"], a[href="#enrollment-guide"]'); if (!a) return; const chat = a.hash !== '#register'; way(+chat); if (chat) { e.preventDefault(); reg.scrollIntoView({ behavior: 'smooth' }); } });
+  q('.register-copy > .section-subtitle').replaceWith(ways); way(+(location.hash === '#enrollment-guide'));
+
+  const cast = make('en-cast', ''), body = make('en-body', ''), stub = make('en-stub', ''), ticket = make('en-ticket', ''), note = make('en-note', ''), cards = make('en-cards', ''), swap = make('en-swap', '<button type="button">Đổi lớp khác</button>'), face = make('en-face', ''), fields = make('en-fields', ''), old = form.querySelector('.register-course-fields');
+  const pass = make('en-stub', `<p class="en-brand">may(be)ielts.</p><dl><div><dt>Học viên</dt><dd data-f="name"></dd></div><div class="en-day"><dt>Khai giảng</dt><dd data-f="day"></dd></div><div><dt>Lịch học</dt><dd data-f="when"></dd></div><div><dt>Lớp</dt><dd data-f="code"></dd></div><div><dt>Học phí</dt><dd data-f="fee"></dd></div></dl>`); // the stub that comes back stamped
+  cast.setAttribute('role', 'group'); cast.setAttribute('aria-label', 'Xem lớp theo giáo viên'); cards.setAttribute('role', 'group'); cards.setAttribute('aria-label', 'Chọn lớp'); face.setAttribute('aria-live', 'polite'); teacher.tabIndex = course.tabIndex = -1;
+  ['name', 'phone', 'fb-link', 'email'].forEach(id => fields.append(box(id))); old.classList.add('en-real'); old.append(...old.querySelectorAll('label, select'));
+  body.append(old, step(1, 'Chọn lớp'), note, cards, swap, q('#registerScheduleNotice')); const after = form.querySelector('.register-form-note'); after.textContent = 'Gửi xong là được rồi, em không cần nhắn thêm. Team sẽ liên hệ qua Facebook hoặc Zalo để tư vấn và hướng dẫn em đặt cọc.';
+  stub.append(face, step(2, 'Thông tin của em'), fields, q('#registerSubmitButton'), st, after); ticket.append(body, stub); form.prepend(cast, ticket);
+
   const picked = on => reg.classList.toggle('en-picked', on);
-  let chose = false; sheet.querySelector('.cf-choose').addEventListener('click', () => { chose = true; });
+  let chose = false; sheet.querySelector('.cf-choose').addEventListener('click', () => { chose = true; way(0); });
   sheet.addEventListener('close', () => setTimeout(() => { // the class is already chosen: land on the ticket
-    if (!chose) return; chose = false; picked(!!course.value); fill();
+    if (!chose) return; chose = false; only = ''; picked(!!course.value); deal();
     if (innerWidth <= 1000) ticket.scrollIntoView({ block: 'start', behavior: 'instant' }); // a long smooth scroll is slow on weak phones
   }, 60));
 
-  const esc = v => String(v ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
-  const rowOf = v => registrationRows.find(r => MaybeSchedule.normalizeCode(r.MaLop) + ' | ' + r.GiangVien === v), startOf = r => MaybeSchedule.date(r.KhaiGiang, MaybeSchedule.parse(r.MaLop)?.month) || '', dot = iso => dm(iso).replace('/', '.');
-  const when = r => r.LichHoc.replace(/:00/g, '').replace(/ \+ Thứ /g, ' + ').replace(' (', ', ').replace(')', '').replace(/ (AM|PM) - /, ' - ');
+  const small = matchMedia('(max-width: 600px)'), valueOf = r => MaybeSchedule.normalizeCode(r.MaLop) + ' | ' + r.GiangVien, rowOf = v => registrationRows.find(r => valueOf(r) === v), startOf = r => MaybeSchedule.date(r.KhaiGiang, MaybeSchedule.parse(r.MaLop)?.month) || '', dot = iso => dm(iso).replace('/', '.'), dayOf = r => startOf(r) ? dot(startOf(r)) : r.KhaiGiang;
+  const when = r => r.LichHoc.replace(/:00/g, '').replace(/ \+ Thứ /g, ' + ').replace(' (', ', ').replace(')', '').replace(/ (AM|PM) - /, ' - '), level = r => /^MBSpeak/i.test(r.MaLop) ? 'Speaking 5.0 → 6.5–7.0+' : LEVEL[key(r.GiangVien)] || 'Writing', skill = r => level(r).match(/^\D+/)[0].trim();
+  let only = '', all = false, shown = '', shownFace = '';
   const fill = () => {
-    const row = rowOf(course.value), wait = course.value.startsWith('Chờ lịch mới | '), fee = row && priceOf(row), who = LABEL[teacher.value] || teacher.value, start = row && startOf(row);
-    const v = { name: q('#name').value.trim(), day: wait ? 'Báo em khi có lịch' : row && (start ? dot(start) : row.KhaiGiang), when: row && when(row), code: wait ? `Lớp mới của ${who}` : row && `${MaybeSchedule.normalizeCode(row.MaLop)}, ${who}`, fee: row && (fee ? vnd(fee.deal ? fee.lowest : fee.original) : row.HocPhiGoc) };
-    const empty = { name: 'Tên của em', day: 'Chưa chọn lớp' };
+    const row = rowOf(course.value), wait = course.value.startsWith(WAIT), fee = row && priceOf(row), who = nameOf(teacher.value), price = row && (fee ? vnd(fee.deal ? fee.lowest : fee.original) : row.HocPhiGoc), till = fee?.deal && fee.earlyIso < startOf(row) ? dm(fee.earlyIso) : ''; // a deadline after the first lesson would only confuse
     if (!row) picked(false); // the class filled up or the form was sent
-    ticket.dataset.t = teacher.value ? MaybeSchedule.teacher(teacher.value) : ''; stub.classList.toggle('en-long', !row);
-    stub.querySelectorAll('[data-f]').forEach(d => { const k = d.dataset.f; d.textContent = v[k] || empty[k] || ''; d.classList.toggle('no', !v[k]); d.parentNode.hidden = !d.textContent; });
-    if (fee?.deal) stub.querySelector('[data-f="fee"]').innerHTML += ` <s>${vnd(fee.original)}</s><small>Ưu đãi đến hết ${dm(fee.earlyIso)}</small>`;
-    cast.classList.toggle('some', !!teacher.value); cue.classList.toggle('done', !!teacher.value); cue.hidden = teacher.disabled; cue.firstChild.innerHTML = teacher.value ? `<b>1</b>Em chọn ${esc(who)}. Muốn đổi thì bấm bé khác.` : '<b>1</b>Bấm vào một bé Bee để chọn giáo viên'; [cast, cards].forEach((g, n) => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', !!b.dataset.v && b.dataset.v === [teacher, course][n].value)));
+    ticket.dataset.t = row || wait ? key(teacher.value) : only ? key(only) : '';
+    const html = row ? `<b>${esc(dayOf(row))}</b><p><strong>${skill(row)}, ${esc(who)}</strong>${esc(when(row))}<br>${esc(price)}${till ? ` đến hết ${till}` : ''}</p>` : wait ? `<p><strong>Chờ lớp mới của ${esc(who)}</strong>Có lịch, giáo viên sẽ báo em.</p>` : '<p><strong>Vé của em đang trống</strong>Em chọn một lớp trong danh sách nhé.</p>';
+    if (html !== shownFace) { shownFace = html; face.innerHTML = html; face.classList.remove('in'); void face.offsetWidth; face.classList.toggle('in', !!(row || wait)); }
+    const v = { name: q('#name').value.trim(), day: wait ? 'Báo em khi có lịch' : row && dayOf(row), when: row && when(row), code: wait ? `Lớp mới của ${who}` : row && `${MaybeSchedule.normalizeCode(row.MaLop)}, ${who}`, fee: price };
+    pass.classList.toggle('en-long', !row); pass.querySelectorAll('[data-f]').forEach(d => { d.textContent = v[d.dataset.f] || ''; d.parentNode.hidden = !d.textContent; });
+    if (fee?.deal) pass.querySelector('[data-f="fee"]').innerHTML += ` <s>${vnd(fee.original)}</s>${till ? `<small>Ưu đãi đến hết ${till}</small>` : ''}`;
+    cards.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === course.value));
+    cast.classList.toggle('some', !!only); cast.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.v === only); b.classList.toggle('on', b.dataset.v === (only || teacher.value)); });
+    line.textContent = `Em chào thầy cô ạ. ${row ? `Em muốn đăng ký lớp ${skill(row)} khai giảng ngày ${dayOf(row).replace('.', '/')} (${when(row)}), nhờ mình hướng dẫn em đặt cọc với ạ.` : 'Em muốn tìm lớp IELTS phù hợp với mình, nhờ mình tư vấn giúp em với ạ.'}`;
   };
-  const deal = () => { // the classes of this teacher, the nearest first
-    const list = registrationRows.filter(r => String(r.GiangVien).trim() === teacher.value).sort((a, b) => startOf(a).localeCompare(startOf(b)));
-    const both = new Set(list.map(r => /^MBSpeak/i.test(r.MaLop))).size > 1;
-    cards.innerHTML = !teacher.value ? `<p>${teacher.disabled ? '' : 'Em bấm vào một bé Bee ở trên, các lớp còn chỗ sẽ hiện ra ở đây.'}</p>` : list.map(r => {
-      const p = priceOf(r), left = parseSlotNumber(r.TongSlot) - parseSlotNumber(r.HocVien), iso = startOf(r);
-      return `<button type="button" data-v="${esc(MaybeSchedule.normalizeCode(r.MaLop) + ' | ' + r.GiangVien)}"><b>${iso ? dot(iso) : esc(r.KhaiGiang)}</b><span>${both ? `<q>${/^MBSpeak/i.test(r.MaLop) ? 'Speaking' : 'Writing'}</q> ` : ''}${esc(when(r))}</span><em>${p ? p.deal ? `${vnd(p.lowest)} <s>${vnd(p.original)}</s>` : vnd(p.original) : esc(r.HocPhiGoc)}</em><small${left <= 3 ? ' class="few"' : ''}>${left <= 3 ? 'Chỉ còn' : 'Còn'} ${left} chỗ</small></button>`;
-    }).join('') || `<p>${LABEL[teacher.value] || teacher.value} chưa có lớp mở. Em cứ gửi thông tin, có lịch mới giáo viên sẽ báo em.</p>`; fill();
+  const card = r => {
+    const p = priceOf(r), left = parseSlotNumber(r.TongSlot) - parseSlotNumber(r.HocVien);
+    return `<button type="button" data-v="${esc(valueOf(r))}" data-t="${key(r.GiangVien)}"><b>${esc(dayOf(r))}</b><span class="en-c"><strong>${level(r)}</strong><span><q>${esc(nameOf(r.GiangVien))}</q>, ${esc(when(r))}</span></span><span class="en-p"><strong>${p ? vnd(p.deal ? p.lowest : p.original) : esc(r.HocPhiGoc)}</strong>${p?.deal ? `<s>${vnd(p.original)}</s>` : ''}</span><span class="en-s${left <= 3 ? ' few' : ''}">${left <= 3 ? 'Chỉ còn' : 'Còn'} ${left} chỗ</span><i aria-hidden="true"></i></button>`;
   };
-  const people27 = () => { cast.innerHTML = [...teacher.options].filter(o => o.value).map((o, i) => `<button type="button" data-v="${o.value}" data-t="${MaybeSchedule.teacher(o.value)}" style="--bee:${BEE[MaybeSchedule.teacher(o.value)] || BEE.bach};--i:${i}"><i aria-hidden="true"></i><span>${o.value === 'Quỳnh Kem' ? 'Kem' : LABEL[o.value] || o.value}</span></button>`).join(''); deal(); };
+  const deal = () => { // the nearest classes first; one teacher's classes on top when a Bee is pressed
+    const list = registrationRows.slice().sort((a, b) => startOf(a).localeCompare(startOf(b))), room = small.matches ? 4 : 6, mine = only ? list.filter(r => String(r.GiangVien).trim() === only) : [], who = nameOf(only);
+    const cut = (from, n) => from.filter((r, i) => i < n || valueOf(r) === course.value); let html = '';
+    if (teacher.disabled) html = q('#registerScheduleNotice').hidden ? '<p>Đang tải các lớp còn chỗ…</p>' : '';
+    else if (!only) html = cut(list, all ? list.length : room).map(card).join('') + (list.length > room ? `<button type="button" class="en-more" aria-expanded="${all}">${all ? 'Thu gọn danh sách' : `Xem cả ${list.length} lớp còn chỗ`}</button>` : '');
+    else {
+      html = mine.map(card).join('') || `<button type="button" class="en-wait" data-v="${esc(WAIT + only)}" data-t="${key(only)}"><span class="en-c"><strong>${esc(who)} chưa có lớp mở</strong><span>Chọn mục này, có lịch mới giáo viên sẽ báo em.</span></span><i aria-hidden="true"></i></button>`;
+      const others = small.matches ? [] : cut(list.filter(r => !mine.includes(r)), Math.max(0, room - Math.max(1, mine.length))); if (others.length) html += `<p class="en-else">Lớp của giáo viên khác</p>${others.map(card).join('')}`;
+    }
+    if (html !== shown) { shown = html; cards.innerHTML = html; }
+    const tell = teacher.disabled ? '' : only ? `Đang xem lớp của ${esc(who)}. <button type="button">Xem tất cả</button>` : 'Bấm một bé Bee để xem riêng lớp của giáo viên đó.'; if (note.innerHTML !== tell) note.innerHTML = tell; fill();
+  };
   const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
-  cast.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.v !== teacher.value) set(teacher, b.dataset.v); });
-  cards.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(course, b.dataset.v); });
-  let asked = ''; const st = q('#registerStatus');
-  form.addEventListener('change', () => { if (asked && st.textContent === asked) { st.textContent = ''; st.className = 'register-status'; } asked = ''; });
-  [teacher, course].forEach(el => el.addEventListener('invalid', e => { // say it in words next to the button, and show where
-    e.preventDefault(); if (el === course && !teacher.value) return; st.textContent = teacher.value ? 'Em chọn một lớp trước khi gửi nhé.' : 'Em chọn giáo viên và lớp trước khi gửi nhé.'; st.className = 'register-status is-error'; asked = st.textContent;
-    (teacher.value ? cards : cast).scrollIntoView({ block: 'center', behavior: 'smooth' });
-  }));
-  form.addEventListener('input', fill); form.addEventListener('change', () => queueMicrotask(fill)); form.addEventListener('reset', () => setTimeout(deal));
-  new MutationObserver(people27).observe(teacher, { childList: true }); new MutationObserver(deal).observe(course, { childList: true }); people27();
+  const choose = v => { const who = v.startsWith(WAIT) ? v.slice(WAIT.length) : String(rowOf(v)?.GiangVien || '').trim(); if (teacher.value !== who) set(teacher, who); set(course, v); };
+  const browse = v => { only = v; all = false; if (v && !teacher.value && !registrationRows.some(r => String(r.GiangVien).trim() === v)) choose(WAIT + v); else if (course.value.startsWith(WAIT) && course.value !== WAIT + v) set(teacher, ''); deal(); };
+  cast.addEventListener('click', e => { const b = e.target.closest('button'); if (b) browse(b.dataset.v === only ? '' : b.dataset.v); });
+  note.addEventListener('click', e => { if (e.target.closest('button')) { browse(''); cards.querySelector('button')?.focus({ preventScroll: true }); } });
+  cards.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v) return choose(b.dataset.v); all = !all; deal(); cards.querySelector('.en-more')?.focus({ preventScroll: all }); });
+  swap.firstChild.addEventListener('click', () => { picked(false); deal(); });
 
-  /* A tick when a field looks right, a hint when it does not. Only a hint: the form's own rules decide. */
-  const LOOK = { name: [v => v.length > 1, ''], phone: [v => v.replace(/\D/g, '').length > 8, 'Số này hình như còn thiếu, em xem lại nhé.'], 'fb-link': [v => !!normalizeFacebookLink(v), 'Em mở trang cá nhân trên Facebook, bấm dấu ba chấm rồi sao chép liên kết và dán vào đây.'], email: [v => /^\S+@\S+\.\S+$/.test(v), 'Email chưa đúng, ví dụ ten@gmail.com.'] };
-  for (const [id, [good, say]] of Object.entries(LOOK)) {
-    const f = q('#' + id), g = box(id), hint = document.createElement('small'); hint.id = id + '-hint'; hint.setAttribute('aria-live', 'polite'); g.append(hint); f.setAttribute('aria-describedby', hint.id);
-    const look = ask => { const v = f.value.trim(), ok = !!v && good(v); g.classList.toggle('ok', ok); if (ok || !v && !ask) hint.textContent = ''; else if (ask) hint.textContent = say; };
-    f.addEventListener('input', () => look(false)); f.addEventListener('change', () => look(true)); f.addEventListener('blur', () => look(!!f.value.trim())); if (id === 'fb-link') f.addEventListener('focus', () => look(true)); form.addEventListener('reset', () => setTimeout(look));
+  /* The other way: write to the teacher. The links are the ones on the teachers' own cards. */
+  const line = document.createElement('blockquote'), copy = document.createElement('button'), direct = make('en-direct', Object.entries(TEAM).map(([t, [name, bee, id]], i) => {
+    const links = [['facebook.com', 'Facebook'], ['zalo.me', 'Zalo']].map(([host, label]) => { const a = q(`#teacher-${id} a[href*="${host}"]`); return a ? `<a href="${esc(a.href)}" target="_blank" rel="noopener noreferrer" aria-label="${label} của ${name}">${label}</a>` : ''; }).join('');
+    return links && `<div data-t="${t}" style="--bee:${bee};--i:${i}"><i aria-hidden="true"></i><b>${name}</b><span>${links}</span></div>`;
+  }).join('')), talk = make('en-body', ''), steps = make('en-stub', ''), slate = make('en-ticket', ''), hint = document.createElement('p');
+  copy.type = 'button'; copy.textContent = 'Sao chép tin nhắn'; copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(line.textContent); copy.textContent = 'Đã sao chép, em dán vào tin nhắn nhé'; }
+    catch { getSelection().selectAllChildren(line); copy.textContent = 'Em sao chép phần đang được bôi nhé'; }
+    setTimeout(() => { copy.textContent = 'Sao chép tin nhắn'; }, 3500);
+  });
+  hint.className = 'en-hint'; hint.textContent = 'Em đã gửi form rồi thì không cần nhắn thêm.'; const lost = document.createElement('h4'); lost.textContent = 'Chưa biết nhắn gì? Em dùng câu này nhé.'; talk.append(lost, line, copy, hint);
+  guide.querySelector('h3').textContent = 'Đăng ký qua tin nhắn có 4 bước'; steps.append(guide.querySelector('h3'), guide.querySelector('ol')); slate.append(talk, steps); guide.replaceChildren(direct, slate); reg.querySelector('.register-layout').after(guide);
+
+  /* Fields: a tick when one looks right, plain words when it does not. The form's own rules still decide what is sent. */
+  const own = 'Chưa có link? <a href="https://www.facebook.com/me" target="_blank" rel="noopener noreferrer">Mở trang của em</a>, sao chép địa chỉ rồi dán.';
+  const LOOK = {
+    name: ['họ tên', v => v.length > 1, 'Em điền họ tên nhé.'], phone: ['số điện thoại', v => v.replace(/\D/g, '').length > 8, 'Số còn thiếu, em xem lại nhé.'],
+    'fb-link': ['link Facebook', v => { const l = normalizeFacebookLink(v); return !!l && !/^\/(me|home\.php)?\/?$/.test(new URL(l).pathname); }, 'Đây chưa phải link trang cá nhân. Link đúng có dạng facebook.com/ten-cua-em.', own], email: ['email', v => /^\S+@\S+\.\S+$/.test(v), 'Email chưa đúng, ví dụ ten@gmail.com.']
+  };
+  const looks = {}, KEEP = 'maybe:form', typed = Object.keys(LOOK), keep = () => { try { sessionStorage.setItem(KEEP, JSON.stringify([course.value, ...typed.map(id => q('#' + id).value)])); } catch { /* private mode */ } };
+  for (const [id, [what, good, wrong, idle = '']] of Object.entries(LOOK)) {
+    const f = q('#' + id), g = box(id), tip = document.createElement('small'); tip.id = id + '-hint'; tip.innerHTML = idle; tip.setAttribute('aria-live', 'polite'); g.append(tip); f.setAttribute('aria-describedby', tip.id);
+    const look = looks[id] = strict => { const v = f.value.trim(), ok = !!v && good(v), bad = strict && !ok; g.classList.toggle('ok', ok); g.classList.toggle('bad', bad); f.setAttribute('aria-invalid', bad); const text = bad ? v ? wrong : `Em điền ${what} nhé.` : idle; if (tip.dataset.s !== text) { tip.dataset.s = text; tip.innerHTML = text; } };
+    f.addEventListener('input', () => { look(false); keep(); }); f.addEventListener('blur', () => look(!!f.value.trim()));
   }
+  if (navigator.clipboard?.readText) { // phones: one press instead of holding the field
+    const f = q('#fb-link'), b = document.createElement('button'); b.type = 'button'; b.className = 'en-paste'; b.textContent = 'Dán link'; f.after(b);
+    b.addEventListener('click', async () => { f.focus(); try { const t = (await navigator.clipboard.readText()).trim(); if (t) { f.value = t.slice(0, 500); f.dispatchEvent(new Event('input', { bubbles: true })); looks['fb-link'](true); } } catch { /* not allowed here: the field has the focus, the student pastes by hand */ } });
+  }
+  /* What is missing, said once next to the button; the page goes to the first gap */
+  let lack = null, asked = '';
+  form.addEventListener('invalid', e => { e.preventDefault(); if (!lack) { lack = new Set(); setTimeout(() => {
+    const miss = [...lack], none = miss.includes(teacher) || miss.includes(course), gap = miss.filter(f => LOOK[f.id]); lack = null; gap.forEach(f => looks[f.id](true));
+    const empty = [none && 'lớp muốn học', ...gap.filter(f => f.validity.valueMissing).map(f => LOOK[f.id][0])].filter(Boolean);
+    st.textContent = asked = empty.length ? `Em còn thiếu ${empty.join(', ')}.` : 'Em xem lại ô đang báo lỗi nhé.'; st.className = 'register-status is-error';
+    if (none) { cards.classList.remove('ask'); void cards.offsetWidth; cards.classList.add('ask'); cards.scrollIntoView({ block: innerWidth > 980 ? 'nearest' : 'center', behavior: 'smooth' }); } else gap[0]?.focus();
+  }); } lack.add(e.target); }, true);
+  const calm = () => { if (asked && st.textContent === asked) { st.textContent = ''; st.className = 'register-status'; } asked = ''; };
+
+  form.addEventListener('input', () => { calm(); fill(); }); form.addEventListener('change', () => { calm(); queueMicrotask(() => { fill(); keep(); }); });
+  form.addEventListener('reset', () => setTimeout(() => { only = ''; all = false; try { sessionStorage.removeItem(KEEP); } catch { /* private mode */ } typed.forEach(id => looks[id](false)); deal(); }));
+  /* Leaving for the Facebook app can make a phone reload this page: what was typed comes back. Kept in this tab only, gone once it is sent or the tab is closed. */
+  let back = ''; try { const s = JSON.parse(sessionStorage.getItem(KEEP) || '[]'); back = s[0] || ''; typed.forEach((id, i) => { const f = q('#' + id); if (s[i + 1] && !f.value) { f.value = s[i + 1]; looks[id](false); } }); } catch { /* nothing kept */ }
+  const people27 = () => {
+    cast.innerHTML = [...teacher.options].filter(o => o.value).map((o, i) => `<button type="button" data-v="${esc(o.value)}" data-t="${key(o.value)}" style="--bee:${(TEAM[key(o.value)] || TEAM.bach)[1]};--i:${i}"><i aria-hidden="true"></i><span>${esc(nameOf(o.value))}</span></button>`).join('');
+    if (back && !teacher.disabled) { const v = back; back = ''; if (!course.value && rowOf(v)) choose(v); } deal();
+  };
+  new MutationObserver(people27).observe(teacher, { childList: true }); new MutationObserver(deal).observe(course, { childList: true }); new MutationObserver(deal).observe(q('#registerScheduleNotice'), { attributes: true, attributeFilter: ['hidden'] }); small.addEventListener('change', deal); people27();
 
   /* Sent: the stub tears off and comes back stamped */
   const done = q('#registerSuccessDialog'), slip = make('en-slip', ''); done.classList.add('en-done'); done.firstElementChild.prepend(slip); let sent = '';
-  form.addEventListener('submit', () => { sent = `<div class="en-stub ${stub.className.includes('en-long') ? 'en-long' : ''}">${stub.querySelector('.en-brand').outerHTML}${stub.querySelector('dl').outerHTML}</div>`; slip.dataset.t = ticket.dataset.t; }, true);
+  form.addEventListener('submit', () => { fill(); sent = pass.outerHTML; slip.dataset.t = ticket.dataset.t; }, true);
   document.addEventListener('maybe:registration-accepted', () => { slip.innerHTML = sent + '<strong>Đã gửi</strong>'; });
 })();
