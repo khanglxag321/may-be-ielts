@@ -110,7 +110,7 @@
   line-height: 1.6;
   text-decoration: none;
   text-underline-offset: 5px;
-  transition: color 160ms ease;
+  transition: color 160ms ease, transform 200ms ease;
 }
 
 .christmas-footer-links [data-season-icon] {
@@ -146,7 +146,7 @@
   text-decoration: none !important;
 }
 
-.christmas-footer-tools > button:hover { color: #fff !important; text-decoration: underline !important; text-underline-offset: 5px; }
+.christmas-footer-tools > button:hover { color: #fff !important; }
 
 .christmas-footer-bottom {
   display: flex;
@@ -195,7 +195,8 @@
   .christmas-footer-links a:hover,
   .christmas-footer-top-link:hover {
     color: #fff;
-    text-decoration: underline;
+    text-decoration: none;
+    transform: translateX(5px);
   }
 }
 

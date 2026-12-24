@@ -68,15 +68,18 @@ const server=http.createServer((req,res)=>{
    assert.equal(scheduleCalls,2);assert.equal(await page.locator('#registerScheduleNotice').isVisible(),false);
    await page.locator('#registerTeacher').selectOption('Hồ Bách');
    assert.equal(await page.locator('#course option').count(),2,'full class must not be offered');
-   await page.locator('#registerTeacher').selectOption('Bình An');
-   assert.deepEqual(await page.locator('#course option').allTextContents(),['Chọn lớp','MBWrite09 dec26 · Thứ 2 + 5 (8:00 PM - 10:00 PM)']);
+   assert.deepEqual(await page.locator('#registerTeacher option').allTextContents(),['Chọn giáo viên','Hồ Bách','Tuệ Nhi','Gia Khang','Lan Trinh','Quỳnh Kem'],'Bình An teaches 1on1 only');
+   await page.locator('#registerTeacher').selectOption('Gia Khang');
+   assert.equal(await page.locator('#course').inputValue(),'Chờ lịch mới | Gia Khang','a teacher without a class takes a waiting-list request');
+   await page.locator('#registerTeacher').selectOption('Tuệ Nhi');
+   assert.deepEqual(await page.locator('#course option').allTextContents(),['Chọn lớp','MBWrite02 dec26 · Thứ 2 + 5 (8:00 PM - 10:00 PM)']);
    const fill=async(facebook='facebook.com/test.student')=>{
     await page.locator('#name').fill('  Form regression test  ');
     await page.locator('#fb-link').fill(facebook);
     await page.locator('#email').fill('registration-test@example.com');
     await page.locator('#phone').fill(' 0900000000 ');
-    await page.locator('#registerTeacher').selectOption('Bình An');
-    await page.locator('#course').selectOption('MBWrite09 dec26 | Bình An');
+    await page.locator('#registerTeacher').selectOption('Tuệ Nhi');
+    await page.locator('#course').selectOption('MBWrite02 dec26 | Tuệ Nhi');
    };
    await fill('https://example.com/not-facebook');
    await page.locator('#registerSubmitButton').click();
@@ -104,8 +107,8 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>document.querySelector('#registerStatus').classList.contains('is-error'));
     assert.equal(posts.length,before+1);
     assert.equal(await page.locator('#name').inputValue(),'  Form regression test  ',`${mode}: keep inputs`);
-    assert.equal(await page.locator('#registerTeacher').inputValue(),'Bình An');
-    assert.equal(await page.locator('#course').inputValue(),'MBWrite09 dec26 | Bình An');
+    assert.equal(await page.locator('#registerTeacher').inputValue(),'Tuệ Nhi');
+    assert.equal(await page.locator('#course').inputValue(),'MBWrite02 dec26 | Tuệ Nhi');
     assert.equal(await page.locator('#registerSubmitButton').isEnabled(),true);
     assert.equal(await page.locator('#registerSuccessDialog').evaluate(e=>e.open),false);
     if(mode==='timeout')await page.evaluate(()=>window.__shortFormTimeout=false);

@@ -104,11 +104,12 @@
       if (!link || !enabled) return;
       const host = link.hostname;
       const channel = host === 'zalo.me' ? 'zalo' : host === 'm.me' ? 'messenger' :
-        (/^(www\.)?facebook\.com$/.test(host) && link.closest('.lecturer-row,#classFlowDialog')) ? 'facebook' : null;
+        (/^(www\.)?facebook\.com$/.test(host) && link.closest('.lecturer-row,.tp-stage,#classFlowDialog')) ? 'facebook' : null;
       if (!channel) return;
-      const row = link.closest('.lecturer-row,#classFlowDialog');
+      const row = link.closest('.lecturer-row,.tp-stage,#classFlowDialog');
       send('Contact', {channel,...teacher(row?.dataset.teacher || row?.id.replace('teacher-',''))});
     },true);
+    document.addEventListener('maybe:trial', e => send('OpenTrialLesson', teacher(e.detail), true));
     document.addEventListener('maybe:registration-accepted', () => send('Lead'));
   }
   settings.onclick = () => {ui.hidden = false; ui.querySelector('button').focus({preventScroll:true});};

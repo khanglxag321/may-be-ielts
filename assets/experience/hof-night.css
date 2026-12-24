@@ -1,0 +1,23 @@
+/* Hall of Fame: sky lanterns over Hồ Gươm */
+#halloffame.p27-on { background: linear-gradient(#050a26, #0b1540 34%, #15234f 62%, #101d4c); padding-bottom: 44px; }
+.hn-lake { position: absolute; inset: 0; z-index: -1; overflow: hidden; } .hn-lake canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hn-lake i { position: absolute; bottom: 0; left: -20.7vw; width: 133vw; aspect-ratio: 2417 / 830; -webkit-mask: linear-gradient(transparent, #000 24%); mask: linear-gradient(transparent, #000 24%); } .hn-lake.go i { background: url(../page27/ho-guom-dem.webp) 0 0 / 100% 100%; }
+#halloffame.p27-on .p27-sky { height: 716px; }
+#halloffame .p27-lamp { color: #571004; }
+#halloffame .p27-lamp img { position: relative; display: block; width: 100%; height: auto; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1); }
+#halloffame .p27-lamp > span::before { inset: -46% -62%; background: radial-gradient(closest-side, rgb(255 158 66 / .46), rgb(255 128 48 / .15) 48%, transparent); }
+#halloffame .p27-lamp > span::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: -3%; height: 34%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 236 176 / .85), transparent); mix-blend-mode: screen; animation: hn-flame 1.9s var(--d) infinite alternate ease-in-out; } @keyframes hn-flame { from { opacity: .38; } 40% { opacity: .8; } 60% { opacity: .55; } to { opacity: .95; } }
+#halloffame .p27-lamp b { inset: 30% 0 auto; font-size: calc(var(--w) * .34); text-shadow: 0 1px 0 rgb(255 190 110 / .5); } #halloffame .p27-lamp:hover :is(img, b) { transform: scale(1.14); }
+#halloffame .p27-letter { top: 344px; width: 262px; margin-left: -131px; padding: 7px 7px 0; border-radius: 10px; rotate: var(--r, 0deg); transform-origin: 50% -58px; box-shadow: 0 26px 50px rgb(2 5 24 / .62), 0 -10px 40px rgb(255 160 70 / .16); }
+#halloffame .p27-pair:nth-child(1) .p27-letter { --r: -1.6deg; } #halloffame .p27-pair:nth-child(3) .p27-letter { --r: 1.8deg; }
+#halloffame .p27-letter::before { height: 66px; width: 2px; background: linear-gradient(#ffcf86, #8d6a43); } #halloffame .p27-letter::after { content: ""; position: absolute; left: 50%; top: -5px; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1c4, #d79a32 60%, #8b5a12); }
+#halloffame .p27-letter img { height: auto; aspect-ratio: 540 / 610; object-position: 50% 0; border-radius: 5px; } #halloffame .p27-letter span { padding: 10px 6px 12px; text-align: center; }
+#halloffame .p27-albums button { background: rgb(6 12 44 / .7); box-shadow: inset 0 0 0 1px rgb(255 205 130 / .28); } #halloffame .p27-albums button:hover { background: rgb(6 12 44 / .92); }
+@media (min-width: 1500px) { .hn-lake i { left: -13vw; width: 122vw; } }
+@media (max-width: 1000px) and (min-width: 701px) { .hn-lake i { left: -62vw; width: 190vw; } #halloffame .p27-letter { width: 214px; margin-left: -107px; } }
+@media (max-width: 700px) {
+  .hn-lake i { left: 0; bottom: 112px; width: 100%; aspect-ratio: 900 / 747; -webkit-mask: linear-gradient(transparent, #000 24%, #000 72%, transparent); mask: linear-gradient(transparent, #000 24%, #000 72%, transparent); } #halloffame .p27-albums { margin-top: 74px; } .hn-lake.go i { background-image: url(../page27/ho-guom-dem-m.webp); }
+  #halloffame.p27-on .p27-sky { height: auto; padding-top: 190px; } #halloffame .p27-lamp.far { top: calc(var(--y) * .40 - 4px); }
+  #halloffame .p27-pair { height: 622px; flex-basis: 80%; } #halloffame .p27-letter { top: 286px; width: 258px; margin-left: -129px; }
+}
+@media (prefers-reduced-motion: reduce) { #halloffame .p27-lamp > span::after { animation: none; } }

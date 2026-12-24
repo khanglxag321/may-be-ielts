@@ -1,0 +1,62 @@
+/* Trial classes: the video plays in its own frame; three teachers with plain Task buttons. */
+#recordings.cc-on .teacher-grid { display: none; }
+.cc { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 18px; color: #0f1b4c; }
+.cc button { font-family: inherit; cursor: pointer; }
+.cc :is(button, a):focus-visible { outline: 3px solid #1746c4; outline-offset: 3px; }
+.cc-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; background: #0c1540; box-shadow: 0 22px 44px rgb(15 27 76 / .2); }
+.cc-screen > :is(iframe, .cc-poster) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: #0c1540; }
+.cc-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cc-poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgb(8 12 36 / .82)); }
+.cc-play { position: absolute; z-index: 1; left: 26px; bottom: 26px; display: flex; align-items: center; gap: 18px; color: #fff; text-align: left; }
+.cc-play i { width: 74px; height: 74px; display: grid; place-items: center; border-radius: 50%; background: #ffd84d; color: #0f1b4c; transition: transform .25s; }
+.cc-poster:hover .cc-play i { transform: scale(1.08); }
+.cc-play svg { width: 28px; margin-left: 4px; }
+.cc-play b { display: block; font: 700 27px/1.25 "Space Grotesk", sans-serif; } .cc-play small { font-size: 15px; }
+.cc-people { display: grid; grid-auto-rows: 1fr; gap: 14px; }
+.cc-person { --c: #1746c4; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 16px 18px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px #dfe6f5; transition: box-shadow .25s; }
+.cc-person[data-t="nhi"] { --c: #a82f5a; } .cc-person[data-t="kane"] { --c: #146d58; }
+.cc-person.on { box-shadow: 0 0 0 2px var(--c), 0 10px 22px rgb(15 27 76 / .1); }
+.cc-who { display: flex; align-items: center; gap: 13px; font: 700 19px/1.3 "Space Grotesk", sans-serif; }
+.cc-who img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+.cc-tasks { display: flex; gap: 8px; }
+.cc-tasks button { flex: 1; min-height: 44px; padding: 0 6px; border: 0; border-radius: 11px; background: color-mix(in srgb, var(--c) 10%, #fff); color: var(--c); font-size: 15px; font-weight: 700; transition: background .2s; }
+.cc-tasks button:hover { background: color-mix(in srgb, var(--c) 20%, #fff); }
+.cc-tasks button[aria-pressed="true"] { background: var(--c); color: #fff; }
+.cc-person { position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.2, 1.3, .4, 1), box-shadow .3s; }
+.cc-who, .cc-tasks { position: relative; z-index: 1; } .cc-who img { transition: transform .35s cubic-bezier(.2, 1.4, .4, 1), box-shadow .3s; }
+.cc-bee { position: absolute; right: 8px; top: 6px; width: 84px; height: 84px; background: url("../seasonal/new-year/bee-atlas-768.webp") var(--bee, 100% 50%) / 300%; transform: translate(90px, 8px) rotate(18deg); transition: transform .45s cubic-bezier(.2, 1.3, .4, 1); }
+.cc-person[data-t="nhi"] { --bee: 100% 0%; } .cc-person[data-t="kane"] { --bee: 0% 0%; }
+.cc-person.on .cc-bee { transform: none; }
+.cc-tasks button { transition: background .2s, transform .25s cubic-bezier(.2, 1.4, .4, 1); }
+.cc-poster img { transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); animation: cc-in .45s both; } @keyframes cc-in { from { opacity: .25; transform: scale(1.05); } }
+.cc-play i { position: relative; } .cc-play i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px #ffd84d; animation: cc-ring 2.4s infinite ease-out; } @keyframes cc-ring { from { opacity: .8; } 70%, to { opacity: 0; transform: scale(1.55); } }
+.cc-next { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 17px; font-weight: 600; color: #0f1b4c; }
+.cc-next a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 13px; background: #0f1b4c; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; transition: transform .2s, background .2s; } .cc-next a:hover { background: #1746c4; transform: translateY(-2px); }
+@media (hover: hover) {
+  .cc-person:hover { transform: translateY(-7px); box-shadow: 0 0 0 2px var(--c), 0 20px 34px rgb(15 27 76 / .18); }
+  .cc-person:hover .cc-who img { transform: scale(1.14); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); } .cc-tasks button:hover { transform: translateY(-3px); } .cc-poster:hover img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .cc *, .cc *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 1000px) { .cc { grid-template-columns: minmax(0, 1fr); } .cc-people { grid-template-columns: repeat(3, 1fr); } .cc-tasks { flex-wrap: wrap; } .cc-bee { width: 66px; height: 66px; } }
+@media (max-width: 700px) {
+  .cc-screen { border-radius: 16px; } .cc-play { left: 14px; bottom: 14px; gap: 12px; } .cc-play i { width: 54px; height: 54px; } .cc-play svg { width: 21px; }
+  .cc-play b { font-size: 19px; } .cc-play small { font-size: 13px; }
+  .cc-people { grid-template-columns: 1fr; gap: 10px; } .cc-person { gap: 11px; padding: 13px 14px; } .cc-who img { width: 40px; height: 40px; } .cc-who { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .cc * { transition: none !important; } }
+
+/* Night stage around the teacher roster. --now follows the chosen teacher. */
+@property --now { syntax: "<color>"; inherits: true; initial-value: #2c6bff; }
+#lecturers.tp-on { transition: --now .6s; }
+#lecturers.nen-dem { background: radial-gradient(900px 760px at 24% 54%, color-mix(in srgb, var(--now) 62%, #0b1338), transparent), #0b1338 !important; }
+#lecturers.nen-dem :is(.section-title, .section-subtitle) { color: #fff; }
+#lecturers.nen-dem .eyebrow { color: #ffd84d; }
+#lecturers.nen-dem .tp-roster { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+#lecturers.nen-dem .tp-roster::before { display: none; }
+#lecturers.nen-dem .tp-stage { padding-inline: 0; padding-top: 10px; min-height: 540px; }
+#lecturers.nen-dem .tp-picks { padding-inline: 0; background: linear-gradient(transparent 62%, rgb(255 255 255 / .16) 62% 62.6%, transparent 63%); }
+#lecturers.nen-dem :is(.teacher-stats, .lecturer-slot-note) { display: none; }
+#lecturers.nen-dem .lecturer-conversion { border: 0; padding-top: 0; }
+@media (max-width: 1000px) { #lecturers.nen-dem .tp-stage { min-height: 0; } }
+
+@media (max-width: 700px) { .cc-next { flex-direction: column; align-items: stretch; gap: 10px; text-align: center; } .cc-next a { justify-content: center; min-height: 52px; } }

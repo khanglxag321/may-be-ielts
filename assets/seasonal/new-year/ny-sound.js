@@ -23,7 +23,7 @@
     if (!buffers.has(name)) {
       buffers.set(name, null);
       fetch(`${folder}${name}.mp3`).then(reply => { if (!reply.ok) throw new Error(reply.status); return reply.arrayBuffer(); })
-        .then(data => new Promise((done, fail) => context.decodeAudioData(data, done, fail)))
+        .then(data => new Promise((done, fail) => context.decodeAudioData(data, done, fail)?.catch(() => {})))
         .then(buffer => buffers.set(name, buffer), () => { /* The page works without it. */ });
     }
     return buffers.get(name);
