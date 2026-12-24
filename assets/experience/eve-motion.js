@@ -121,10 +121,15 @@
     ins.forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
     const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u };
   };
-  const body = link(BODY, ['g']), fire = link(FIRE, ['q', 'k', 'c']), water = link(WATER, ['g']); if (!body || !fire || !water) return;
   const NX = 40, NY = 56, pts = [], ids = []; for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { pts.push(i / NX, j / NY); if (i < NX && j < NY) { const k = j * (NX + 1) + i; ids.push(k, k + 1, k + NX + 1, k + 1, k + NX + 2, k + NX + 1); } }
-  const mesh = gl.createVertexArray(); gl.bindVertexArray(mesh); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ids), gl.STATIC_DRAW);
-  const quads = gl.createVertexArray(), live = gl.createBuffer(), data = new Float32Array(8 * 6 * 700); gl.bindVertexArray(quads); gl.bindBuffer(gl.ARRAY_BUFFER, live); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW); [[2, 0], [2, 8], [4, 16]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, o); });
+  const data = new Float32Array(8 * 6 * 700); let body, fire, water, mesh, quads, live;
+  const make = () => { // everything the graphics card holds; made again if the card drops it
+    body = link(BODY, ['g']); fire = link(FIRE, ['q', 'k', 'c']); water = link(WATER, ['g']); if (!body || !fire || !water) return false;
+    mesh = gl.createVertexArray(); gl.bindVertexArray(mesh); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ids), gl.STATIC_DRAW);
+    quads = gl.createVertexArray(); live = gl.createBuffer(); gl.bindVertexArray(quads); gl.bindBuffer(gl.ARRAY_BUFFER, live); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW); [[2, 0], [2, 8], [4, 16]].forEach(([n, o], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, o); });
+    return true;
+  };
+  if (!make()) return;
   const texture = (img, mip) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, mip); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); if (mip) gl.generateMipmap(gl.TEXTURE_2D); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); return x; };
 
   /* ---- the sparklers ---- */
@@ -208,12 +213,13 @@
     draw(clock, dt, ss((clock - begun - .5) / 1.4)); if (!hero.classList.contains('eve-alive')) hero.classList.add('eve-alive'); raf = requestAnimationFrame(tick);
   };
   const run = () => { if (!raf && ready && seen && !document.hidden) raf = requestAnimationFrame(tick); };
-  const fetchImage = src => new Promise((yes, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => yes(i)); i.onerror = no; i.src = src; });
+  const wait = ms => new Promise(yes => setTimeout(yes, ms)), decoded = i => Promise.race([i.decode ? i.decode().catch(() => {}) : null, wait(1500)]); // some browsers never answer decode()
+  const fetchImage = (src, left = 3) => new Promise((yes, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => decoded(i).then(() => yes(i)); i.onerror = () => left ? wait(6000 / left).then(() => fetchImage(src, left - 1)).then(yes, no) : no(); i.src = src; });
   const load = async () => {
     const mine = ++loads; ready = false; hero.classList.remove('eve-alive'); hero.dataset.eve = tall.matches ? 'tall' : 'wide';
-    const big = !tall.matches && room.clientWidth * min(2, devicePixelRatio || 1) > 1750; scale = big ? 1 : .72; ground.src = `assets/page27/eve-nen${tall.matches ? '-doc' : ''}.webp`;
+    const big = !tall.matches && room.clientWidth * min(2, devicePixelRatio || 1) > 1750; scale = big ? 1 : .72; const floor = `assets/page27/eve-nen${tall.matches ? '-doc' : ''}.webp`;
     try {
-      const [atlas, shore] = await Promise.all([fetchImage(`assets/page27/eve-bee-${big ? '1' : 'm'}.webp`), tall.matches ? null : fetchImage(still.currentSrc || still.src).catch(() => null), ground.decode().catch(() => {})]); if (mine !== loads) return;
+      const [atlas, shore] = await Promise.all([fetchImage(`assets/page27/eve-bee-${big ? '1' : 'm'}.webp`), tall.matches ? null : fetchImage(still.currentSrc || still.src).catch(() => null), fetchImage(floor).then(() => { if (mine === loads) { ground.src = floor; return decoded(ground); } })]); if (mine !== loads || gl.isContextLost()) return;
       if (bees) gl.deleteTexture(bees); bees = texture(atlas, true); scale = atlas.naturalWidth / ATLAS[0];
       if (shore) { const W = shore.naturalWidth, H = shore.naturalHeight, c = document.createElement('canvas'); c.width = LAKE[2] * W; c.height = LAKE[3] * H; c.getContext('2d').drawImage(shore, -LAKE[0] * W, -LAKE[1] * H); if (lake) gl.deleteTexture(lake); lake = texture(c, false); }
     } catch { return; } // the still picture stays
@@ -221,7 +227,8 @@
   };
   const start = () => {
     room.append(ground); family.append(cv); load(); tall.addEventListener('change', load); new ResizeObserver(size).observe(cv); document.addEventListener('visibilitychange', () => { last = 0; run(); });
-    new IntersectionObserver(e => { seen = e[0].isIntersecting; last = 0; run(); }).observe(hero); cv.addEventListener('webglcontextlost', () => hero.classList.remove('eve-alive'));
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; last = 0; run(); }).observe(hero); let lost = 0;
+    cv.addEventListener('webglcontextlost', e => { if (++lost < 4) e.preventDefault(); ready = false; hero.classList.remove('eve-alive'); }); cv.addEventListener('webglcontextrestored', () => { bees = lake = null; if (make()) load(); });
   };
   const soon = () => (window.requestIdleCallback || setTimeout)(start, { timeout: 1500 }); // after the page itself
   document.readyState === 'complete' ? soon() : addEventListener('load', soon, { once: true });
