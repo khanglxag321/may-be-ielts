@@ -47,12 +47,13 @@ body[data-season="new-year"] .christmas-footer-greeting > .ny-greeting-main { co
     align-items: stretch;
     min-height: calc(100svh - var(--eve-nav-height) - clamp(8px, 2svh, 22px) - clamp(24px, 4.5svh, 48px));
   }
-  body[data-season="new-year"] #hero.christmas-eve-hero .eve-hero-copy { display: flex; flex-direction: column; margin-left: 0; }
+  body[data-season="new-year"] #hero.christmas-eve-hero .eve-hero-copy { display: flex; flex-direction: column; width: max(400px, min(580px, 38vw)); margin-left: 0; }
   body[data-season="new-year"] #hero.christmas-eve-hero .hero-eyebrow { margin-bottom: clamp(2px, .8svh, 10px); }
   body[data-season="new-year"] #hero.christmas-eve-hero .hero-title { font-size: clamp(48px, min(5.2vw, 9.6svh), 96px); }
   body[data-season="new-year"] #hero.christmas-eve-hero .hero-course-label { margin-top: clamp(6px, 1.4svh, 16px); }
   body[data-season="new-year"] #hero.christmas-eve-hero .hero-slogan { display: block; margin-top: clamp(0px, .5svh, 6px); max-width: none; }
-  body[data-season="new-year"] #hero.christmas-eve-hero .hero-buttons { margin-top: auto; }
+  body[data-season="new-year"] #hero.christmas-eve-hero .hero-buttons { flex-flow: row nowrap; margin-top: auto; }
+  body[data-season="new-year"] #hero.christmas-eve-hero .hero-buttons .btn { width: auto; white-space: nowrap; }
 }
 
 @media (max-width: 899px) and (orientation: portrait) {
