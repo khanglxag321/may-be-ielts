@@ -1,22 +1,19 @@
-/* The two "look inside" windows: a small cinema for Maybe Study and a book that opens for the Writing Playbook. */
+/* The two "look inside" windows: real screens of Maybe Study and a book that opens for the Writing Playbook. */
 (() => {
   const q = s => document.querySelector(s), study = q('#studyDialog'), books = q('#playbookDialog'), small = matchMedia('(max-width: 820px)');
   if (!study || !books) return;
   const close = d => { const b = d.querySelector('[data-privilege-close]'); b.classList.add('rm-close'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'; return b; };
 
-  /* Maybe Study */
-  const video = q('#studyVideo'), marks = [[0, 'Tổng quan'], [16, 'Reading và Listening'], [35, 'Xem lại đáp án'], [45, 'Speaking'], [57, 'Writing'], [71, 'Writing Package']];
-  if (small.matches) video.dataset.videoSrc = 'assets/page27/maybe-study-720.mp4';
+  /* Maybe Study: four real screens; the intro video (last in commit 3d90b48) returns once it is recorded again */
+  const views = [['phong-hoc', 'Phòng học', 'Bài đang học và kết quả của em'], ['reading', 'Reading và Listening', 'Mỗi kỹ năng 20 đề đầy đủ'], ['writing', 'Writing', 'Lên outline, xem bài mẫu, sửa bài'], ['speaking', 'Speaking', 'Phân tích câu hỏi, luyện trả lời']];
   const x1 = close(study), room = document.createElement('div'); room.className = 'rm-cinema';
-  room.innerHTML = `<div class="rm-screen"><canvas width="32" height="18" aria-hidden="true"></canvas></div><div class="rm-side"><h2 id="studyTitle">maybe<span>(study).</span></h2><p>Một tài khoản, luyện đủ bốn kỹ năng. Bấm vào phần em muốn xem trước.</p>
-    <ol>${marks.map(([t, n]) => `<li><button type="button" data-t="${t}"><i></i><span>${n}</span><time>${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</time></button></li>`).join('')}</ol>
-    <div class="rm-go"><a class="main" href="https://maybestudy.com/demo/" target="_blank" rel="noopener">Dùng thử miễn phí</a><a href="https://maybestudy.com/" target="_blank" rel="noopener">Vào Maybe Study</a></div></div>`;
-  room.firstElementChild.append(video); study.replaceChildren(room, x1); study.classList.add('rm', 'rm-study');
-  const parts = [...room.querySelectorAll('ol button')], glow = room.querySelector('canvas'), pen = glow.getContext('2d');
-  const follow = () => { const t = video.currentTime; marks.forEach(([from], i) => { const to = marks[i + 1]?.[0] ?? (video.duration || 105); parts[i].classList.toggle('on', t >= from && t < to); parts[i].firstElementChild.style.scale = `${Math.min(1, Math.max(0, (t - from) / (to - from)))} 1`; }); if (!small.matches && video.readyState > 1) { pen.drawImage(video, 0, 0, 32, 18); pen.fillStyle = 'rgba(38,88,255,.52)'; pen.fillRect(0, 0, 32, 18); } };
-  video.addEventListener('timeupdate', follow); video.addEventListener('loadeddata', follow);
-  parts.forEach(b => b.addEventListener('click', () => { video.currentTime = +b.dataset.t; video.play().catch(() => {}); }));
-  new MutationObserver(() => { if (study.open) video.play().catch(() => {}); }).observe(study, { attributes: true, attributeFilter: ['open'] }); // the visitor asked to watch
+  room.innerHTML = `<div class="rm-screen">${views.map(([k, n]) => `<picture><source media="(max-width: 820px)" srcset="assets/page27/study-${k}-m.webp" width="780" height="832"><img src="assets/page27/study-${k}.webp" width="1600" height="1000" alt="Màn hình ${n} trên Maybe Study" loading="lazy" decoding="async"></picture>`).join('')}</div><div class="rm-side"><h2 id="studyTitle">maybe<span>(study).</span></h2><p>Nơi học viên Maybe tự luyện đủ bốn kỹ năng.</p>
+    <ol>${views.map(([, n, t]) => `<li><button type="button"><span>${n}<small>${t}</small></span></button></li>`).join('')}</ol>
+    <div class="rm-go"><a class="main" href="https://maybestudy.com/" target="_blank" rel="noopener">Vào maybestudy.com</a><small>Đăng nhập bằng Google với email em đã đăng ký lớp.</small></div></div>`;
+  study.replaceChildren(room, x1); study.classList.add('rm', 'rm-study');
+  const shots = [...room.querySelectorAll('picture')], tabs = [...room.querySelectorAll('ol button')];
+  const look = i => { shots.forEach((p, n) => p.classList.toggle('on', n === i)); tabs.forEach((b, n) => { b.classList.toggle('on', n === i); b.setAttribute('aria-pressed', n === i); }); };
+  tabs.forEach((b, i) => b.addEventListener('click', () => look(i))); look(0);
 
   /* Writing Playbook */
   const data = {

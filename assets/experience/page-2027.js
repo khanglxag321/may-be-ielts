@@ -6,20 +6,19 @@
   const features = q('#features'); features.classList.add('p27-on');
   const BEES = ['100% 50%', '100% 0%', '0% 0%', '50% 0%', '0% 100%'];
   const stamps = (n, cols, first, title) => `<div class="p27-o p27-card" style="--n:${cols}"><b>${title}</b><div>${Array.from({ length: n }, (_, i) => `<i${i >= first ? ' class="alt"' : ''} style="--k:${i};--bee:${BEES[i % 5]}"></i>`).join('')}</div></div>`;
-  const laptop = '<div class="p27-o p27-lap"><div><img src="assets/page27/study-skills.webp" alt=""></div></div>', coupon = '<div class="p27-o p27-coupon">Học lại chỉ<b>30%</b>học phí gốc</div>';
-  const STUDY_PREVIEW = false; // false while the Maybe Study video and trial are being remade; set true and drop the [data-study-preview] rule in page-2027.css to bring both back
-  const open = (id, text) => `<button type="button" data-go="${id}">${text}</button>`, demo = !STUDY_PREVIEW ? '' : `<a href="https://maybestudy.com/demo/" target="_blank" rel="noopener">Dùng thử miễn phí</a>${open('studyDialog', 'Xem video 1 phút 45')}`;
+  const laptop = '<div class="p27-o p27-lap"><div><img src="assets/page27/study-laptop.webp" alt=""></div></div>', coupon = '<div class="p27-o p27-coupon">Học lại chỉ<b>30%</b>học phí gốc</div>';
+  const open = (id, text) => `<button type="button" data-go="${id}">${text}</button>`, study = `<a href="https://maybestudy.com/" target="_blank" rel="noopener">Vào maybestudy.com</a>${open('studyDialog', 'Xem hình bên trong')}`;
   const kits = {
     writing: [
       ['15 buổi, đi hết các dạng bài', '5 cặp dạng bài, mỗi cặp 3 buổi: Task 1, Task 2 rồi luyện cả hai. Học xong có thể thi ngay.', open('curriculumDialog', 'Xem lộ trình 15 buổi'), stamps(15, 5, 10, 'Thẻ học Writing · 15 buổi'), [28, 408, -5, 4, 1.7]],
       ['20 bài được sửa từng câu', '15 bài theo buổi và 5 bài sau khóa, chấm thẳng trên Google Docs.', open('feedbackDialog', 'Xem bài chấm thật'), '<div class="p27-o p27-sheet" lang="en"><b lang="vi">Task 1 · đã chấm</b>In terms of India, electricity from fossil fuel <del>contributed to</del> <ins>accounted for</ins> 82% of the entire quantity of electricity produced. <del>next</del> <ins>Next</ins> came hydro power and nuclear power, accounting for 14% and 4%, in that order.</div>', [26, 44, -7, 1, 1.75]],
-      ['Tài khoản Maybe Study', 'Luyện đủ 4 kỹ năng, kèm Writing Package trị giá 3.000.000đ: 100 video lên ý, 100 outline, 100 bài mẫu.', demo, laptop, [190, 84, 2, 2, 1.45]],
+      ['Tài khoản Maybe Study', 'Luyện đủ 4 kỹ năng, kèm Writing Package trị giá 3.000.000đ: 100 video lên ý, 100 outline, 100 bài mẫu.', study, laptop, [190, 84, 2, 2, 1.45]],
       ['Writing Playbook của giáo viên', 'Cuốn tổng hợp dạng bài và công thức, tặng cuối khóa để ôn trước ngày thi.', open('playbookDialog', 'Xem vài trang mẫu'), `<div class="p27-o p27-books">${['nhi', 'bach', 'khang'].map((n, i) => `<img src="assets/page27/playbook-${n}.webp" alt="" style="--i:${i}">`).join('')}</div>`, [368, 388, 3, 5, 1.7]],
       ['Học lại chỉ 30% học phí', 'Chưa thi vội thì học lại lớp cùng trình độ. Lên lớp Master của thầy Bách cũng được giảm 30%.', '', coupon, [524, 26, 9, 3, 2.2]]],
     speaking: [
       ['18 buổi học và luyện nói', '8 buổi 90 phút với giáo viên Speaking 8.0–8.5, thêm 10 buổi 60 phút luyện nói cùng mentor 7.0–7.5.', '', stamps(18, 6, 8, 'Thẻ học Speaking · 18 buổi'), [34, 418, -5, 4, 1.7]],
       ['ELSA Speech Analyzer Premium', 'Em được cấp tài khoản và hướng dẫn cách dùng để tự luyện ngoài giờ.', '', `<div class="p27-o p27-elsa">ELSA<small>Speech Analyzer Premium</small><div>${[34, 70, 112, 60, 96, 128, 74, 40, 62].map((h, k) => `<i style="--h:${h};--k:${k}"></i>`).join('')}</div></div>`, [470, 262, 7, 5, 1.55]],
-      ['Tài khoản Maybe Study', 'Luyện đủ 4 kỹ năng, kèm Writing Package trị giá 3.000.000đ và kho ôn tập.', demo, laptop, [110, 92, -2, 2, 1.45]],
+      ['Tài khoản Maybe Study', 'Luyện đủ 4 kỹ năng, kèm Writing Package trị giá 3.000.000đ và kho ôn tập.', study, laptop, [110, 92, -2, 2, 1.45]],
       ['Học lại chỉ 30% học phí', 'Chưa thi vội thì học lại lớp cùng trình độ. Em cũng có thể đăng ký thêm giờ luyện cùng mentor.', '', coupon, [522, 28, 9, 3, 2.2]]]
   };
   const scale = new ResizeObserver(list => list.forEach(e => e.contentRect.width && e.target.firstElementChild.style.setProperty('--s', e.contentRect.width / 720)));
