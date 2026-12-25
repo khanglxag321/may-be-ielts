@@ -263,3 +263,5 @@ body:has(#maybe-cookie:not([hidden])) .p27-bar { display: none; }
   #schedule.p27-on .schedule-full-notices:empty { display: none; }
 }
 #schedule.p27-on [data-teacher-filter="nhi"] { --bee: 100% 0%; --t: #a82f5a; } #schedule.p27-on [data-teacher-filter="khang"] { --bee: 0% 0%; --t: #146d58; } #schedule.p27-on [data-teacher-filter="cici"] { --bee: 50% 0%; --t: #812b54; } #schedule.p27-on [data-teacher-filter="kem"] { --bee: 0% 100%; --t: #244f8c; }
+/* Maybe Study video and trial are off while they are being remade: see STUDY_PREVIEW in page-2027.js */
+[data-study-preview] { display: none !important; }
