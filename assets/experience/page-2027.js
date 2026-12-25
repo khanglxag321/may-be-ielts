@@ -101,7 +101,7 @@
   const quiet = new Set(), hush = new IntersectionObserver(list => { list.forEach(e => quiet[e.isIntersecting ? 'add' : 'delete'](e.target)); bar.classList.toggle('show', !quiet.size); }, { rootMargin: '-5% 0px' });
   ['#hero', '#recordings', '#schedule', '#register', 'footer'].forEach(s => q(s) && hush.observe(q(s))); // these already hold a button of their own
 
-  setTimeout(() => hush.observe(q('.p27-albums')));
+  setTimeout(() => (innerWidth <= 700 ? ['#lecturers', '#halloffame', '#faq'] : ['.p27-albums']).forEach(s => hush.observe(q(s))));
 
   /* Hall of Fame: one lantern for each 8.0 */
   const hof = q('#halloffame'), pic = n => `assets/hall-of-fame/hd/result-${n}.webp`;
@@ -112,7 +112,7 @@
   const wall = make('p27', `
     <div class="p27-sky p27-wait">${far.map((n, i) => lamp('far', `--x:${spots[i][0]}%;--y:${spots[i][1]}%;--w:${spots[i][2]}px;--t:${4 + i % 5}s;--d:-${i * .7}s;transition-delay:${i * 45}ms`, '8.0', 'Writing 8.0, xem tin nhắn báo điểm', i + 3)).join('')}
     <div class="p27-trio">${trio.map((r, i) => `<div class="p27-pair">${lamp('near', `--x:${r[3]}%;--y:${[76, 52, 76][i]}px;--w:${[158, 178, 158][i]}px;--t:${6 + i}s;--d:-${i * 2}s`, `8.0<small>từ ${r[1]}</small>`, `Writing từ ${r[1]} lên 8.0, xem tin nhắn báo điểm`, i)}<button type="button" class="p27-letter" data-light="${i}" style="--x:${r[3]}%"><img src="assets/page27/thu-${r[0]}-net.webp" alt="Tin nhắn báo điểm Writing 8.0" loading="lazy"><span>${r[2]}</span></button></div>`).join('')}</div></div>
-    <div class="p27-albums"><button type="button" data-a="high"><b>24+</b><span>bạn đạt Writing 8.0 trở lên<small>Xem album</small></span></button><button type="button" data-a="lower"><b>150+</b><span>bạn đạt Writing 6.5–7.5<small>Xem album</small></span></button><a href="#schedule">Chọn lớp của em</a></div>`);
+    <div class="p27-albums"><button type="button" data-a="high"><b>24+</b><span>bạn đạt Writing 8.0 trở lên<small>Xem album</small></span></button><button type="button" data-a="lower"><b>150+</b><span>bạn đạt Writing <span style="white-space:nowrap">6.5–7.5</span><small>Xem album</small></span></button><a href="#schedule">Chọn lớp của em</a></div>`);
   const view = document.createElement('dialog'); view.className = 'p27-view'; view.setAttribute('aria-label', 'Tin nhắn báo điểm Writing 8.0'); view.innerHTML = '<img alt="Tin nhắn báo điểm Writing 8.0 của học viên"><div><button type="button" data-step="-1">Trước</button><button type="button" data-step="1">Tiếp</button><button type="button" data-step="0">Đóng</button></div>';
   const lights = [...trio.map(r => r[0]), ...far]; let lit = 0; const light = i => { lit = (i + lights.length) % lights.length; view.firstElementChild.src = pic(lights[lit]); };
   view.addEventListener('click', e => { const s = e.target.dataset.step; if (s === '0' || e.target === view) view.close(); else if (s) light(lit + +s); });
