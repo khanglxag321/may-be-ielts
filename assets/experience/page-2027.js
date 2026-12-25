@@ -104,14 +104,14 @@
   setTimeout(() => hush.observe(q('.p27-albums')));
 
   /* Hall of Fame: one lantern for each 8.0 */
-  const hof = q('#halloffame'), pic = n => `assets/hall-of-fame/result-${n}.jpg`;
+  const hof = q('#halloffame'), pic = n => `assets/hall-of-fame/hd/result-${n}.webp`;
   const lamp = (cls, style, text, label, i) => `<button type="button" class="p27-lamp ${cls}" data-light="${i}" aria-label="${label}" style="${style}"><span><img src="assets/page27/den-troi-${i % 3 + 1}.webp" alt="" width="444" height="572" loading="lazy" decoding="async"><b>${text}</b></span></button>`;
   const trio = [['040', '5.5', 'Từ 19/10 đến 20/12/2024', 14], ['041', '7.0', 'Từ 17/03 đến 19/05/2025', 50], ['048', '6.5', 'So với lần thi trước', 86]];
   const far = ['110', '058', '057', '056', '055', '053', '052', '051', '050', '049', '047', '046', '045', '043', '042', '038', '036'];
   const spots = [[3, 4, 50], [31, 2, 58], [37, 21, 44], [64, 3, 60], [69, 24, 42], [98, 3, 54], [30, 37, 56], [67, 44, 58], [0, 33, 42], [99, 32, 46], [42, 7, 38], [59, 17, 38], [27, 21, 38], [75, 11, 42], [71, 62, 44], [64, 70, 48], [-2, 62, 40]];
   const wall = make('p27', `
     <div class="p27-sky p27-wait">${far.map((n, i) => lamp('far', `--x:${spots[i][0]}%;--y:${spots[i][1]}%;--w:${spots[i][2]}px;--t:${4 + i % 5}s;--d:-${i * .7}s;transition-delay:${i * 45}ms`, '8.0', 'Writing 8.0, xem tin nhắn báo điểm', i + 3)).join('')}
-    <div class="p27-trio">${trio.map((r, i) => `<div class="p27-pair">${lamp('near', `--x:${r[3]}%;--y:${[76, 52, 76][i]}px;--w:${[158, 178, 158][i]}px;--t:${6 + i}s;--d:-${i * 2}s`, `8.0<small>từ ${r[1]}</small>`, `Writing từ ${r[1]} lên 8.0, xem tin nhắn báo điểm`, i)}<button type="button" class="p27-letter" data-light="${i}" style="--x:${r[3]}%"><img src="assets/page27/thu-${r[0]}.webp" alt="Tin nhắn báo điểm Writing 8.0" loading="lazy"><span>${r[2]}</span></button></div>`).join('')}</div></div>
+    <div class="p27-trio">${trio.map((r, i) => `<div class="p27-pair">${lamp('near', `--x:${r[3]}%;--y:${[76, 52, 76][i]}px;--w:${[158, 178, 158][i]}px;--t:${6 + i}s;--d:-${i * 2}s`, `8.0<small>từ ${r[1]}</small>`, `Writing từ ${r[1]} lên 8.0, xem tin nhắn báo điểm`, i)}<button type="button" class="p27-letter" data-light="${i}" style="--x:${r[3]}%"><img src="assets/page27/thu-${r[0]}-net.webp" alt="Tin nhắn báo điểm Writing 8.0" loading="lazy"><span>${r[2]}</span></button></div>`).join('')}</div></div>
     <div class="p27-albums"><button type="button" data-a="high"><b>24+</b><span>bạn đạt Writing 8.0 trở lên<small>Xem album</small></span></button><button type="button" data-a="lower"><b>150+</b><span>bạn đạt Writing 6.5–7.5<small>Xem album</small></span></button><a href="#schedule">Chọn lớp của em</a></div>`);
   const view = document.createElement('dialog'); view.className = 'p27-view'; view.setAttribute('aria-label', 'Tin nhắn báo điểm Writing 8.0'); view.innerHTML = '<img alt="Tin nhắn báo điểm Writing 8.0 của học viên"><div><button type="button" data-step="-1">Trước</button><button type="button" data-step="1">Tiếp</button><button type="button" data-step="0">Đóng</button></div>';
   const lights = [...trio.map(r => r[0]), ...far]; let lit = 0; const light = i => { lit = (i + lights.length) % lights.length; view.firstElementChild.src = pic(lights[lit]); };
