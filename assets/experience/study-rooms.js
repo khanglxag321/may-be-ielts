@@ -1,19 +1,21 @@
-/* The two "look inside" windows: real screens of Maybe Study and a book that opens for the Writing Playbook. */
+/* The two "look inside" windows: a small cinema for Maybe Study and a book that opens for the Writing Playbook. */
 (() => {
   const q = s => document.querySelector(s), study = q('#studyDialog'), books = q('#playbookDialog'), small = matchMedia('(max-width: 820px)');
   if (!study || !books) return;
   const close = d => { const b = d.querySelector('[data-privilege-close]'); b.classList.add('rm-close'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'; return b; };
 
-  /* Maybe Study: four real screens; the intro video (last in commit 3d90b48) returns once it is recorded again */
-  const views = [['phong-hoc', 'Phòng học', 'Bài đang học và kết quả của em'], ['reading', 'Reading và Listening', 'Mỗi kỹ năng 20 đề đầy đủ'], ['writing', 'Writing', 'Lên outline, xem bài mẫu, sửa bài'], ['speaking', 'Speaking', 'Phân tích câu hỏi, luyện trả lời']];
+  /* Maybe Study: the 37-second film, with a mark for each scene */
+  const marks = [[0, 'Bấm một cái là vào lớp'], [5, 'Xem lại buổi đã học'], [11, 'Luyện đủ 4 kỹ năng'], [15, 'Tủ sách của thầy cô'], [21.5, 'Nhắn tin và Hỏi đáp']];
   const x1 = close(study), room = document.createElement('div'); room.className = 'rm-cinema';
-  room.innerHTML = `<div class="rm-screen">${views.map(([k, n]) => `<picture><source media="(max-width: 820px)" srcset="assets/page27/study-${k}-m.webp" width="780" height="832"><img src="assets/page27/study-${k}.webp" width="1600" height="1000" alt="Màn hình ${n} trên Maybe Study" loading="lazy" decoding="async"></picture>`).join('')}</div><div class="rm-side"><h2 id="studyTitle">maybe<span>(study).</span></h2><p>Nơi học viên Maybe tự luyện đủ bốn kỹ năng.</p>
-    <ol>${views.map(([, n, t]) => `<li><button type="button"><span>${n}<small>${t}</small></span></button></li>`).join('')}</ol>
-    <div class="rm-go"><a class="main" href="https://maybestudy.com/" target="_blank" rel="noopener">Vào maybestudy.com</a><small>Đăng nhập bằng Google với email em đã đăng ký lớp.</small></div></div>`;
+  room.innerHTML = `<div class="rm-screen"><video id="studyVideo" controls playsinline preload="none" width="1920" height="1080" poster="assets/page27/maybe-study-film.webp" data-video-src="assets/page27/maybe-study-film-${small.matches ? 720 : 1080}.mp4" aria-label="Phim giới thiệu Maybe Study"><track kind="captions" srclang="vi" label="Tiếng Việt" src="assets/page27/maybe-study-film.vtt"></video></div><div class="rm-side"><h2 id="studyTitle">may(be)<span>study.</span></h2><p>Mọi thứ IELTS, cộng vào một. Đây là nơi em học khi vào lớp Maybe.</p>
+    <ol>${marks.map(([t, n]) => `<li><button type="button" data-t="${t}"><i></i><span>${n}</span></button></li>`).join('')}</ol>
+    <div class="rm-go"><a class="main" href="https://maybestudy.com/" target="_blank" rel="noopener">Vào maybestudy.com</a><small class="rm-credit">This audio was created with Boson AI's Higgs Audio - <a href="https://www.boson.ai/higgs-audio" target="_blank" rel="noopener">https://www.boson.ai/higgs-audio</a></small></div></div>`;
   study.replaceChildren(room, x1); study.classList.add('rm', 'rm-study');
-  const shots = [...room.querySelectorAll('picture')], tabs = [...room.querySelectorAll('ol button')];
-  const look = i => { shots.forEach((p, n) => p.classList.toggle('on', n === i)); tabs.forEach((b, n) => { b.classList.toggle('on', n === i); b.setAttribute('aria-pressed', n === i); }); };
-  tabs.forEach((b, i) => b.addEventListener('click', () => look(i))); look(0);
+  const film = room.querySelector('video'), parts = [...room.querySelectorAll('ol button')];
+  const follow = () => { const t = film.currentTime; marks.forEach(([from], i) => { const to = marks[i + 1]?.[0] ?? 30; parts[i].classList.toggle('on', t >= from && t < to); parts[i].firstElementChild.style.scale = `${Math.min(1, Math.max(0, (t - from) / (to - from)))} 1`; }); };
+  film.addEventListener('timeupdate', follow); follow();
+  parts.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); }));
+  new MutationObserver(() => { if (study.open) film.play().catch(() => {}); }).observe(study, { attributes: true, attributeFilter: ['open'] }); // the visitor asked to watch
 
   /* Writing Playbook */
   const data = {

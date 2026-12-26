@@ -6,8 +6,8 @@
   const features = q('#features'); features.classList.add('p27-on');
   const BEES = ['100% 50%', '100% 0%', '0% 0%', '50% 0%', '0% 100%'];
   const stamps = (n, cols, first, title) => `<div class="p27-o p27-card" style="--n:${cols}"><b>${title}</b><div>${Array.from({ length: n }, (_, i) => `<i${i >= first ? ' class="alt"' : ''} style="--k:${i};--bee:${BEES[i % 5]}"></i>`).join('')}</div></div>`;
-  const laptop = '<div class="p27-o p27-lap"><div><img src="assets/page27/study-laptop.webp" alt=""></div></div>', coupon = '<div class="p27-o p27-coupon">Học lại chỉ<b>30%</b>học phí gốc</div>';
-  const open = (id, text) => `<button type="button" data-go="${id}">${text}</button>`, study = `<a href="https://maybestudy.com/" target="_blank" rel="noopener">Vào maybestudy.com</a>${open('studyDialog', 'Xem hình bên trong')}`;
+  const laptop = '<div class="p27-o p27-lap"><div><img src="assets/page27/maybe-study-film-s.webp" alt=""><i></i></div></div>', coupon = '<div class="p27-o p27-coupon">Học lại chỉ<b>30%</b>học phí gốc</div>';
+  const open = (id, text) => `<button type="button" data-go="${id}">${text}</button>`, study = `${open('studyDialog', 'Xem phim 37 giây')}<a href="https://maybestudy.com/" target="_blank" rel="noopener">Vào maybestudy.com</a>`;
   const kits = {
     writing: [
       ['15 buổi, đi hết các dạng bài', '5 cặp dạng bài, mỗi cặp 3 buổi: Task 1, Task 2 rồi luyện cả hai. Học xong có thể thi ngay.', open('curriculumDialog', 'Xem lộ trình 15 buổi'), stamps(15, 5, 10, 'Thẻ học Writing · 15 buổi'), [28, 408, -5, 4, 1.7]],
@@ -32,7 +32,7 @@
     rows.forEach((r, i) => r.addEventListener('focusin', () => pick(i)));
     q(`#features-${skill} .features-grid`).after(desk); scale.observe(stage); arrive.observe(stage);
   }
-  features.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) q(`[data-privilege-open="${b.dataset.go}"]`).click(); });
+  features.addEventListener('click', e => { if (e.target.closest('.p27-lap')) return q('[data-privilege-open="studyDialog"]').click(); const b = e.target.closest('[data-go]'); if (b) q(`[data-privilege-open="${b.dataset.go}"]`).click(); });
 
   /* Schedule: both prices, real deadline and real seats, all read from the existing rules and rows */
   const schedule = q('#schedule'); schedule.classList.add('p27-on');
