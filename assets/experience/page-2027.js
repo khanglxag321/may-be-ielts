@@ -7,7 +7,7 @@
   const BEES = ['100% 50%', '100% 0%', '0% 0%', '50% 0%', '0% 100%'];
   const stamps = (n, cols, first, title) => `<div class="p27-o p27-card" style="--n:${cols}"><b>${title}</b><div>${Array.from({ length: n }, (_, i) => `<i${i >= first ? ' class="alt"' : ''} style="--k:${i};--bee:${BEES[i % 5]}"></i>`).join('')}</div></div>`;
   const laptop = '<div class="p27-o p27-lap"><div><img src="assets/page27/maybe-study-film-s.webp" alt=""><i></i></div></div>', coupon = '<div class="p27-o p27-coupon">Học lại chỉ<b>30%</b>học phí gốc</div>';
-  const open = (id, text) => `<button type="button" data-go="${id}">${text}</button>`, study = `${open('studyDialog', 'Xem phim 37 giây')}<a href="https://maybestudy.com/" target="_blank" rel="noopener">Vào maybestudy.com</a>`;
+  const open = (id, text) => `<button type="button" data-go="${id}">${text}</button>`, study = `${open('studyDialog', 'Xem phim 37 giây')}<a href="https://maybestudy.com/demo/" target="_blank" rel="noopener">Dùng thử miễn phí</a>`;
   const kits = {
     writing: [
       ['15 buổi, đi hết các dạng bài', '5 cặp dạng bài, mỗi cặp 3 buổi: Task 1, Task 2 rồi luyện cả hai. Học xong có thể thi ngay.', open('curriculumDialog', 'Xem lộ trình 15 buổi'), stamps(15, 5, 10, 'Thẻ học Writing · 15 buổi'), [28, 408, -5, 4, 1.7]],
