@@ -4,17 +4,12 @@
   if (!study || !books) return;
   const close = d => { const b = d.querySelector('[data-privilege-close]'); b.classList.add('rm-close'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'; return b; };
 
-  /* Maybe Study: the 37-second film, with a mark for each scene */
-  const marks = [[0, 'Bấm một cái là vào lớp'], [5, 'Xem lại buổi đã học'], [11, 'Luyện đủ 4 kỹ năng'], [15, 'Tủ sách của thầy cô'], [21.5, 'Nhắn tin và Hỏi đáp']];
+  /* Maybe Study: the film, as large as the window allows */
   const x1 = close(study), room = document.createElement('div'); room.className = 'rm-cinema';
-  room.innerHTML = `<div class="rm-screen"><video id="studyVideo" controls playsinline preload="none" width="1920" height="1080" poster="assets/page27/maybe-study-film.webp" data-video-src="assets/page27/maybe-study-film-${small.matches ? 720 : 1080}.mp4" aria-label="Phim giới thiệu Maybe Study"><track kind="captions" srclang="vi" label="Tiếng Việt" src="assets/page27/maybe-study-film.vtt"></video></div><div class="rm-side"><h2 id="studyTitle">may(be)<span>study.</span></h2><p>Mọi thứ IELTS, cộng vào một. Đây là nơi em học khi vào lớp Maybe.</p>
-    <ol>${marks.map(([t, n]) => `<li><button type="button" data-t="${t}"><i></i><span>${n}</span></button></li>`).join('')}</ol>
-    <div class="rm-go"><a class="main" href="https://maybestudy.com/demo/" target="_blank" rel="noopener">Dùng thử miễn phí</a><a href="https://maybestudy.com/" target="_blank" rel="noopener">Vào maybestudy.com</a><small class="rm-credit">This audio was created with Boson AI's Higgs Audio - <a href="https://www.boson.ai/higgs-audio" target="_blank" rel="noopener">https://www.boson.ai/higgs-audio</a></small></div></div>`;
+  room.innerHTML = `<div class="rm-screen"><video id="studyVideo" controls playsinline preload="none" width="1920" height="1080" poster="assets/page27/maybe-study-film.webp" data-video-src="assets/page27/maybe-study-film-${small.matches ? 720 : 1080}.mp4" aria-label="Phim giới thiệu Maybe Study"><track kind="captions" srclang="vi" label="Tiếng Việt" src="assets/page27/maybe-study-film.vtt"></video></div><div class="rm-side"><div><div class="rm-name"><h2 id="studyTitle">may(be)<span>study.</span></h2><a class="rm-sound" href="https://www.boson.ai/higgs-audio" target="_blank" rel="noopener"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 6v4M6 3v10M10 1v14M14 4v8M18 6v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><span>Giọng đọc: </span>Higgs Audio, Boson AI</span></a></div><p>Mọi thứ IELTS, cộng vào một. Đây là nơi em học khi vào lớp Maybe.</p></div>
+    <div class="rm-go"><a class="main" href="https://maybestudy.com/demo/" target="_blank" rel="noopener">Dùng thử miễn phí</a><a href="https://maybestudy.com/" target="_blank" rel="noopener">Vào maybestudy.com</a></div></div>`;
   study.replaceChildren(room, x1); study.classList.add('rm', 'rm-study');
-  const film = room.querySelector('video'), parts = [...room.querySelectorAll('ol button')];
-  const follow = () => { const t = film.currentTime; marks.forEach(([from], i) => { const to = marks[i + 1]?.[0] ?? 30; parts[i].classList.toggle('on', t >= from && t < to); parts[i].firstElementChild.style.scale = `${Math.min(1, Math.max(0, (t - from) / (to - from)))} 1`; }); };
-  film.addEventListener('timeupdate', follow); follow();
-  parts.forEach(b => b.addEventListener('click', () => { film.currentTime = +b.dataset.t; film.play().catch(() => {}); }));
+  const film = room.querySelector('video');
   new MutationObserver(() => { if (study.open) film.play().catch(() => {}); }).observe(study, { attributes: true, attributeFilter: ['open'] }); // the visitor asked to watch
 
   /* Writing Playbook */

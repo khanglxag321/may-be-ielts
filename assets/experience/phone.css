@@ -13,7 +13,7 @@
   .modern-site :is(#features, #recordings, #lecturers, #schedule, #faq).section-padding { padding-top: 46px; padding-bottom: 46px; }
   .modern-site .section-heading { margin-bottom: 24px; } .modern-site .section-heading .eyebrow { margin-bottom: 10px; font-size: 13px; }
   .modern-site .section-title { font-size: 36px; } #features .benefit-skill-tabs { display: flex; width: 100%; max-width: none; } #features .benefit-skill-tabs[hidden] { display: none; } #features .benefit-skill-tabs button { flex: 1; }
-  .p27-kit li { padding-inline: 0 !important; } .p27-desk { gap: 16px; }
+  .p27-desk { gap: 10px; }
 
   /* Teachers: all six in view */
   #lecturers .tp-picks, #lecturers.nen-dem .tp-picks { grid-template-columns: repeat(3, 1fr); overflow: visible; gap: 0; padding: 14px 6px 0; background: none; } .tp-pick { padding: 0 0 12px; } .tp-pick .tp-bee { width: 76px; } .tp-pick small { order: 3; font-size: 13px; line-height: 1.4; }

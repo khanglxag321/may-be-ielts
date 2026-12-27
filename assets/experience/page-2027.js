@@ -7,32 +7,34 @@
   const BEES = ['100% 50%', '100% 0%', '0% 0%', '50% 0%', '0% 100%'];
   const stamps = (n, cols, first, title) => `<div class="p27-o p27-card" style="--n:${cols}"><b>${title}</b><div>${Array.from({ length: n }, (_, i) => `<i${i >= first ? ' class="alt"' : ''} style="--k:${i};--bee:${BEES[i % 5]}"></i>`).join('')}</div></div>`;
   const laptop = '<div class="p27-o p27-lap"><div><img src="assets/page27/maybe-study-film-s.webp" alt=""><i></i></div></div>', coupon = '<div class="p27-o p27-coupon">Học lại chỉ<b>30%</b>học phí gốc</div>';
-  const open = (id, text) => `<button type="button" data-go="${id}">${text}</button>`, study = `${open('studyDialog', 'Xem phim 37 giây')}<a href="https://maybestudy.com/demo/" target="_blank" rel="noopener">Dùng thử miễn phí</a>`;
+  const open = (id, text) => `<button type="button" data-go="${id}">${text}</button>`, study = `${open('studyDialog', 'Xem phim giới thiệu')}<a href="https://maybestudy.com/demo/" target="_blank" rel="noopener">Dùng thử miễn phí</a>`;
+  // each benefit: figure, rest of the title, description, small facts, links, the thing on the desk, its place [x, y, turn, layer, size when picked]
   const kits = {
     writing: [
-      ['15 buổi, đi hết các dạng bài', '5 cặp dạng bài, mỗi cặp 3 buổi: Task 1, Task 2 rồi luyện cả hai. Học xong có thể thi ngay.', open('curriculumDialog', 'Xem lộ trình 15 buổi'), stamps(15, 5, 10, 'Thẻ học Writing · 15 buổi'), [28, 408, -5, 4, 1.7]],
-      ['20 bài được sửa từng câu', '15 bài theo buổi và 5 bài sau khóa, chấm thẳng trên Google Docs.', open('feedbackDialog', 'Xem bài chấm thật'), '<div class="p27-o p27-sheet" lang="en"><b lang="vi">Task 1 · đã chấm</b>In terms of India, electricity from fossil fuel <del>contributed to</del> <ins>accounted for</ins> 82% of the entire quantity of electricity produced. <del>next</del> <ins>Next</ins> came hydro power and nuclear power, accounting for 14% and 4%, in that order.</div>', [26, 44, -7, 1, 1.75]],
-      ['Tài khoản Maybe Study', 'Luyện đủ 4 kỹ năng, kèm Writing Package trị giá 3.000.000đ: 100 video lên ý, 100 outline, 100 bài mẫu.', study, laptop, [190, 84, 2, 2, 1.45]],
-      ['Writing Playbook của giáo viên', 'Cuốn tổng hợp dạng bài và công thức, tặng cuối khóa để ôn trước ngày thi.', open('playbookDialog', 'Xem vài trang mẫu'), `<div class="p27-o p27-books">${['nhi', 'bach', 'khang'].map((n, i) => `<img src="assets/page27/playbook-${n}.webp" alt="" style="--i:${i}">`).join('')}</div>`, [368, 388, 3, 5, 1.7]],
-      ['Học lại chỉ 30% học phí', 'Chưa thi vội thì học lại lớp cùng trình độ. Lên lớp Master của thầy Bách cũng được giảm 30%.', '', coupon, [524, 26, 9, 3, 2.2]]],
+      ['15', 'buổi, đi hết các dạng bài', 'Mỗi cặp gồm Task 1, Task 2 rồi một buổi luyện cả hai. Học xong có thể thi ngay.', [['5', 'cặp dạng bài'], ['3', 'buổi mỗi cặp']], open('curriculumDialog', 'Xem lộ trình 15 buổi'), stamps(15, 5, 10, 'Thẻ học Writing · 15 buổi'), [28, 408, -5, 4, 1.6]],
+      ['20', 'bài được sửa từng câu', 'Giáo viên chấm thẳng trên Google Docs, sửa tới đâu giải thích tới đó.', [['15', 'bài theo buổi'], ['5', 'bài sau khóa']], open('feedbackDialog', 'Xem bài chấm thật'), '<div class="p27-o p27-sheet" lang="en"><b lang="vi">Task 1 · đã chấm</b>In terms of India, electricity from fossil fuel <del>contributed to</del> <ins>accounted for</ins> 82% of the entire quantity of electricity produced. <del>next</del> <ins>Next</ins> came hydro power and nuclear power, accounting for 14% and 4%, in that order.</div>', [26, 44, -7, 1, 1.7]],
+      ['4', 'kỹ năng trong tài khoản Maybe Study', 'Kèm Writing Package trị giá 3.000.000đ:', [['100', 'video lên ý'], ['100', 'outline'], ['100', 'bài mẫu']], study, laptop, [190, 84, 2, 2, 1.32]],
+      ['1', 'cuốn Writing Playbook của giáo viên', 'Tổng hợp dạng bài và công thức, tặng cuối khóa để ôn trước ngày thi.', [], open('playbookDialog', 'Xem vài trang mẫu'), `<div class="p27-o p27-books">${['nhi', 'bach', 'khang'].map((n, i) => `<img src="assets/page27/playbook-${n}.webp" alt="" style="--i:${i}">`).join('')}</div>`, [368, 388, 3, 5, 1.6]],
+      ['30%', 'học phí khi học lại', 'Chưa thi vội thì học lại lớp cùng trình độ. Lên lớp Master của thầy Bách cũng được giảm 30%.', [], '', coupon, [524, 26, 9, 3, 2.1]]],
     speaking: [
-      ['18 buổi học và luyện nói', '8 buổi 90 phút với giáo viên Speaking 8.0–8.5, thêm 10 buổi 60 phút luyện nói cùng mentor 7.0–7.5.', '', stamps(18, 6, 8, 'Thẻ học Speaking · 18 buổi'), [34, 418, -5, 4, 1.7]],
-      ['ELSA Speech Analyzer Premium', 'Em được cấp tài khoản và hướng dẫn cách dùng để tự luyện ngoài giờ.', '', `<div class="p27-o p27-elsa">ELSA<small>Speech Analyzer Premium</small><div>${[34, 70, 112, 60, 96, 128, 74, 40, 62].map((h, k) => `<i style="--h:${h};--k:${k}"></i>`).join('')}</div></div>`, [470, 262, 7, 5, 1.55]],
-      ['Tài khoản Maybe Study', 'Luyện đủ 4 kỹ năng, kèm Writing Package trị giá 3.000.000đ và kho ôn tập.', study, laptop, [110, 92, -2, 2, 1.45]],
-      ['Học lại chỉ 30% học phí', 'Chưa thi vội thì học lại lớp cùng trình độ. Em cũng có thể đăng ký thêm giờ luyện cùng mentor.', '', coupon, [522, 28, 9, 3, 2.2]]]
+      ['18', 'buổi học và luyện nói', '', [['8', 'buổi 90 phút với giáo viên Speaking 8.0–8.5'], ['10', 'buổi 60 phút luyện nói cùng mentor 7.0–7.5']], '', stamps(18, 6, 8, 'Thẻ học Speaking · 18 buổi'), [34, 418, -5, 4, 1.6]],
+      ['1', 'tài khoản ELSA Premium', 'Em được cấp ELSA Speech Analyzer Premium và hướng dẫn cách dùng để tự luyện ngoài giờ.', [], '', `<div class="p27-o p27-elsa">ELSA<small>Speech Analyzer Premium</small><div>${[34, 70, 112, 60, 96, 128, 74, 40, 62].map((h, k) => `<i style="--h:${h};--k:${k}"></i>`).join('')}</div></div>`, [470, 262, 7, 5, 1.5]],
+      ['4', 'kỹ năng trong tài khoản Maybe Study', 'Kèm Writing Package trị giá 3.000.000đ và kho ôn tập.', [], study, laptop, [110, 92, -2, 2, 1.32]],
+      ['30%', 'học phí khi học lại', 'Chưa thi vội thì học lại lớp cùng trình độ. Em cũng có thể đăng ký thêm giờ luyện cùng mentor.', [], '', coupon, [522, 28, 9, 3, 2.1]]]
   };
   const scale = new ResizeObserver(list => list.forEach(e => e.contentRect.width && e.target.firstElementChild.style.setProperty('--s', e.contentRect.width / 720)));
   const arrive = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('p27-wait'); arrive.unobserve(e.target); } }), { threshold: .25 });
   for (const [skill, kit] of Object.entries(kits)) {
-    const desk = make('p27 p27-desk', `<ul class="p27-kit">${kit.map(k => `<li><h3>${k[0]}</h3><p>${k[1]}</p>${k[2] ? `<div>${k[2]}</div>` : ''}</li>`).join('')}</ul><div class="p27-stage p27-wait" aria-hidden="true"><div class="p27-table">${kit.map(k => k[3]).join('')}</div></div>`);
-    const rows = [...desk.querySelectorAll('.p27-kit li')], things = [...desk.querySelectorAll('.p27-o')], stage = desk.querySelector('.p27-stage');
-    const pick = i => { rows.forEach((r, n) => r.classList.toggle('on', n === i)); things.forEach((t, n) => t.classList.toggle('on', n === i)); };
-    things.forEach((t, i) => { const [x, y, r, z, big] = kit[i][4]; t.style.cssText += `;--x:${x}px;--y:${y}px;--r:${r}deg;--z:${z};--big:${big}`; });
-    [rows, things].forEach(set => set.forEach((el, i) => { el.addEventListener('pointerenter', e => e.pointerType === 'mouse' && pick(i)); el.addEventListener('click', () => { stage.classList.add('p27-phone-pick'); pick(i); }); }));
-    rows.forEach((r, i) => r.addEventListener('focusin', () => pick(i)));
+    const desk = make('p27 p27-desk', `<ul class="p27-kit">${kit.map(([n, name, text, facts, links], i) => `<li><h3><button type="button" aria-expanded="false" aria-controls="p27-${skill}-${i}"><b>${n}</b> <span>${name}</span></button></h3><div class="p27-fold" id="p27-${skill}-${i}"><div>${text ? `<p>${text}</p>` : ''}${facts.length ? `<ul class="p27-facts">${facts.map(f => `<li><b>${f[0]}</b> ${f[1]}</li>`).join('')}</ul>` : ''}${links ? `<div class="p27-links">${links}</div>` : ''}</div></div></li>`).join('')}</ul><div class="p27-stage p27-wait" aria-hidden="true"><div class="p27-table">${kit.map(k => k[5]).join('')}</div></div>`);
+    const rows = [...desk.querySelectorAll('.p27-kit > li')], things = [...desk.querySelectorAll('.p27-o')], stage = desk.querySelector('.p27-stage');
+    // the open row and the thing in front always match; front = false keeps the whole desk in view
+    const pick = (i, front = true) => { stage.classList.toggle('p27-front', front && i >= 0); rows.forEach((r, n) => { r.classList.toggle('on', n === i); r.querySelector('h3 button').setAttribute('aria-expanded', n === i); }); things.forEach((t, n) => t.classList.toggle('on', n === i)); };
+    things.forEach((t, i) => { const [x, y, r, z, big] = kit[i][6]; t.style.cssText += `;--x:${x}px;--y:${y}px;--r:${r}deg;--z:${z};--big:${big}`; t.addEventListener('click', () => pick(t.classList.contains('on') && stage.classList.contains('p27-front') ? -1 : i)); });
+    rows.forEach((r, i) => r.querySelector('h3 button').addEventListener('click', () => pick(r.classList.contains('on') ? -1 : i)));
+    pick(0, false);
     q(`#features-${skill} .features-grid`).after(desk); scale.observe(stage); arrive.observe(stage);
   }
-  features.addEventListener('click', e => { if (e.target.closest('.p27-lap')) return q('[data-privilege-open="studyDialog"]').click(); const b = e.target.closest('[data-go]'); if (b) q(`[data-privilege-open="${b.dataset.go}"]`).click(); });
+  features.addEventListener('click', e => { if (e.target.closest('.p27-lap i')) return q('[data-privilege-open="studyDialog"]').click(); const b = e.target.closest('[data-go]'); if (b) q(`[data-privilege-open="${b.dataset.go}"]`).click(); });
 
   /* Schedule: both prices, real deadline and real seats, all read from the existing rules and rows */
   const schedule = q('#schedule'); schedule.classList.add('p27-on');
