@@ -18,7 +18,7 @@
     nhi: ['Cô Nhi', 'Trang 5 trên 22', 'Task 1: Dynamic Chart', ['Cách paraphrase đề mà giữ đúng nghĩa', 'Cách tìm xu hướng và điểm nổi bật', 'Khung viết overview kèm câu mẫu', 'Đoạn cô Nhi giảng lại, dài 3 phút 49']],
     khang: ['Thầy Khang', 'Trang 19 trên 28', 'Task 2: từ đề đến outline', ['Cách đọc đúng câu hỏi trước khi viết', 'Hướng đi cho từng nhóm dạng bài', 'Lên outline trong 8 đến 10 phút', 'Đoạn thầy Khang giảng lại, dài 1 phút 07']]
   };
-  const img = (k, s) => `assets/page27/sach-${k}-${s}.webp`, x2 = close(books), desk = document.createElement('div'); desk.className = 'rm-desk';
+  const img = (k, s) => `assets/page27/sach-${k}-${s}.webp?v=20261227-7`, x2 = close(books), desk = document.createElement('div'); desk.className = 'rm-desk';
   desk.innerHTML = `<div class="rm-shelf"><h2 id="playbookTitle">The Writing Playbook</h2><p id="playbookIntro">Cuốn ôn tập tặng học viên vào cuối khóa. Mỗi giáo viên có một phiên bản riêng, bám sát bài đã giảng.</p><div role="group" aria-label="Chọn cuốn của giáo viên">${Object.keys(data).map(k => `<button type="button" data-k="${k}"><img src="${img(k, 'cover')}" alt="" loading="lazy" decoding="async"><span>${data[k][0]}</span></button>`).join('')}</div></div>
     <div class="rm-stage"><div class="rm-book"><button type="button" class="rm-page" aria-label="Phóng to trang mẫu"><img alt=""><span>Phóng to</span></button><button type="button" class="rm-cover" aria-label="Mở sách"><span class="rm-front"><img alt=""></span><span class="rm-back"><small></small><b></b><span class="rm-list"></span></span></button></div></div>
     <div class="rm-note"></div><div class="rm-zoom" hidden><button type="button">Quay lại sách</button><div><img alt=""></div></div>`;
@@ -35,7 +35,7 @@
   };
   pick.forEach(b => b.addEventListener('click', () => b.dataset.k === now ? turn(!book.classList.contains('open')) : show(b.dataset.k)));
   cover.addEventListener('click', () => { clearTimeout(timer); turn(!book.classList.contains('open')); });
-  page.addEventListener('click', () => { const i = zoom.querySelector('img'); i.src = `assets/playbook-preview/${now}-sample.webp`; i.alt = page.firstElementChild.alt; zoom.hidden = false; zoom.lastElementChild.scrollTo(small.matches ? 38 : 0, 0); zoom.firstElementChild.focus(); });
+  page.addEventListener('click', () => { const i = zoom.querySelector('img'); i.src = `assets/playbook-preview/${now}-sample.webp?v=20261227-7`; i.alt = page.firstElementChild.alt; zoom.hidden = false; zoom.lastElementChild.scrollTo(small.matches ? 38 : 0, 0); zoom.firstElementChild.focus(); });
   zoom.firstElementChild.addEventListener('click', () => { zoom.hidden = true; page.focus(); });
   books.addEventListener('cancel', e => { if (!zoom.hidden) { e.preventDefault(); zoom.hidden = true; } });
   new MutationObserver(() => { if (books.open) show(now || 'bach'); }).observe(books, { attributes: true, attributeFilter: ['open'] });
