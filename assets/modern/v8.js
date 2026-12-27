@@ -32,7 +32,7 @@
   viewportHeight = innerHeight;
   scheduleSectionMeasurement();
  }, { passive: true });
- measureSections();
+ scheduleSectionMeasurement();
 
  function updateProgress() {
   scrollFrame = false;
