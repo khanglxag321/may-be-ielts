@@ -37,7 +37,7 @@
   .p27-kit .p27-card { --pt: 32px; --pr: -40px; --po: 6deg; zoom: .54; box-shadow: 0 18px 34px rgb(15 27 76 / .26); }
   .p27-kit .p27-sheet { --pt: 14px; --pr: -22px; --po: 5deg; zoom: .66; }
   .p27-kit .p27-elsa { --pt: 26px; --pr: 34px; --po: 7deg; zoom: .42; }
-  .p27-kit .p27-books, .p27-kit .p27-books.on { --pt: 26px; --pr: -14px; --po: 0deg; zoom: .56; } .p27-kit .p27-books.on img { transform: rotate(calc((var(--i) - 1) * 6deg)); }
+  .p27-kit .p27-books, .p27-kit .p27-books.on { --pt: 24px; --pr: 2px; --po: 0deg; zoom: .56; } .p27-kit .p27-books.on .bach { transform: rotate(-7deg); } .p27-kit .p27-books.on .mau-task2 { transform: rotate(6deg); } .p27-kit .p27-books.on .cttc-nhi { transform: rotate(-2deg); } .p27-facts strong { color: var(--in); }
   .p27-kit > li:is([data-kind="card"], [data-kind="sheet"], [data-kind="elsa"], [data-kind="books"]) h3 { min-height: 134px; } .p27-kit > li[data-kind="sheet"] h3 { min-height: 148px; }
   .p27-kit .p27-lap, .p27-kit .p27-lap.on { position: relative; right: auto; top: auto; --po: 0deg; align-self: center; width: 404px; margin: 0 0 26px; zoom: .69; }
   .p27-kit .p27-lap i { translate: 0 11px; } .p27-kit [data-kind="lap"] .p27-links { gap: 8px; } .p27-kit [data-kind="lap"] .p27-links > * { flex: 1 1 auto; padding: 0 10px; font-size: 14.5px; }
