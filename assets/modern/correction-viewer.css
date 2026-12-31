@@ -113,3 +113,7 @@
   .cv-note { scroll-margin-top: 200px; }
 }
 @media (prefers-reduced-motion: reduce) { #feedbackDialog * { transition: none !important; } }
+
+/* only when opened from a shared link */
+.cv-cta { position: sticky; bottom: 0; z-index: 4; padding: 12px 26px calc(12px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -1px 0 #dfe5f3; text-align: center; }
+.cv-cta button { width: min(420px, 100%); min-height: 50px; border: 0; border-radius: 13px; background: var(--t-deep); color: #fff; font-size: 16.5px; font-weight: 700; cursor: pointer; }

@@ -183,6 +183,44 @@
   document.getElementById('cvAllNotes').addEventListener('click',()=>{
     if(current?.comments.length) selectNote(current.comments[0].id);
   });
-  let started=false;
-  document.querySelector('[data-privilege-open="feedbackDialog"]').addEventListener('click',()=>{if(!started){started=true;init();}});
+  let ready;
+  const opener = document.querySelector('[data-privilege-open="feedbackDialog"]');
+  opener.addEventListener('click',()=>{ready ||= init();});
+
+  // A shared link such as /#bai-sua-khang opens that teacher's Task 2 essay straight away.
+  const footer = el('div', undefined, 'cv-cta');
+  const toSchedule = el('button'); toSchedule.type = 'button';
+  footer.append(toSchedule); footer.hidden = true; dialog.append(footer);
+  toSchedule.addEventListener('click', () => {
+    const theme = toSchedule.dataset.teacher, schedule = document.getElementById('schedule');
+    dialog.addEventListener('close', () => {
+      document.getElementById('schedule-tab-writing')?.click();
+      document.querySelector(`#scheduleTeacherFilter [data-teacher-filter="${theme}"]`)?.click();
+      setTimeout(() => schedule.scrollIntoView({block:'start'}), 60);
+    }, {once:true});
+    dialog.close();
+  });
+  async function openFromLink() {
+    const theme = /^#bai-sua-(khang|nhi|bach)$/.exec(location.hash)?.[1];
+    if (!theme || dialog.open) return;
+    opener.click();
+    // The cookie question must stay answerable above the open essay.
+    const cookie = document.getElementById('maybe-cookie');
+    if (cookie && !cookie.hidden) {
+      dialog.append(cookie);
+      dialog.addEventListener('close', () => document.body.append(cookie), {once:true});
+    }
+    await ready;
+    const sample = samples?.find(s => s.theme === theme && s.task === 2);
+    if (!sample || !dialog.open) return;
+    lastChoice = document.querySelectorAll(`.cv-teacher.cv-theme-${theme} .cv-choice`)[1];
+    render(sample);
+    toSchedule.dataset.teacher = theme;
+    toSchedule.textContent = `Xem lịch lớp ${teacher(sample).replace(/^./, c => c.toLowerCase())}`;
+    footer.hidden = false;
+    dialog.addEventListener('close', () => { footer.hidden = true; }, {once:true});
+  }
+  window.addEventListener('hashchange', openFromLink);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openFromLink);
+  else openFromLink();
 })();
