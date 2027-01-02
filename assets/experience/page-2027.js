@@ -41,7 +41,7 @@
   const DAY = 864e5, today = () => MaybeSchedule.todayInVietnam(), days = iso => Math.round((Date.parse(iso) - Date.parse(today())) / DAY), dm = iso => iso.slice(8) + '/' + iso.slice(5, 7), vnd = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.') + 'đ';
   const same = (a, b) => MaybeSchedule.normalizeCode(a) === MaybeSchedule.normalizeCode(b);
   const priceOf = row => { // null when the class has no two-step price
-    const info = MaybeSchedule.parse(row.MaLop), start = MaybeSchedule.date(row.KhaiGiang, info?.month || today().slice(0, 7));
+    const info = MaybeSchedule.parse(row.MaLop), start = MaybeSchedule.date(row.KhaiGiang, MaybeSchedule.openingMonth(row));
     if (!info || info.program !== 'write') return null;
     const p = MaybeSchedule.tuitionPlan(start, row.MaLop, row.HocPhiUuDai, row.HocPhiGoc, today());
     return p && p.middle === null ? { ...p, start, deal: p.active === 0, left: days(p.fullStartIso) } : null;
@@ -59,7 +59,7 @@
     const [code, who] = decodeURIComponent(tr.dataset.experienceClass).split('|'), row = registrationRows.find(r => same(r.MaLop, code) && r.GiangVien === who);
     const fee = tr.querySelector('.schedule-fee');
     if (row && !fee.querySelector('.p27-price')) {
-      const full = fee.querySelector('.speaking-price > strong')?.textContent, near = opens(MaybeSchedule.date(row.KhaiGiang, MaybeSchedule.parse(row.MaLop)?.month));
+      const full = fee.querySelector('.speaking-price > strong')?.textContent, near = opens(MaybeSchedule.date(row.KhaiGiang, MaybeSchedule.openingMonth(row)));
       const tag = /^MBSpeak/i.test(row.MaLop) && full ? make('p27-price', `<b>${full}</b><small>Đã học Writing: <strong>${fee.querySelector('.speaking-offer strong').textContent}</strong></small>${near ? `<small class="near">${near}</small>` : ''}`) : priceTag(row, true);
       if (tag) { fee.prepend(tag); fee.classList.add('p27-priced'); }
     }

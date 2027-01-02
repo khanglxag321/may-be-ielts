@@ -34,6 +34,10 @@ assert.equal(S.todayInVietnam(new Date('2026-12-09T16:59:59.999Z')),'2026-12-09'
 assert.equal(S.todayInVietnam(new Date('2026-12-09T17:00:00.000Z')),'2026-12-10');
 assert.equal(S.todayInVietnam(new Date('2026-12-31T17:00:00.000Z')),'2027-01-01');
 assert(S.isUpcoming({...nhiToday,MaLop:'MBWrite02 jan27',KhaiGiang:'02.01'},'2026-12-31'));
+// Old codes carry no cohort month and no year: they must stay in the past on every day of the new year.
+for(const [MaLop,KhaiGiang] of [['MBWrite71','22.06'],['MBWrite85+','21.07'],['MBSpeak08','22.07'],['MBWrite96','26.08'],['MBWrite99','19.09']])
+ for(let m=1;m<=12;m++)assert(!S.isUpcoming({...nhiToday,MaLop,KhaiGiang},`2027-${String(m).padStart(2,'0')}-02`),`${MaLop} must not reopen in month ${m}`);
+assert(S.isUpcoming({...nhiToday,MaLop:'MBWrite71',KhaiGiang:'22.06.2027'},'2027-01-02'),'A written year is always respected');
 assert(!S.isUpcoming({...nhiToday,MaLop:'MBWrite02 dec25',KhaiGiang:'20.12'},'2026-12-10'),'Cohort year takes precedence over visitor year');
 for(const KhaiGiang of ['', 'không rõ', '31.02.2027', '2027-02-31']) {
  assert(!S.isUpcoming({...nhiFuture,KhaiGiang},'2026-12-10'),'Invalid opening dates are not recruitable');
@@ -79,13 +83,13 @@ const mockSelect=()=>({value:'',children:[],disabled:false,form:{addEventListene
 const teacherSelect=mockSelect(),courseSelect=mockSelect();
 const regContext={MaybeSchedule:S,registrationTeacher:teacherSelect,registrationCourse:courseSelect,registrationRows:[],
  Option:function(text,value){this.textContent=text;this.value=value},
- classHasAvailableSlots:S.available,comparePublicClasses:(a,b)=>a.MaLop.localeCompare(b.MaLop)};
+ classHasAvailableSlots:S.available,teacherFilterKey:v=>S.teacher(v)||'other',comparePublicClasses:(a,b)=>a.MaLop.localeCompare(b.MaLop)};
 vm.createContext(regContext);
 vm.runInContext(html.slice(html.indexOf('    function updateRegistrationCourseOptions'),html.indexOf('    function renderPublicTables')),regContext);
 const registrationRows=[full,open,{...open,MaLop:'MBWrite02 nov26',GiangVien:'Tuệ Nhi'},{...open,MaLop:'MBSpeak oct26',GiangVien:'Hồ Bách'}];
 regContext.renderRegistrationCourses(registrationRows);
-assert.equal(teacherSelect.options.length,4);
-assert.deepEqual(new Set(teacherSelect.options.slice(1).map(o=>o.value)),new Set(['Gia Khang','Tuệ Nhi','Hồ Bách']));
+assert.equal(teacherSelect.options.length,6);
+assert.deepEqual(new Set(teacherSelect.options.slice(1).map(o=>o.value)),new Set(['Gia Khang','Tuệ Nhi','Hồ Bách','Lan Trinh','Quỳnh Kem']));
 teacherSelect.value='Hồ Bách';regContext.updateRegistrationCourseOptions();
 assert.equal(courseSelect.options.length,2);
 assert.equal(courseSelect.options[1].value,'MBSpeak oct26 | Hồ Bách');
@@ -102,3 +106,15 @@ assert.equal(jan('2027-01-15').active,0);
 assert.equal(jan('2027-01-15').earlyIso,'2027-01-15');
 assert.equal(jan('2027-01-16').active,1);
 console.log('PASS: January 2027 price changes on 16/01');
+
+// Maybe Team must read a sheet row exactly as the public site does, on any day of the year.
+const team=fs.readFileSync(__dirname+'/../team/admin.html','utf8');
+for(const today of ['2026-12-31','2027-01-02','2027-07-02']){
+ const c={MaybeSchedule:S,teachers:{nhi:1,khang:1},teacherIdFromName:S.teacher,todayIso:()=>today,parseSheetSchedule:()=>({})};
+ vm.createContext(c);vm.runInContext(team.slice(team.indexOf('function sheetRowToItem'),team.indexOf('function sheetSchedule(')),c);
+ const item=row=>c.sheetRowToItem({GiangVien:'Gia Khang',...row});
+ const old=item({MaLop:'MBWrite75',KhaiGiang:'22.06',KetThuc:'10.08'});assert.deepEqual([old.start,old.end],['2026-06-22','2026-08-10']);
+ const next=item({MaLop:'MBWrite06 jan27',KhaiGiang:'21.01',KetThuc:'01.04'});assert.deepEqual([next.start,next.end],['2027-01-21','2027-04-01']);
+}
+assert(!/getFullYear\(\)\)/.test(team.slice(team.indexOf('function teacherIdFromName'),team.indexOf('function sheetSchedule('))),'Maybe Team must not guess years on its own');
+console.log('PASS: Maybe Team and the public site read class dates the same way');

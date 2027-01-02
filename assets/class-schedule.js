@@ -61,6 +61,9 @@
     if(check.getUTCMonth()!==month-1||check.getUTCDate()!==day)return '';
     return `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
   }
+  // Every class coded without a cohort month (MBWrite71, MBSpeak08) opened in 2026. Their dates often
+  // have no year, so reading them against today's month brought them back as 2027 classes at New Year.
+  function openingMonth(row) {return parse(row.MaLop)?.month || '2026-06';}
   function cohort(row, fallbackMonth) {return parse(row.MaLop)?.month || date(row.KhaiGiang,fallbackMonth).slice(0,7);}
   const tuitionEffectiveMonth = december2026;
   function money(amount) {return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
@@ -123,8 +126,7 @@
     const code = parse(row.MaLop);
     if (code?.month === '2026-12' && code.program === 'write' && code.number === 4 &&
         !code.plus && teacher(row.GiangVien) === 'nhi') return false;
-    const referenceMonth = code?.month || today.slice(0,7);
-    const opening = date(row.KhaiGiang, referenceMonth);
+    const opening = date(row.KhaiGiang, openingMonth(row));
     // Compare calendar days in Vietnam, independent of the visitor's timezone.
     // A class stops recruiting at 00:00 on its opening day, even if seats remain.
     return Boolean(opening && opening > today);
@@ -285,7 +287,7 @@
     if(!iso)return escapeHtml(value)||'—';
     return `<time class="schedule-date" datetime="${iso}">${iso.slice(8)}.${iso.slice(5,7)}<span class="date-year">${iso.slice(0,4)}</span></time>`;
   }
-  const api={months,numbers,speakingNumbers,speakingTeachers,speakingNumbersFor,writingNumbersFor,classSessions,parse,make,validate,teacher,date,cohort,tuitionEffectiveMonth,tuitionPolicy,tuitionFees,tuitionCutovers,tuitionPlan,available,todayInVietnam,isUpcoming,visible,fixedKhangSlots,allowedSlot,nextLesson,lessonEnd,monthlyPlan,timeRange,sameSlot,slotsOverlap,itemsOverlap,continuationCandidates,normalizeCode,codeMarkup,dateMarkup};
+  const api={months,numbers,speakingNumbers,speakingTeachers,speakingNumbersFor,writingNumbersFor,classSessions,parse,make,validate,teacher,date,openingMonth,cohort,tuitionEffectiveMonth,tuitionPolicy,tuitionFees,tuitionCutovers,tuitionPlan,available,todayInVietnam,isUpcoming,visible,fixedKhangSlots,allowedSlot,nextLesson,lessonEnd,monthlyPlan,timeRange,sameSlot,slotsOverlap,itemsOverlap,continuationCandidates,normalizeCode,codeMarkup,dateMarkup};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   root.MaybeSchedule=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

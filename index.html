@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 
-<script src="assets/class-schedule.js?v=jan27-20261225"></script>
+<script src="assets/class-schedule.js?v=20270102-year"></script>
 
 
 <link rel="stylesheet" href="assets/class-schedule.css?v=20261001d">
@@ -2062,7 +2062,7 @@ function toggleContact(){
             const tuitionPlan = buildTuitionPlan(row);
             const classInfo = MaybeSchedule.parse(row.MaLop);
             const teacherKey = teacherFilterKey(row.GiangVien);
-            const openingMonth = classInfo?.month || getTodayUtc().toISOString().slice(0, 7);
+            const openingMonth = MaybeSchedule.openingMonth(row);
             const endingMonth = MaybeSchedule.date(row.KhaiGiang, openingMonth).slice(0, 7) || openingMonth;
 
             // Format lại cột Lịch học: "Thứ 2 + 5 (8:00 PM - 10:00 PM)" thành 2 dòng cho đẹp
@@ -2360,6 +2360,6 @@ window.MaybeEnrollment = Object.freeze({
 <script src="assets/experience/study-rooms.js?v=20261228-1"></script>
 <script src="assets/experience/teacher-play.js?v=20261224-1"></script>
 <script src="assets/experience/class-cinema.js?v=20261224-1"></script>
-<script src="assets/experience/page-2027.js?v=20261228-1"></script>
+<script src="assets/experience/page-2027.js?v=20270102-1"></script>
 <script src="assets/experience/hof-night.js?v=20261224-2"></script><script>teacherPlay('roster');document.querySelector('#lecturers').classList.add('nen-dem');</script><script src="assets/experience/phone.js?v=20261227-6"></script></body></html>
 
